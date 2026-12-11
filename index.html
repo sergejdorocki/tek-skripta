@@ -56,6 +56,7 @@ details[open] summary{margin-bottom:8px;border-bottom:1px solid var(--line);padd
 .skc.pan.p2{grid-template-columns:1fr 1fr}.skc.pan.p3{grid-template-columns:1fr 1fr 1fr}
 .skc.pan svg{max-width:420px}
 @media(max-width:700px){.skc.pan.p2,.skc.pan.p3{grid-template-columns:1fr}}
+@media(max-width:700px){.skc.pan.mini{grid-template-columns:1fr 1fr}}
 .skc svg .kont{stroke:var(--tx);stroke-width:1.6;stroke-dasharray:7 5;fill:none}
 .skc.hand svg text{font:italic 16px "Segoe Print","Comic Sans MS",system-ui}
 .skc.hand svg .nt{font-size:14px}
@@ -449,29 +450,86 @@ $$A=\begin{array}{c|cccccc}&a&b&c&d&e&f\\\hline 1&+1&+1&0&0&0&0\\2&-1&0&+1&+1&0&
 
 <h2 id="rel">3.1 Rezistivni element sa jednim pristupom</h2>
 <div class="card">
-<p><b>Rezistivni</b> = nema memoriju: napon i struja u trenutku $t$ zavise samo jedno od drugog u tom istom trenutku (nema izvoda, nema integrala). Jednopristupni rezistivni element je opisan <b>karakteristikom</b> — skupom dozvoljenih parova $(u,i)$ u $u$–$i$ ravni:</p>
+<p><b>Cela lekcija u jednoj rečenici:</b> za svaki element nacrtaš sliku svih parova (napon, struja) koje on dozvoljava, pa po obliku te slike kažeš kakav je element.</p>
+
+<h4>Korak 1: šta je karakteristika</h4>
+<p><b>Jedan pristup</b> = element ima dva kraja, pa ima samo jedan napon $u$ i jednu struju $i$. Uzmi otpornik od $2\,\Omega$ i meri. Za $i=1\,$A dobiješ $u=2\,$V, za $i=2\,$A dobiješ $u=4\,$V. Svaki par je jedna tačka na crtežu ($u$ vodoravno, $i$ uspravno):</p>
+<div class="skc hand pan p3"><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="w" d="M40,40H130V70M130,130V160H40"/><rect class="w" x="108" y="70" width="44" height="60"/><circle class="nod" cx="40" cy="40" r="5"/><circle class="nod" cx="40" cy="160" r="5"/><path class="ar" d="M62,28H98"/></g><text x="80" y="20" text-anchor="middle">i</text><text x="130" y="106" text-anchor="middle">?</text><text x="40" y="66" text-anchor="middle">+</text><text x="40" y="106" text-anchor="middle">u</text><text x="40" y="146" text-anchor="middle">−</text></svg><p class="cap"><b>Element</b> = kutija sa dva kraja. Ima jedan napon $u$ i jednu struju $i$.</p></div><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/><circle class="dot" cx="120" cy="98" r="6"/><circle class="dot" cx="160" cy="78" r="6"/><circle class="dot" cx="200" cy="58" r="6"/><circle class="dot" cx="80" cy="118" r="6"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text><text x="160" y="68" text-anchor="middle">(2,1)</text><text x="196" y="46" text-anchor="middle">(4,2)</text><text x="74" y="142" text-anchor="middle">(−2,−1)</text></svg><p class="cap"><b>Merimo</b> otpornik $2\,\Omega$: svako merenje je jedna tačka $(u,i)$.</p></div><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/><path class="th" d="M28,144L212,52"/><circle class="dot" cx="120" cy="98" r="6"/><circle class="dot" cx="160" cy="78" r="6"/><circle class="dot" cx="200" cy="58" r="6"/><circle class="dot" cx="80" cy="118" r="6"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text></svg><p class="cap"><b>Spojimo sve tačke</b> → prava. To je <b>karakteristika</b> otpornika.</p></div></div>
+<p>Tačka <b>na</b> liniji: element to može. Na primer $(4,2)$. Tačka <b>van</b> linije: nemoguće. Na primer $(4,1)$, jer otpornik od $2\,\Omega$ na $4\,$V vuče $2\,$A, a ne $1\,$A.</p>
+<p><b>Karakteristika</b> je skup svih dozvoljenih parova. Zapis sa predavanja znači baš to:</p>
 $$\mathcal R=\{(u,i)\ |\ f(u,i)=0\}$$
+<p class="fw">„skup svih tačaka $(u,i)$ za koje važi jednačina elementa”. $f(u,i)=0$ je samo jednačina elementa sa svim članovima prebačenim na levu stranu. Za otpornik: $u=2i$ → $u-2i=0$, pa je $f(u,i)=u-2i$.</p>
+
+<h4>Korak 2: šta znači „rezistivan”</h4>
+<p><b>Rezistivan = nema memoriju.</b> Veza napona i struje važi u istom trenutku. Nije važno šta je bilo ranije i nema izvoda ni integrala.</p>
 <table>
-<tr><th>Klasifikacija</th><th>Šta znači</th></tr>
-<tr><td><b>regularan / singularan</b></td><td>regularan: karakteristika je <b>linija</b> (dimenzija 1 = broj pristupa). Singularni su <b>nulator</b> (tačka, dim 0) i <b>norator</b> (cela ravan, dim 2)</td></tr>
-<tr><td><b>vremenski promenljiv / nepromenljiv</b></td><td>$f(u,i,t)=0$ ili $f(u,i)=0$</td></tr>
-<tr><td><b>linearan</b></td><td>$\alpha u+\beta i=0$, $\alpha^2+\beta^2\neq0$ — prava <b>kroz koordinatni početak</b></td></tr>
-<tr><td><b>afin</b></td><td>$\alpha u+\beta i+\gamma=0$, $\gamma\neq0$ — prava koja <b>ne prolazi</b> kroz početak (otpornik + izvor)</td></tr>
+<tr><th>Element</th><th>Jednačina</th><th>Kažem ti: sada je $u=4\,$V. Znaš li $i$?</th><th>Rezistivan?</th></tr>
+<tr><td>Otpornik $2\,\Omega$</td><td>$u=2i$</td><td>Da, $i=2\,$A.</td><td><b>da</b></td></tr>
+<tr><td>Kondenzator</td><td>$i=C\dfrac{du}{dt}$</td><td>Ne. Zavisi od toga kako se napon menja, a ne koliki je.</td><td><b>ne</b></td></tr>
+<tr><td>Kalem</td><td>$u=L\dfrac{di}{dt}$</td><td>Ne. Isti razlog.</td><td><b>ne</b></td></tr>
 </table>
+<p class="fw">vidiš izvod ili integral → nije rezistivan. Ne meša se sa „otpornik”: i izvor i dioda su rezistivni, jer nemaju memoriju.</p>
+
+<h4>Korak 3: linearni elementi = prava kroz početak</h4>
+$$\alpha u+\beta i=0,\qquad \alpha^2+\beta^2\neq0$$
+<div class="skc hand pan p3 mini"><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/><path class="th" d="M28,148L212,48"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text></svg><p class="cap"><b>Otpornik</b><br>$u=Ri$</p></div><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/><path class="th" d="M120,170L120,26"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text></svg><p class="cap"><b>Kratak spoj</b> ($R=0$)<br>$u=0$, $i$ bilo koliko</p></div><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/><path class="th" d="M28,98L212,98"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text></svg><p class="cap"><b>Otvorena veza</b><br>$i=0$, $u$ bilo koliko</p></div></div>
+<p>Sva tri su ista jednačina sa različitim brojevima: otpornik je $1\cdot u-R\cdot i=0$, kratak spoj je $1\cdot u+0\cdot i=0$, a otvorena veza je $0\cdot u+1\cdot i=0$.</p>
+<p class="fw">$\alpha$ i $\beta$ su obični brojevi. Uslov $\alpha^2+\beta^2\neq0$ znači samo „nisu oba nula”. Da jesu, pisalo bi $0=0$, a to nije nikakva jednačina.</p>
+
+<h4>Korak 4: afini elementi = prava koja promašuje početak</h4>
+$$\alpha u+\beta i+\gamma=0,\qquad \gamma\neq0$$
+<div class="skc hand pan p3 mini"><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/><path class="th" d="M165,170L165,26"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text><text x="178" y="116" text-anchor="middle">E</text></svg><p class="cap"><b>Naponski izvor</b><br>$u=E$, $i$ bilo koliko</p></div><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/><path class="th" d="M28,58L212,58"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text><text x="106" y="52" text-anchor="middle">I</text></svg><p class="cap"><b>Strujni izvor</b><br>$i=I$, $u$ bilo koliko</p></div><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/><path class="th" d="M80,168L212,36"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text><text x="164" y="116" text-anchor="middle">E</text></svg><p class="cap"><b>Otpornik + izvor</b><br>$u=Ri+E$</p></div></div>
+<p class="fw">afin = linearan + izvor. $\gamma$ je taj „ugrađeni izvor” koji pomeri pravu. <b>Test:</b> stavi $u=0$ i $i=0$ u jednačinu. Ako je tačna → linearan. Ako nije → afin.</p>
+
+<h4>Korak 5: singularni elementi = slika uopšte nije linija</h4>
+<p>Običan (<b>regularan</b>) element ima <b>jednu</b> jednačinu, i zato je slika linija. <b>Singularan</b> ima jednačinu viška ili manjka:</p>
+<div class="skc hand pan p3 mini"><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/><circle class="dot" cx="120" cy="98" r="6"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text></svg><p class="cap"><b>Nulator</b><br>$u=0$ <b>i</b> $i=0$: samo tačka</p></div><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><rect class="fl" style="stroke:none" x="22" y="18" width="190" height="160"/><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text></svg><p class="cap"><b>Norator</b><br>bilo šta: cela ravan</p></div><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/><path class="ds" d="M170,98L170,63"/><path class="ds" d="M120,63L170,63"/><circle class="dot" cx="170" cy="63" r="6"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text><text x="170" y="116" text-anchor="middle">U</text><text x="108" y="68" text-anchor="middle">I</text></svg><p class="cap"><b>Fiksator</b><br>$u=U$ <b>i</b> $i=I$: jedna tačka</p></div></div>
 <table>
-<tr><th>Element</th><th>KR</th><th>Karakteristika u $u$–$i$ ravni</th></tr>
-<tr><td><b>Nulator</b></td><td>$u=0$ i $i=0$ (oba!)</td><td>samo tačka $(0,0)$</td></tr>
-<tr><td><b>Norator</b></td><td>$u$ bilo šta, $i$ bilo šta</td><td>cela ravan</td></tr>
-<tr><td><b>Fiksator</b></td><td>$u=U$, $i=I$ (konstante)</td><td>jedna tačka; nulator je fiksator sa $U=I=0$</td></tr>
-<tr><td>Otpornik</td><td>$u=Ri$</td><td>prava kroz početak</td></tr>
-<tr><td>Afini element</td><td>$u=Ri+E$ ili $i=Gu+I$</td><td>prava pomerena od početka</td></tr>
+<tr><th>Element</th><th>Koliko jednačina</th><th>Slika</th><th>Dimenzija</th></tr>
+<tr><td>regularan (otpornik, izvor…)</td><td>1</td><td>linija</td><td>1</td></tr>
+<tr><td><b>nulator</b>, <b>fiksator</b></td><td>2 (i $u$ i $i$ su zadati)</td><td>tačka</td><td>0</td></tr>
+<tr><td><b>norator</b></td><td>0 (ništa nije zadato)</td><td>cela ravan</td><td>2</td></tr>
 </table>
-<p class="fw">nulator „ne pušta ni napon ni struju” (oba su nula), norator „pušta sve” (napon i struja su šta god kolo zahteva). Sami za sebe su čudni, ali u paru (nulor) daju idealni operacioni pojačavač.</p>
+<p class="fw">dimenzija: tačka 0, linija 1, ravan 2. Nulator je fiksator sa $U=0$ i $I=0$.</p>
+<p><b>Čemu služe?</b> Ne postoje kao delovi u prodavnici, nego su računski trik. Kod idealnog operacionog pojačavača između ulaza nema ni napona ni struje → nulator. Njegov izlaz daje koliko god kolo traži → norator. Zajedno čine <b>nulor</b> (<a href="#nulor">3.3</a>). Nulator ima jednu jednačinu viška, norator jednu manjka, pa se u paru broj jednačina složi.</p>
+
+<h4>Korak 6: još dve reči</h4>
+<div class="skc hand pan p2 mini"><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/><path class="th" d="M28,100H145Q162,98 170,23"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text></svg><p class="cap"><b>Nelinearan</b> (dioda): linija, ali kriva.</p></div><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/><path class="th" d="M28,123L212,73"/><path class="ds" d="M50,168L190,28"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text><text x="206" y="64" text-anchor="middle">t₁</text><text x="204" y="32" text-anchor="middle">t₂</text></svg><p class="cap"><b>Vremenski promenljiv</b> (potenciometar koji neko okreće): prava se okreće u toku vremena.</p></div></div>
+<p class="fw"><b>vremenski nepromenljiv</b> = slika stoji uvek ista, $f(u,i)=0$. <b>Vremenski promenljiv</b> = slika se pomera, $f(u,i,t)=0$. To nije isto što i memorija: u svakom trenutku i dalje postoji jasna veza $u$ i $i$, samo se ta veza menja.</p>
+
+<h4>Sve zajedno: četiri pitanja redom</h4>
+<table>
+<tr><th>Pitanje</th><th>Da</th><th>Ne</th></tr>
+<tr><td>1. Ima li izvod ili integral?</td><td>nije rezistivan, stani</td><td>rezistivan</td></tr>
+<tr><td>2. Da li je slika linija?</td><td>regularan</td><td>singularan (tačka ili ravan)</td></tr>
+<tr><td>3. Da li se $t$ pojavljuje samo za sebe, npr. $R(t)$?</td><td>vremenski promenljiv</td><td>vremenski nepromenljiv</td></tr>
+<tr><td>4. Da li je linija prava?</td><td>kroz $(0,0)$ → linearan; promašuje → afin</td><td>nelinearan</td></tr>
+</table>
+
 <div class="ex">
 <p>Pitanje (rok 2007): element je opisan sa $u=Ri+U$, $R=2\,\text{k}\Omega$, $U=-1\,$V. Da li je linearan? Pasivan?</p>
-<p><b>1. Linearan?</b> Linearan znači prava kroz $(0,0)$. Za $i=0$: $u=U=-1\,$V$\neq0$ → prava ne prolazi kroz početak → <b>nije linearan, nego afin</b>.</p>
-<p><b>2. Pasivan?</b> Uslov (videćeš u <a href="#pas">3.5</a>): afini jednopristup je pasivan ⇔ $R\ge0$ i $U=0$. Ovde $U=-1\neq0$ → <b>nije pasivan</b> (aktivan je).</p>
-<p class="rez">Linearnost: gledamo da li karakteristika prolazi kroz nulu. Pasivnost: uslov $R\ge0\wedge E=0$ — svaki element koji ima „ugrađen izvor” ($E\neq0$) je aktivan.</p>
+<p><b>1. Nacrtaj pravu</b> pomoću dve tačke. Za $i=0$: $u=-1\,$V. Za $u=0$: $0=2\,\text{k}\Omega\cdot i-1\,\text{V}$ → $i=0{,}5\,$mA.</p>
+<div class="skc hand pan p1"><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/><path class="th" d="M35,123L200,13"/><circle class="dot" cx="73" cy="98" r="6"/><circle class="dot" cx="120" cy="67" r="6"/><circle class="dot" cx="96" cy="82.5" r="6"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text><text x="94" y="118" text-anchor="middle">−1 V</text><text x="132" y="78" text-anchor="start">0,5 mA</text><text x="86" y="74" text-anchor="end">P</text></svg><p class="cap">$u=2\,\text{k}\Omega\cdot i-1\,\text{V}$. Prava promašuje početak. U tački $P$ je $u\lt0$, a $i\gt0$.</p></div></div>
+<p><b>2. Linearan?</b> Stavi $i=0$: dobiješ $u=-1\,$V, a ne $0$. Prava ne prolazi kroz početak → <b>nije linearan, nego afin</b>.</p>
+<p><b>3. Pasivan?</b> Pasivan element nikad ne daje snagu: $p=u\cdot i\ge0$ u svakoj tački. Uzmi tačku $P$: $i=0{,}25\,$mA → $u=0{,}5-1=-0{,}5\,$V → $p=-0{,}125\,$mW $\lt0$. Tu element daje snagu → <b>nije pasivan</b>.</p>
+<p>Opšte pravilo (<a href="#pas">3.5</a>): afini jednopristup je pasivan ⇔ $R\ge0$ i $U=0$.</p>
+<p class="rez">Za linearnost smo proverili samo jednu stvar: da li prava prolazi kroz nulu. Za pasivnost smo našli jednu tačku sa negativnom snagom, a jedna je dovoljna da element nije pasivan.</p>
+</div>
+
+<div class="ex">
+<p><b>Probaj sam</b>, pa otvori rešenje. Kakav je element?</p>
+<p>a) $u=5i$ &nbsp;&nbsp; b) $u=5i+3$ &nbsp;&nbsp; c) $i=0$ &nbsp;&nbsp; d) $u=2\dfrac{di}{dt}$ &nbsp;&nbsp; e) $u=(2+\sin t)\,i$ &nbsp;&nbsp; f) $u=i^3$ &nbsp;&nbsp; g) $u=0$ i $i=0$</p>
+<details><summary>Rešenje</summary>
+<ul>
+<li><b>a)</b> rezistivan, regularan, nepromenljiv, <b>linearan</b>: prava kroz početak (otpornik $5\,\Omega$).</li>
+<li><b>b)</b> rezistivan, regularan, nepromenljiv, <b>afin</b>: za $i=0$ je $u=3\neq0$.</li>
+<li><b>c)</b> rezistivan, regularan, nepromenljiv, <b>linearan</b>: otvorena veza, prava je sama $u$-osa.</li>
+<li><b>d)</b> <b>nije rezistivan</b>: ima izvod (kalem).</li>
+<li><b>e)</b> rezistivan, regularan, <b>linearan</b>, ali <b>vremenski promenljiv</b>: u svakom trenutku prava kroz početak, samo se nagib menja.</li>
+<li><b>f)</b> rezistivan, regularan, nepromenljiv, <b>nelinearan</b>: prolazi kroz početak, ali je kriva. Prolazak kroz nulu nije dovoljan.</li>
+<li><b>g)</b> rezistivan, <b>singularan</b>: dve jednačine, slika je tačka (nulator).</li>
+</ul>
+</details>
 </div>
 </div>
 

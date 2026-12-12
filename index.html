@@ -101,7 +101,7 @@ details .rez,.ex .rez{margin:10px 0 4px}
 <div class="top">
 <nav>
 <b>Start:</b><a href="#kako">Kako izgleda K1</a><a href="#pod">Podsetnici</a>
-<b>Teorija:</b><a href="#top">Topologija</a><a href="#kz">Kirhof</a><a href="#graf">Stablo, konture</a><a href="#rel">Rez. elementi</a><a href="#mat">Matrice</a><a href="#forme">Forme r g h k a b</a><a href="#nulor">Nulor, izvori</a><a href="#pas">Pasivnost</a><a href="#jed">Jedinstvenost</a>
+<b>Teorija:</b><a href="#top">Topologija</a><a href="#kz">Kirhof</a><a href="#graf">Stablo, konture</a><a href="#rel">Rez. elementi</a><a href="#mat">Matrice</a><a href="#forme">Forme r g h k a b</a><a href="#nulor">Nulor, izvori</a><a href="#rec">Recipročnost</a><a href="#pas">Pasivnost</a><a href="#jed">Jedinstvenost</a>
 <b>Zadatak 1:</b><a href="#tablo">Tablo</a><a href="#ig">Strujni/naponski graf</a><a href="#z1p">Primeri Z1</a><a href="#pwl">Diode, radna prava</a>
 <b>Zadatak 2:</b><a href="#lc">L i C</a><a href="#deg">Degeneracije</a><a href="#js">Jednačine stanja</a><a href="#kh">Kejli-Hamilton</a><a href="#rui">Rešavanje RUI</a><a href="#ht">h(t)</a><a href="#z2p">Primeri Z2</a>
 <b>Kraj:</b><a href="#teor">Teorijska pitanja</a><a href="#vez">Vežba</a><a href="#bub">Bubalica</a>
@@ -710,121 +710,288 @@ $$\begin{bmatrix}A&B\\C&D\end{bmatrix}^{-1}=\frac{1}{AD-BC}\begin{bmatrix}D&-B\\
 
 <h2 id="nulor">3.3 Nulor, kontrolisani izvori, transformator, žirator</h2>
 <div class="card">
-<h4>Nulor = idealni operacioni pojačavač</h4>
-<p>Ako u <b>a-formi</b> stave svi parametri nula: $u_1=0\cdot u_2+0\cdot(-i_2)$, $i_1=0$ → <b>$u_1=0$, $i_1=0$</b> (nulator na pristupu 1), a $u_2$, $i_2$ bilo šta (norator na pristupu 2). Par nulator + norator = <b>nulor</b>.</p>
-<div class="skc hand"><svg viewBox="0 0 580 170"><g filter="url(#hand)">
-<path class="w" d="M60,50L60,120L130,85Z"/>
-<path class="w" d="M20,62H60M20,108H60M130,85H200"/>
+<p><b>Cela lekcija u jednoj rečenici:</b> ovo je spisak posebnih elemenata. Za svaki treba da znaš dve jednačine i da umeš da ih ubaciš u kolo.</p>
 
-<use href="#sO" transform="translate(300,40) rotate(90)"/>
-<path class="w" d="M260,40H300M260,100H300"/>
-<use href="#sN" transform="translate(450,40) rotate(90)"/>
-<path class="w" d="M410,40H450M450,100V140H420"/>
-</g><text x="64" y="70">−</text><text x="64" y="112">+</text><text x="10" y="58">a</text><text x="10" y="128">b</text><text x="190" y="78">izlaz</text><text x="215" y="90" font-size="24">⇔</text><text x="315" y="75">nulator</text><text x="315" y="95">u=0, i=0</text><text x="250" y="45">a</text><text x="250" y="105">b</text><text x="465" y="75">norator</text><text x="465" y="95">bilo šta</text><text x="380" y="35">izlaz</text><text x="372" y="146">masa</text></svg><p class="cap">Idealni OP: između ulaza $a$ i $b$ je nulator (nema napona, nema struje), između izlaza i mase je norator.</p></div>
-<p class="fw">kod idealnog OP: napon između ulaza je 0, struja u ulaze je 0 (nulator), a izlaz daje kakav god napon i struju treba (norator). Kad u zadatku vidiš OP — odmah ga zameni nulorom.</p>
-
-<h4>Četiri kontrolisana izvora (kad je samo jedan parametar $\neq0$)</h4>
+<h4>Korak 1: šta je nulator, a šta norator</h4>
+<p>Zamisli dve tačke u kolu, P i Q. Između njih možeš da staviš četiri „krajnje” stvari. Prve dve već znaš:</p>
+<div class="skc hand pan p2 mini"><div><svg viewBox="0 0 260 100"><g filter="url(#hand)"><circle class="nod" cx="30" cy="60" r="5"/><circle class="nod" cx="230" cy="60" r="5"/><path class="w" d="M35,60H225"/></g><text x="30" y="40" text-anchor="middle">P</text><text x="230" y="40" text-anchor="middle">Q</text></svg><p class="cap"><b>Kratak spoj</b> (žica)<br>napon: mora 0<br>struja: bilo koja</p></div><div><svg viewBox="0 0 260 100"><g filter="url(#hand)"><circle class="nod" cx="30" cy="60" r="5"/><circle class="nod" cx="230" cy="60" r="5"/><path class="w" d="M35,60H90M170,60H225"/></g><text x="30" y="40" text-anchor="middle">P</text><text x="230" y="40" text-anchor="middle">Q</text></svg><p class="cap"><b>Otvorena veza</b> (prekid)<br>napon: bilo koji<br>struja: mora 0</p></div><div><svg viewBox="0 0 260 100"><g filter="url(#hand)"><circle class="nod" cx="30" cy="60" r="5"/><circle class="nod" cx="230" cy="60" r="5"/><path class="w" d="M35,60H100M160,60H225"/><use href="#sO" transform="translate(100,60) rotate(0)"/></g><text x="30" y="40" text-anchor="middle">P</text><text x="230" y="40" text-anchor="middle">Q</text></svg><p class="cap"><b>Nulator</b><br>napon: mora 0<br>struja: mora 0</p></div><div><svg viewBox="0 0 260 100"><g filter="url(#hand)"><circle class="nod" cx="30" cy="60" r="5"/><circle class="nod" cx="230" cy="60" r="5"/><path class="w" d="M35,60H100M160,60H225"/><use href="#sN" transform="translate(100,60) rotate(0)"/></g><text x="30" y="40" text-anchor="middle">P</text><text x="230" y="40" text-anchor="middle">Q</text></svg><p class="cap"><b>Norator</b><br>napon: bilo koji<br>struja: bilo koja</p></div></div>
+<p><b>Nulator</b> = žica i prekid <b>istovremeno</b>. Kao žica: P i Q su na istom potencijalu. Kao prekid: kroz njega ništa ne teče.</p>
+<p><b>Norator</b> = suprotno, ne postavlja nikakav uslov. Kolo oko njega odredi koliki su mu napon i struja. Zamisli izvor koji se <b>sam podesi</b> na tačno onoliko koliko treba.</p>
 <table>
-<tr><th>Ime</th><th>Forma</th><th>KR</th><th>Ulaz je…</th></tr>
-<tr><td><b>SKNI</b> (strujom kontrolisan naponski izvor)</td><td>r, $r_{21}=r$</td><td>$u_1=0$, $u_2=r\,i_1$</td><td>kratak spoj</td></tr>
-<tr><td><b>NKSI</b> (naponom kontrolisan strujni izvor)</td><td>g, $g_{21}=g$</td><td>$i_1=0$, $i_2=g\,u_1$</td><td>otvorena veza</td></tr>
-<tr><td><b>SKSI</b> (strujom kontrolisan strujni izvor)</td><td>h, $h_{21}=\gamma$</td><td>$u_1=0$, $i_2=\gamma\,i_1$</td><td>kratak spoj</td></tr>
-<tr><td><b>NKNI</b> (naponom kontrolisan naponski izvor)</td><td>k, $k_{21}=\mu$</td><td>$i_1=0$, $u_2=\mu\,u_1$</td><td>otvorena veza</td></tr>
+<tr><th></th><th>Koliko ti jednačina daje</th><th>Šta radiš sa njim u zadatku</th></tr>
+<tr><td><b>Nulator</b> (jedan oval)</td><td>dve: $u=0$ i $i=0$</td><td>izjednačiš potencijale i preskočiš struju</td></tr>
+<tr><td><b>Norator</b> (dva kruga)</td><td>nijednu</td><td>ne pišeš ništa o njemu; njegov napon i struju dobiješ na kraju iz SKZ i NKZ</td></tr>
 </table>
-<p class="fw">prvo slovo kaže ko kontroliše (S = struja, N = napon), drugo šta je izvor (N = naponski, S = strujni). Kad kontrolu meriš strujom — ulaz je kratak spoj (ampermetar); kad meriš naponom — ulaz je otvoren (voltmetar). Kad $r,g,\gamma,\mu\to\infty$, svi postaju nulor.</p>
-<p><b>Dva bazisa</b> (pitanje sa I kol. 2007): svi linearni rezistivni elementi mogu se napraviti od 1) <b>četiri kontrolisana izvora + linearni otpornici</b>, ili 2) <b>nulator + norator + otpornik</b>. Ekvivalentni su jer se svaki kontrolisani izvor može napraviti od nulora i otpornika (vidi primer dole), a nulor je granični slučaj kontrolisanog izvora ($\mu\to\infty$).</p>
+<p class="fw">svaki običan element daje 1 jednačinu. Nulator daje 2, norator 0. Zajedno $2+0=2$, isto kao dva obična elementa. Zato uvek idu u paru, a taj par je <b>nulor</b>. Nijedan od njih ne postoji sam kao komponenta.</p>
 
-<h4>Idealni dvopristupni elementi sa obostranom spregom</h4>
+<h4>Korak 2: čemu nulor služi</h4>
+<p>Idealni <b>operacioni pojačavač</b> (OP) radi baš to:</p>
+<div class="skc hand pan p2"><div><svg viewBox="0 0 310 200"><g filter="url(#hand)"><path class="w" d="M40,70H110M40,130H110M178,100H270"/><path class="w" d="M110,58V142L178,100Z"/><circle class="nod" cx="40" cy="70" r="5"/><circle class="nod" cx="40" cy="130" r="5"/><circle class="nod" cx="270" cy="100" r="5"/></g><text x="124" y="78" text-anchor="middle">−</text><text x="120" y="130" text-anchor="middle">+</text><text x="24" y="75" text-anchor="middle">a</text><text x="24" y="135" text-anchor="middle">b</text><text x="262" y="86" text-anchor="middle">izlaz</text></svg><p class="cap"><b>Operacioni pojačavač</b>: dva ulaza ($-$ i $+$) i jedan izlaz.</p></div><div><svg viewBox="0 0 310 200"><g filter="url(#hand)"><path class="w" d="M40,70H90M40,130H90M200,70H270M200,130V150"/><use href="#sO" transform="translate(90,70) rotate(90)"/><use href="#sN" transform="translate(200,70) rotate(90)"/><path class="w" d="M188,150H212M193,155H207M197,160H203"/><circle class="nod" cx="40" cy="70" r="5"/><circle class="nod" cx="40" cy="130" r="5"/><circle class="nod" cx="270" cy="70" r="5"/></g><text x="24" y="75" text-anchor="middle">a</text><text x="24" y="135" text-anchor="middle">b</text><text x="112" y="106" text-anchor="start">nulator</text><text x="218" y="106" text-anchor="start">norator</text><text x="262" y="56" text-anchor="middle">izlaz</text><text x="200" y="184" text-anchor="middle">masa</text></svg><p class="cap"><b>Nulor</b> umesto njega: nulator između ulaza, norator od izlaza do mase.</p></div></div>
+<ul><li>ulazi ne vuku struju, a izlaz namesti da ulazi budu na istom potencijalu → između ulaza je <b>nulator</b>;</li>
+<li>izlaz daje koliki god napon i struju treba → od izlaza do mase je <b>norator</b>.</li></ul>
+<p class="fw">vidiš OP u zadatku → precrtaj kolo, trougao zameni nulatorom i noratorom. Dalje rešavaš obično kolo.</p>
+<div class="ex">
+<p><b>OP sa dva otpornika.</b> $u_g=2\,$V, $R_1=1\,\text{k}\Omega$, $R_2=3\,\text{k}\Omega$. Koliki je $u_o$?</p>
+<div class="skc hand pan p2"><div><svg viewBox="0 0 360 200"><g filter="url(#hand)"><use href="#sV" transform="translate(40,150) rotate(-90)"/><path class="w" d="M40,90V70H70M130,70H160M40,150V170H320"/><use href="#sR" transform="translate(70,70) rotate(0)"/><path class="w" d="M160,70V28H195M255,28H300V90M160,70H195M195,110H178V170M263,90H320"/><use href="#sR" transform="translate(195,28) rotate(0)"/><path class="w" d="M195,48V132L263,90Z"/><circle class="dot" cx="160" cy="70" r="4"/><circle class="dot" cx="300" cy="90" r="4"/><circle class="dot" cx="178" cy="170" r="4"/><circle class="nod" cx="330" cy="90" r="5"/><circle class="nod" cx="330" cy="170" r="5"/></g><text x="16" y="84" text-anchor="middle">u_g</text><text x="100" y="96" text-anchor="middle">R₁</text><text x="225" y="56" text-anchor="middle">R₂</text><text x="208" y="76" text-anchor="middle">−</text><text x="208" y="118" text-anchor="middle">+</text><text x="160" y="92" text-anchor="end">N</text><text x="336" y="136" text-anchor="middle">u_o</text></svg><p class="cap"><b>Zadatak</b>: kolo sa OP.</p></div><div><svg viewBox="0 0 360 200"><g filter="url(#hand)"><use href="#sV" transform="translate(40,150) rotate(-90)"/><path class="w" d="M40,90V70H70M130,70H160M40,150V170H320"/><use href="#sR" transform="translate(70,70) rotate(0)"/><path class="w" d="M160,70V28H195M255,28H290V70H330M160,70V90M160,150V170M290,70V90M290,150V170"/><use href="#sR" transform="translate(195,28) rotate(0)"/><use href="#sO" transform="translate(160,90) rotate(90)"/><use href="#sN" transform="translate(290,90) rotate(90)"/><circle class="dot" cx="160" cy="70" r="4"/><circle class="dot" cx="290" cy="70" r="4"/><circle class="dot" cx="160" cy="170" r="4"/><circle class="dot" cx="290" cy="170" r="4"/><circle class="nod" cx="330" cy="70" r="5"/><circle class="nod" cx="330" cy="170" r="5"/><path class="ar" d="M76,50H120"/><path class="ar" d="M200,12H244"/></g><text x="16" y="84" text-anchor="middle">u_g</text><text x="100" y="96" text-anchor="middle">R₁</text><text x="225" y="56" text-anchor="middle">R₂</text><text x="98" y="40" text-anchor="middle">i</text><text x="262" y="16" text-anchor="middle">i</text><text x="148" y="92" text-anchor="end">N</text><text x="338" y="126" text-anchor="middle">u_o</text></svg><p class="cap"><b>Isto kolo, OP zamenjen nulorom.</b> Struja $i$ ne može u nulator, pa sva ide kroz $R_2$.</p></div></div>
+<p><b>1. Napon nulatora je 0:</b> N je na istom potencijalu kao masa → $V_N=0$.</p>
+<p><b>2. Struja kroz $R_1$:</b> levi kraj je na $2\,$V, desni na $0$ → $i=\dfrac{2-0}{1\,\text{k}\Omega}=2\,$mA.</p>
+<p><b>3. Struja nulatora je 0:</b> u čvoru N nema kuda nego kroz $R_2$. I tamo teče $2\,$mA.</p>
+<p><b>4. Napon na $R_2$:</b> $3\,\text{k}\Omega\cdot2\,\text{mA}=6\,$V. Struja teče od N ka izlazu, pa je izlaz za $6\,$V <b>niži</b> od N: $\;u_o=0-6=-6\,$V.</p>
+<p class="ans">$u_o=-6\,$V. Sa slovima: $u_o=-\dfrac{R_2}{R_1}u_g$.</p>
+<p class="rez">Jednu činjenicu o nulatoru ($u=0$) iskoristili smo u koraku 1, drugu ($i=0$) u koraku 3. O noratoru nismo napisali ništa. On je samo „namestio” $-6\,$V.</p>
+</div>
+<p><b>Za teoriju:</b> nulor je a-forma u kojoj su svi parametri nula: $u_1=0$, $i_1=0$ (nulator levo), a $u_2$ i $i_2$ bilo šta (norator desno).</p>
+
+<h4>Korak 3: četiri kontrolisana izvora</h4>
+<p>Običan izvor daje ono što na njemu piše. <b>Kontrolisani</b> izvor gleda napon ili struju na drugom mestu u kolu, pa to pomnoži nekim brojem. Crta se kao romb.</p>
+<p>Ime čitaš ovako: <b>S</b>K<b>N</b>I = <b>s</b>trujom kontrolisan <b>n</b>aponski izvor. Prvo slovo kaže šta gleda, treće šta daje.</p>
+<div class="skc hand pan p2"><div><svg viewBox="0 0 310 170"><g filter="url(#hand)"><circle class="nod" cx="30" cy="40" r="5"/><circle class="nod" cx="30" cy="140" r="5"/><circle class="nod" cx="270" cy="40" r="5"/><circle class="nod" cx="270" cy="140" r="5"/><path class="w" d="M30,40H95V140H30"/><path class="w" d="M270,40H180V60M180,120V140H270"/><use href="#sDV" transform="translate(180,120) rotate(-90)"/><path class="ar" d="M42,26H78"/></g><text x="204" y="96" text-anchor="start">r·i₁</text><text x="60" y="18" text-anchor="middle">i₁</text></svg><p class="cap"><b>SKNI</b>: $u_1=0$, $\;u_2=r\,i_1$</p></div><div><svg viewBox="0 0 310 170"><g filter="url(#hand)"><circle class="nod" cx="30" cy="40" r="5"/><circle class="nod" cx="30" cy="140" r="5"/><circle class="nod" cx="270" cy="40" r="5"/><circle class="nod" cx="270" cy="140" r="5"/><path class="w" d="M30,40H85M30,140H85"/><circle class="dot" cx="85" cy="40" r="3"/><circle class="dot" cx="85" cy="140" r="3"/><path class="w" d="M270,40H180V60M180,120V140H270"/><use href="#sDJ" transform="translate(180,60) rotate(90)"/></g><text x="204" y="96" text-anchor="start">g·u₁</text><text x="30" y="66" text-anchor="middle">+</text><text x="30" y="96" text-anchor="middle">u₁</text><text x="30" y="128" text-anchor="middle">−</text></svg><p class="cap"><b>NKSI</b>: $i_1=0$, $\;i_2=g\,u_1$</p></div><div><svg viewBox="0 0 310 170"><g filter="url(#hand)"><circle class="nod" cx="30" cy="40" r="5"/><circle class="nod" cx="30" cy="140" r="5"/><circle class="nod" cx="270" cy="40" r="5"/><circle class="nod" cx="270" cy="140" r="5"/><path class="w" d="M30,40H95V140H30"/><path class="w" d="M270,40H180V60M180,120V140H270"/><use href="#sDJ" transform="translate(180,60) rotate(90)"/><path class="ar" d="M42,26H78"/></g><text x="204" y="96" text-anchor="start">γ·i₁</text><text x="60" y="18" text-anchor="middle">i₁</text></svg><p class="cap"><b>SKSI</b>: $u_1=0$, $\;i_2=\gamma\,i_1$</p></div><div><svg viewBox="0 0 310 170"><g filter="url(#hand)"><circle class="nod" cx="30" cy="40" r="5"/><circle class="nod" cx="30" cy="140" r="5"/><circle class="nod" cx="270" cy="40" r="5"/><circle class="nod" cx="270" cy="140" r="5"/><path class="w" d="M30,40H85M30,140H85"/><circle class="dot" cx="85" cy="40" r="3"/><circle class="dot" cx="85" cy="140" r="3"/><path class="w" d="M270,40H180V60M180,120V140H270"/><use href="#sDV" transform="translate(180,120) rotate(-90)"/></g><text x="204" y="96" text-anchor="start">μ·u₁</text><text x="30" y="66" text-anchor="middle">+</text><text x="30" y="96" text-anchor="middle">u₁</text><text x="30" y="128" text-anchor="middle">−</text></svg><p class="cap"><b>NKNI</b>: $i_1=0$, $\;u_2=\mu\,u_1$</p></div></div>
 <table>
-<tr><th>Element</th><th>KR</th><th>Ulazna otpornost kad je pristup 2 zatvoren sa $Z$</th></tr>
-<tr><td><b>Idealni transformator</b> $m:1$ (h-forma)</td><td>$u_1=m\,u_2$, $\ i_2=-m\,i_1$</td><td>$Z_{ul}=m^2Z$ (pozitivni impedansni konvertor)</td></tr>
-<tr><td><b>Idealni žirator</b> $\alpha$ (r-forma)</td><td>$u_1=-\alpha i_2$, $\ u_2=\alpha i_1$</td><td>$Z_{ul}=\dfrac{\alpha^2}{Z}$ (pozitivni impedansni invertor)</td></tr>
-<tr><td>NIC (negativni imp. konvertor)</td><td>h-forma sa $\begin{bmatrix}0&k\\k&0\end{bmatrix}$</td><td>$Z_{ul}=-k^2Z$</td></tr>
-<tr><td>NIV (negativni imp. invertor)</td><td>r-forma sa $\begin{bmatrix}0&r\\r&0\end{bmatrix}$</td><td>$Z_{ul}=-r^2/Z$</td></tr>
+<tr><th>Izvor</th><th>Gleda</th><th>Ulaz je</th><th>Daje</th><th>Forma</th></tr>
+<tr><td><b>SKNI</b></td><td>struju $i_1$</td><td>kratak spoj</td><td>napon $r\,i_1$</td><td>r, samo $r_{21}\neq0$</td></tr>
+<tr><td><b>NKSI</b></td><td>napon $u_1$</td><td>otvoren</td><td>struju $g\,u_1$</td><td>g, samo $g_{21}\neq0$</td></tr>
+<tr><td><b>SKSI</b></td><td>struju $i_1$</td><td>kratak spoj</td><td>struju $\gamma\,i_1$</td><td>h, samo $h_{21}\neq0$</td></tr>
+<tr><td><b>NKNI</b></td><td>napon $u_1$</td><td>otvoren</td><td>napon $\mu\,u_1$</td><td>k, samo $k_{21}\neq0$</td></tr>
 </table>
-<p class="fw">transformator „preslikava” otpornik na ulaz pomnožen sa $m^2$. Žirator ga „obrće”: od otpornika $Z$ napravi $\alpha^2/Z$ — od kondenzatora napravi kalem i obratno, od naponskog izvora strujni. Oba su <b>pasivna i bez gubitaka</b> (ukupna snaga $u_1i_1+u_2i_2=0$).</p>
+<p class="fw">zašto je ulaz nekad žica, a nekad prekid? Struju meriš ampermetrom, a idealan ampermetar je žica. Napon meriš voltmetrom, a idealan voltmetar je prekid.</p>
+<p><b>Dva bazisa</b> (pitanje, I kol. 2007). Svaki linearni rezistivni element može da se sastavi od: (1) četiri kontrolisana izvora i otpornika, ili (2) nulatora, noratora i otpornika. Veza između njih: kad pojačanje $r,g,\gamma,\mu$ ide u beskonačno, kontrolisani izvor postane nulor.</p>
+
+<h4>Korak 4: transformator i žirator</h4>
+<div class="skc hand pan p2"><div><svg viewBox="0 0 330 200"><g filter="url(#hand)"><path class="w" d="M40,50H145M40,170H145M175,50H270V80M270,140V170H175"/><path class="w" d="M145,55V50M145,115V170"/><use href="#sL" transform="translate(145,55) rotate(90)"/><use href="#sL" transform="translate(175,115) rotate(-90)"/><path class="w" d="M175,55V50M175,115V170"/><circle class="dot" cx="132" cy="60" r="4"/><circle class="dot" cx="188" cy="60" r="4"/><use href="#sR" transform="translate(270,80) rotate(90)"/><circle class="nod" cx="40" cy="50" r="5"/><circle class="nod" cx="40" cy="170" r="5"/><circle class="dot" cx="270" cy="50" r="4"/><circle class="dot" cx="270" cy="170" r="4"/><path class="ar" d="M52,38H90"/><path class="ar" d="M256,38H222"/></g><text x="70" y="28" text-anchor="middle">i₁</text><text x="240" y="28" text-anchor="middle">i₂</text><text x="290" y="116" text-anchor="start">Z</text><text x="40" y="74" text-anchor="middle">+</text><text x="40" y="116" text-anchor="middle">u₁</text><text x="40" y="160" text-anchor="middle">−</text><text x="238" y="78" text-anchor="middle">+</text><text x="238" y="116" text-anchor="middle">u₂</text><text x="238" y="158" text-anchor="middle">−</text><text x="160" y="36" text-anchor="middle">m : 1</text></svg><p class="cap"><b>Idealni transformator</b>: $u_1=m\,u_2$, $\;i_2=-m\,i_1$</p></div><div><svg viewBox="0 0 330 200"><g filter="url(#hand)"><path class="w" d="M40,50H136M40,170H136M184,50H270V80M270,140V170H184"/><path class="w" d="M136,50V80M136,140V170M184,50V80M184,140V170M136,80A18,30 0 0 1 136,140M184,80A18,30 0 0 0 184,140"/><path class="ar" d="M138,40H180"/><use href="#sR" transform="translate(270,80) rotate(90)"/><circle class="nod" cx="40" cy="50" r="5"/><circle class="nod" cx="40" cy="170" r="5"/><circle class="dot" cx="270" cy="50" r="4"/><circle class="dot" cx="270" cy="170" r="4"/><path class="ar" d="M52,38H90"/><path class="ar" d="M256,38H222"/></g><text x="70" y="28" text-anchor="middle">i₁</text><text x="240" y="28" text-anchor="middle">i₂</text><text x="290" y="116" text-anchor="start">Z</text><text x="40" y="74" text-anchor="middle">+</text><text x="40" y="116" text-anchor="middle">u₁</text><text x="40" y="160" text-anchor="middle">−</text><text x="238" y="78" text-anchor="middle">+</text><text x="238" y="116" text-anchor="middle">u₂</text><text x="238" y="158" text-anchor="middle">−</text><text x="160" y="30" text-anchor="middle">α</text></svg><p class="cap"><b>Idealni žirator</b>: $u_1=-\alpha\,i_2$, $\;u_2=\alpha\,i_1$</p></div></div>
+<p><b>Transformator $m:1$</b> deli napon sa $m$, a struju množi sa $m$. Primer: $m=2$, $Z=5\,\Omega$, $u_1=10\,$V.</p>
+<ul><li>$u_2=\dfrac{u_1}{m}=5\,$V;</li>
+<li>kroz $Z$ teče $\dfrac55=1\,$A nadole. Ta struja <b>izlazi</b> iz transformatora, a $i_2$ ulazi, pa je $i_2=-1\,$A;</li>
+<li>iz $i_2=-m\,i_1$: $\;i_1=0{,}5\,$A;</li>
+<li>izvor vidi otpornost $\dfrac{u_1}{i_1}=\dfrac{10}{0{,}5}=20\,\Omega$, a to je $m^2Z=4\cdot5$ ✓.</li></ul>
+<p><b>Žirator</b> ukršta: napon jedne strane pravi od struje druge. Primer: $\alpha=10\,\Omega$, $Z=5\,\Omega$, $i_1=1\,$A.</p>
+<ul><li>$u_2=\alpha i_1=10\,$V;</li>
+<li>kroz $Z$ teče $\dfrac{10}5=2\,$A nadole → $i_2=-2\,$A;</li>
+<li>$u_1=-\alpha i_2=20\,$V;</li>
+<li>izvor vidi $\dfrac{20}{1}=20\,\Omega$, a to je $\dfrac{\alpha^2}{Z}=\dfrac{100}5$ ✓.</li></ul>
+<table>
+<tr><th></th><th>Šta vidiš sa ulaza</th><th>Rečima</th></tr>
+<tr><td>Transformator</td><td>$Z_{ul}=m^2Z$</td><td>isti element, samo uvećan</td></tr>
+<tr><td>Žirator</td><td>$Z_{ul}=\dfrac{\alpha^2}Z$</td><td><b>obrnut</b>: veliko postaje malo, kondenzator postaje kalem</td></tr>
+</table>
 <div class="ex">
-<p>Pokaži da transformator $m:1$ zatvoren otpornikom $Z$ ima $Z_{ul}=m^2Z$.</p>
-<p><b>1. KR transformatora:</b> $u_1=mu_2$, $i_2=-mi_1$ ⇒ $i_1=-\frac1m i_2$.</p>
-<p><b>2. Otpornik na pristupu 2:</b> struja $-i_2$ teče kroz $Z$ odozgo nadole, pa $u_2=Z\cdot(-i_2)$.</p>
-<p><b>3. Deli:</b> $Z_{ul}=\dfrac{u_1}{i_1}=\dfrac{m u_2}{-\frac1m i_2}=m^2\cdot\dfrac{u_2}{-i_2}=m^2Z$.</p>
-<p class="rez">Ulazna otpornost = $u_1/i_1$; oba izraza zamenili smo preko pristupa 2 pomoću KR, a na kraju iskoristili KR otpornika.</p>
+<p><b>Isto sa slovima</b> (tako se traži na ispitu): pokaži da je $Z_{ul}=m^2Z$.</p>
+<p><b>1.</b> Jednačine transformatora: $u_1=m\,u_2$, a iz $i_2=-m\,i_1$ sledi $i_1=\dfrac{-i_2}{m}$.</p>
+<p><b>2.</b> Jednačina otpornika: kroz njega nadole teče $-i_2$, pa je $u_2=Z\cdot(-i_2)$.</p>
+<p><b>3.</b> Podeli: $\;Z_{ul}=\dfrac{u_1}{i_1}=\dfrac{m\,u_2}{\frac{-i_2}{m}}=m^2\cdot\dfrac{u_2}{-i_2}=m^2Z$ ∎</p>
+<p class="rez">Ulazna otpornost je uvek $u_1/i_1$. Oba broja smo izrazili preko desne strane, jer tamo znamo otpornik. Za žirator je postupak isti.</p>
 </div>
+<p><b>Kako se prave od kontrolisanih izvora</b> (T2, april i jul 2009): pogledaj svaku jednačinu posebno. Jednačina „$u=\dots$” je naponski izvor, jednačina „$i=\dots$” je strujni izvor.</p>
+<div class="skc hand pan p2"><div><svg viewBox="0 0 320 170"><g filter="url(#hand)"><path class="w" d="M30,40H110V60M110,120V140H30M290,40H210V60M210,120V140H290"/><use href="#sDV" transform="translate(110,120) rotate(-90)"/><use href="#sDJ" transform="translate(210,120) rotate(-90)"/><circle class="nod" cx="30" cy="40" r="5"/><circle class="nod" cx="30" cy="140" r="5"/><circle class="nod" cx="290" cy="40" r="5"/><circle class="nod" cx="290" cy="140" r="5"/><path class="ar" d="M42,26H80"/><path class="ar" d="M278,26H240"/></g><text x="60" y="18" text-anchor="middle">i₁</text><text x="260" y="18" text-anchor="middle">i₂</text><text x="30" y="66" text-anchor="middle">+</text><text x="30" y="96" text-anchor="middle">u₁</text><text x="30" y="128" text-anchor="middle">−</text><text x="290" y="66" text-anchor="middle">+</text><text x="290" y="96" text-anchor="middle">u₂</text><text x="290" y="128" text-anchor="middle">−</text><text x="88" y="96" text-anchor="end">m·u₂</text><text x="232" y="96" text-anchor="start">m·i₁</text></svg><p class="cap"><b>Transformator</b> = NKNI + SKSI. Desni izvor gura $m\,i_1$ nagore, a $i_2$ je nadole, pa je $i_2=-m\,i_1$.</p></div><div><svg viewBox="0 0 320 170"><g filter="url(#hand)"><path class="w" d="M30,40H110V60M110,120V140H30M290,40H210V60M210,120V140H290"/><use href="#sDV" transform="translate(110,120) rotate(-90)"/><use href="#sDV" transform="translate(210,120) rotate(-90)"/><circle class="nod" cx="30" cy="40" r="5"/><circle class="nod" cx="30" cy="140" r="5"/><circle class="nod" cx="290" cy="40" r="5"/><circle class="nod" cx="290" cy="140" r="5"/><path class="ar" d="M42,26H80"/><path class="ar" d="M278,26H240"/></g><text x="60" y="18" text-anchor="middle">i₁</text><text x="260" y="18" text-anchor="middle">i₂</text><text x="30" y="66" text-anchor="middle">+</text><text x="30" y="96" text-anchor="middle">u₁</text><text x="30" y="128" text-anchor="middle">−</text><text x="290" y="66" text-anchor="middle">+</text><text x="290" y="96" text-anchor="middle">u₂</text><text x="290" y="128" text-anchor="middle">−</text><text x="88" y="96" text-anchor="end">−α·i₂</text><text x="232" y="96" text-anchor="start">α·i₁</text></svg><p class="cap"><b>Žirator</b> = dva SKNI.</p></div></div>
+<p class="fw">postoje i „negativne” verzije: <b>NIC</b> daje $Z_{ul}=-k^2Z$, a <b>NIV</b> daje $Z_{ul}=-\dfrac{r^2}Z$. Isto kao transformator i žirator, samo sa minusom. Dovoljno je da ih prepoznaš po imenu.</p>
+
+<h4>Korak 5: „čemu je jednaka ova mreža?”</h4>
 <div class="ex">
-<p>Pokaži da je mreža od nulora i otpornika $R$ (sveska, vežbe) ekvivalentna <b>negativnom otporniku</b>: dobije se NKZ $u-0+Ri-0=0$.</p>
-<p><b>1.</b> Napon nulatora je 0, napon noratora ne ulazi u ovu konturu. NKZ po konturi: $u-u_{nulator}+Ri=0$, a $u_{nulator}=0$.</p>
-<p><b>2.</b> $u=-Ri$ → karakteristika je prava kroz početak sa nagibom $-R$ → <b>aktivni otpornik $-R$</b>.</p>
-<p class="rez">Kad u mreži sa nulorima pišeš jednačine, svaki nulator ti daje odmah dve „besplatne” jednačine ($u=0$, $i=0$). Zato se te mreže rešavaju brzo.</p>
+<p><b>Zadatak (vežbe):</b> nađi vezu $u$ i $i$.</p>
+<div class="skc hand pan p1"><div><svg viewBox="0 0 330 205"><g filter="url(#hand)"><path class="w" d="M30,50H125M185,50H280V80M280,140V170H185M125,170H30"/><use href="#sN" transform="translate(125,50) rotate(0)"/><use href="#sN" transform="translate(125,170) rotate(0)"/><use href="#sR" transform="translate(280,80) rotate(90)"/><path class="w" d="M80,50L97,64M144,101L230,170"/><use href="#sO" transform="translate(97,64) rotate(38.7)"/><path class="w" d="M80,170L97,156M144,119L230,50"/><use href="#sO" transform="translate(97,156) rotate(-38.7)"/><circle class="nod" cx="30" cy="50" r="5"/><circle class="nod" cx="30" cy="170" r="5"/><circle class="dot" cx="80" cy="50" r="4"/><circle class="dot" cx="80" cy="170" r="4"/><circle class="dot" cx="230" cy="50" r="4"/><circle class="dot" cx="230" cy="170" r="4"/><path class="ar" d="M36,36H70"/><path class="ar" d="M300,84V124"/></g><text x="54" y="26" text-anchor="middle">i</text><text x="312" y="106" text-anchor="start">i</text><text x="262" y="116" text-anchor="end">R</text><text x="230" y="36" text-anchor="middle">A</text><text x="230" y="194" text-anchor="middle">B</text><text x="80" y="34" text-anchor="middle">1</text><text x="80" y="196" text-anchor="middle">1'</text><text x="30" y="74" text-anchor="middle">+</text><text x="30" y="116" text-anchor="middle">u</text><text x="30" y="160" text-anchor="middle">−</text></svg><p class="cap">Dva nulatora ukršteno, dva noratora u linijama. Nulator spaja potencijale 1 i B, i potencijale 1' i A.</p></div></div>
+<p><b>1. Nulatori izjednačuju potencijale:</b> $V_1=V_B$ i $V_{1'}=V_A$.</p>
+<p><b>2. Nulatori ne vuku struju:</b> cela $i$ ide kroz gornji norator, pa kroz $R$ od A ka B → $V_A-V_B=R\,i$.</p>
+<p><b>3. Spoji:</b> $u=V_1-V_{1'}=V_B-V_A=-R\,i$.</p>
+<p class="ans">$u=-Ri$: mreža se ponaša kao <b>negativan otpornik</b> $-R$.</p>
+<p class="rez">Nulatori su „ukrstili” krajeve otpornika, pa je napon dobio minus. Postupak je uvek isti: prvo potencijali iz nulatora, pa struje, pa KR otpornika.</p>
+</div>
+
+<div class="ex">
+<p><b>Probaj sam</b>, pa otvori rešenje.</p>
+<p>a) Izvor $u_g$ je direktno na ulazu $+$ idealnog OP. Od ulaza $-$ ide $R_1$ ka masi i $R_2$ ka izlazu. $u_g=2\,$V, $R_1=1\,\text{k}\Omega$, $R_2=3\,\text{k}\Omega$. Koliki je $u_o$?</p>
+<p>b) Transformator $3:1$ zatvoren je sa $Z=2\,\Omega$. Koliko se vidi sa ulaza?</p>
+<p>c) Jednačine su $i_1=0$, $i_2=5u_1$. Koji je to izvor?</p>
+<details><summary>Rešenje</summary>
+<ul><li><b>a)</b> Nulator: ulaz $-$ je na istom potencijalu kao $+$, dakle $2\,$V. Kroz $R_1$ ka masi teče $2\,$mA. Nulator ne daje struju, pa ona dolazi sa izlaza kroz $R_2$: pad je $3\,\text{k}\Omega\cdot2\,\text{mA}=6\,$V. Izlaz je viši: $u_o=2+6=8\,$V.</li>
+<li><b>b)</b> $m^2Z=9\cdot2=18\,\Omega$.</li>
+<li><b>c)</b> Gleda napon, daje struju → <b>NKSI</b>, $g=5\,$S.</li></ul>
+</details>
 </div>
 </div>
 
-<h2>3.4 Recipročnost i simetričnost dvopristupa</h2>
+<h2 id="rec">3.4 Recipročnost i simetričnost dvopristupa</h2>
 <div class="card">
+<p><b>Cela lekcija u jednoj rečenici:</b> <b>recipročan</b> znači da leva strana utiče na desnu isto koliko desna na levu. <b>Simetričan</b> znači da kutiju možeš da okreneš naopačke i niko neće primetiti.</p>
+
+<h4>Korak 1: recipročan</h4>
+<p>Uzmi kolo iz 3.2 ($2\,\Omega$ i $1\,\Omega$) i uradi dva merenja:</p>
+<div class="skc hand pan p2"><div><svg viewBox="0 0 390 200"><g filter="url(#hand)"><path class="w" d="M40,50V80M40,140V170"/><use href="#sJ" transform="translate(40,140) rotate(-90)"/><path class="w" d="M40,50H70M130,50H185V80M185,140V170M40,170H320"/><use href="#sR" transform="translate(70,50) rotate(0)"/><use href="#sR" transform="translate(185,80) rotate(90)"/><circle class="dot" cx="185" cy="50" r="4"/><circle class="dot" cx="185" cy="170" r="4"/><path class="w" d="M185,50H320"/><path class="w" d="M320,50V92M320,128V170"/><circle class="nod" cx="320" cy="110" r="18"/></g><text x="100" y="82" text-anchor="middle">2 Ω</text><text x="204" y="116" text-anchor="start">1 Ω</text><text x="64" y="132" text-anchor="start">1 A</text><text x="320" y="116" text-anchor="middle">V</text><text x="348" y="116" text-anchor="start">1 V</text></svg><p class="cap"><b>Guram levo, merim desno.</b> 1 A teče kroz $1\,\Omega$ → vidim $1\,$V. To je $r_{21}=1$.</p></div><div><svg viewBox="0 0 390 200"><g filter="url(#hand)"><path class="w" d="M40,50V92M40,128V170"/><circle class="nod" cx="40" cy="110" r="18"/><path class="w" d="M40,50H70M130,50H185V80M185,140V170M40,170H320"/><use href="#sR" transform="translate(70,50) rotate(0)"/><use href="#sR" transform="translate(185,80) rotate(90)"/><circle class="dot" cx="185" cy="50" r="4"/><circle class="dot" cx="185" cy="170" r="4"/><path class="w" d="M185,50H320"/><path class="w" d="M320,50V80M320,140V170"/><use href="#sJ" transform="translate(320,140) rotate(-90)"/></g><text x="100" y="82" text-anchor="middle">2 Ω</text><text x="204" y="116" text-anchor="start">1 Ω</text><text x="40" y="116" text-anchor="middle">V</text><text x="12" y="82" text-anchor="middle">1 V</text><text x="344" y="116" text-anchor="start">1 A</text></svg><p class="cap"><b>Guram desno, merim levo.</b> Opet 1 A kroz $1\,\Omega$ → vidim $1\,$V. To je $r_{12}=1$.</p></div></div>
+<p>Oba puta isti broj → kolo je <b>recipročno</b>. U r-formi to je uslov $r_{12}=r_{21}$, tj. <b>brojevi na sporednoj dijagonali su jednaki</b>: $r=\begin{bmatrix}3&1\\1&1\end{bmatrix}$.</p>
+<p class="fw">$r_{21}$: guram struju u 1, gledam napon na 2. $r_{12}$: guram u 2, gledam na 1.</p>
+<p><b>Korisno znati:</b> kutija u kojoj su samo otpornici (i transformatori) je <b>uvek</b> recipročna. Kontrolisani izvori i žirator nisu, jer kod njih $1$ utiče na $2$ drugačije nego $2$ na $1$.</p>
+
+<h4>Korak 2: simetričan</h4>
+<p>Recipročan, <b>i još</b> oba pristupa izgledaju isto:</p>
+<div class="skc hand pan p2"><div><svg viewBox="0 0 360 200"><g filter="url(#hand)"><path class="w" d="M40,50H70M130,50H185V80M185,140V170M40,170H320"/><use href="#sR" transform="translate(70,50) rotate(0)"/><use href="#sR" transform="translate(185,80) rotate(90)"/><circle class="dot" cx="185" cy="50" r="4"/><circle class="dot" cx="185" cy="170" r="4"/><path class="w" d="M185,50H320"/><circle class="nod" cx="40" cy="50" r="5"/><circle class="nod" cx="40" cy="170" r="5"/><circle class="nod" cx="320" cy="50" r="5"/><circle class="nod" cx="320" cy="170" r="5"/></g><text x="100" y="82" text-anchor="middle">2 Ω</text><text x="204" y="116" text-anchor="start">1 Ω</text><text x="16" y="56" text-anchor="middle">1</text><text x="344" y="56" text-anchor="middle">2</text></svg><p class="cap"><b>Nije simetrično</b>: levo se vidi $3\,\Omega$, desno $1\,\Omega$. $\;r_{11}=3\neq r_{22}=1$.</p></div><div><svg viewBox="0 0 360 200"><g filter="url(#hand)"><path class="w" d="M40,50H70M130,50H185V80M185,140V170M40,170H320"/><use href="#sR" transform="translate(70,50) rotate(0)"/><use href="#sR" transform="translate(185,80) rotate(90)"/><circle class="dot" cx="185" cy="50" r="4"/><circle class="dot" cx="185" cy="170" r="4"/><path class="w" d="M185,50H225M285,50H320"/><use href="#sR" transform="translate(225,50) rotate(0)"/><circle class="nod" cx="40" cy="50" r="5"/><circle class="nod" cx="40" cy="170" r="5"/><circle class="nod" cx="320" cy="50" r="5"/><circle class="nod" cx="320" cy="170" r="5"/></g><text x="100" y="82" text-anchor="middle">2 Ω</text><text x="204" y="116" text-anchor="start">1 Ω</text><text x="255" y="82" text-anchor="middle">2 Ω</text><text x="16" y="56" text-anchor="middle">1</text><text x="344" y="56" text-anchor="middle">2</text></svg><p class="cap"><b>Simetrično</b>: s obe strane $3\,\Omega$. $\;r_{11}=r_{22}=3$.</p></div></div>
+<p>U r-formi: $r_{12}=r_{21}$ <b>i</b> $r_{11}=r_{22}$. Desno kolo: $r=\begin{bmatrix}3&1\\1&3\end{bmatrix}$ ✓.</p>
+
+<h4>Korak 3: uslovi za ostale forme</h4>
 <table>
-<tr><th>Forma</th><th>Recipročan ako</th><th>Simetričan ako (recipročan i još)</th></tr>
-<tr><td>r</td><td>$r_{12}=r_{21}$</td><td>$r_{11}=r_{22}$</td></tr>
-<tr><td>g</td><td>$g_{12}=g_{21}$</td><td>$g_{11}=g_{22}$</td></tr>
-<tr><td>h</td><td>$h_{12}=-h_{21}$</td><td>$\det h=1$</td></tr>
-<tr><td>k</td><td>$k_{12}=-k_{21}$</td><td>$\det k=1$</td></tr>
-<tr><td>a</td><td>$\det a=1$</td><td>$a_{11}=a_{22}$</td></tr>
-<tr><td>b</td><td>$\det b=1$</td><td>$b_{11}=b_{22}$</td></tr>
+<tr><th>Forma</th><th>Recipročan ako</th><th>Simetričan ako je recipročan i još</th></tr>
+<tr><td><b>r</b>, <b>g</b></td><td>sporedna dijagonala jednaka: $r_{12}=r_{21}$</td><td>glavna dijagonala jednaka: $r_{11}=r_{22}$</td></tr>
+<tr><td><b>h</b>, <b>k</b></td><td>sporedna suprotnog znaka: $h_{12}=-h_{21}$</td><td>$\det h=1$</td></tr>
+<tr><td><b>a</b>, <b>b</b></td><td>$\det a=1$</td><td>glavna dijagonala jednaka: $a_{11}=a_{22}$</td></tr>
 </table>
-<p class="fw">recipročan = „ako zameniš mesta pobude i merenja, dobiješ isto” (uticaj pristupa 2 na 1 = uticaj 1 na 2). Simetričan = još i pristupi su ravnopravni (možeš da ga okreneš naopako). Otpornička mreža je uvek recipročna; kontrolisani izvori i žirator nisu.</p>
+<p class="fw">tri reda, po dva slova. Nauči samo njih.</p>
+<p><b>Provera na istom kolu</b> (matrice iz 3.2): $h=\begin{bmatrix}2&1\\-1&1\end{bmatrix}$ → $1=-(-1)$ ✓. &nbsp; $a=\begin{bmatrix}3&2\\1&1\end{bmatrix}$ → $\det a=3\cdot1-2\cdot1=1$ ✓. Isto kolo je recipročno u svakoj formi, kao što i mora.</p>
+
 <div class="ex">
-<p>Pitanje (rok 2007): $h_{11}=1\,\text{k}\Omega$, $h_{12}=-0{,}001$, $h_{21}=100$, $h_{22}=10\,\mu$S. Linearan? Recipročan? Simetričan? Pasivan?</p>
-<p><b>1. Linearan:</b> da — KR su $u_1=h_{11}i_1+h_{12}u_2$, $i_2=h_{21}i_1+h_{22}u_2$, bez slobodnog člana.</p>
-<p><b>2. Recipročan:</b> treba $h_{12}=-h_{21}$, tj. $-0{,}001=-100$? Ne → <b>nije recipročan</b>.</p>
-<p><b>3. Simetričan:</b> nije, jer simetričan mora prvo da bude recipročan.</p>
-<p><b>4. Pasivan:</b> snaga $p=u_1i_1+u_2i_2=h_{11}i_1^2+(h_{12}+h_{21})i_1u_2+h_{22}u_2^2$. Uslov (iz <a href="#pas">3.5</a>): $h_{11}\gt0$ i $h_{22}\ge\dfrac{(h_{12}+h_{21})^2}{4h_{11}}$. Ovde $\dfrac{(100-0{,}001)^2}{4\cdot1000}\approx2{,}5\,$S, a $h_{22}=0{,}00001\,$S. Mnogo manje → <b>nije pasivan</b> (to je model tranzistorskog pojačavača — daje snagu).</p>
-<p class="rez">Za recipročnost/simetriju samo pročitaš uslov iz tabele za datu formu. Za pasivnost napišeš snagu kao kvadratni izraz i proveriš da li je uvek $\ge0$.</p>
+<p><b>Pitanje (rok 2007):</b> $h_{11}=1\,\text{k}\Omega$, $h_{12}=-0{,}001$, $h_{21}=100$, $h_{22}=10\,\mu$S. Da li je element linearan, recipročan, simetričan, pasivan?</p>
+<p><b>1. Linearan?</b> Jednačine su $u_1=h_{11}i_1+h_{12}u_2$ i $i_2=h_{21}i_1+h_{22}u_2$. Nema broja koji stoji sam → <b>da</b>.</p>
+<p><b>2. Recipročan?</b> Za h-formu treba $h_{12}=-h_{21}$. Ovde je $-0{,}001$ naspram $-100$ → <b>ne</b>.</p>
+<p><b>3. Simetričan?</b> Mora prvo da bude recipročan, a nije → <b>ne</b>.</p>
+<p><b>4. Pasivan?</b> <b>Ne</b>. Račun je u <a href="#pas">3.5</a>.</p>
+<p class="rez">Za recipročnost i simetričnost nema računa: nađeš red svoje forme u tabeli i uporediš dva broja.</p>
+</div>
+
+<div class="ex">
+<p><b>Probaj sam</b>, pa otvori rešenje: recipročan? simetričan?</p>
+<p>a) $r=\begin{bmatrix}5&2\\2&5\end{bmatrix}$</p><p>b) $g=\begin{bmatrix}1&2\\3&1\end{bmatrix}$</p><p>c) $a=\begin{bmatrix}2&3\\1&2\end{bmatrix}$</p><p>d) žirator, $r=\begin{bmatrix}0&-\alpha\\\alpha&0\end{bmatrix}$</p><p>e) transformator, $h=\begin{bmatrix}0&m\\-m&0\end{bmatrix}$, $m=2$</p>
+<details><summary>Rešenje</summary>
+<ul><li><b>a)</b> $2=2$ ✓, $5=5$ ✓ → recipročan i simetričan.</li>
+<li><b>b)</b> $2\neq3$ → ni recipročan ni simetričan (iako je glavna dijagonala jednaka).</li>
+<li><b>c)</b> $\det a=4-3=1$ ✓, $2=2$ ✓ → recipročan i simetričan.</li>
+<li><b>d)</b> $-\alpha\neq\alpha$ → nije recipročan.</li>
+<li><b>e)</b> $2=-(-2)$ ✓ recipročan. $\det h=0-2\cdot(-2)=4\neq1$ → nije simetričan. Logično: jedna strana ima više navojaka.</li></ul>
+</details>
 </div>
 </div>
 
 <h2 id="pas">3.5 Pasivnost</h2>
 <div class="card">
-<p>Snaga koju prima $n$-pristupni element (usaglašeni smerovi): $p=u_1i_1+u_2i_2+\dots+u_ni_n$.</p>
-<p><b>Pasivan</b>: $p\ge0$ za <b>svaku</b> dozvoljenu kombinaciju napona i struja. &nbsp;<b>Aktivan</b>: postoji bar jedna kombinacija gde je $p\lt0$.</p>
-<p class="fw">pasivan element nikad ne može da „da” energiju kolu, samo da troši (ili ništa). Da bi pokazao da je aktivan, dovoljno je naći <b>jedan</b> primer gde je snaga negativna.</p>
+<p><b>Cela lekcija u jednoj rečenici:</b> <b>pasivan</b> element samo troši snagu, nikad je ne daje. <b>Aktivan</b> može da je da, makar u jednom slučaju.</p>
+
+<h4>Korak 1: snaga</h4>
+<p>Pomnožiš napon i struju. Ako ima dva pristupa, sabereš oba:</p>
+$$p=u\,i\qquad\qquad p=u_1i_1+u_2i_2$$
+<table>
+<tr><th>Ako je</th><th>Element</th></tr>
+<tr><td>$p\gt0$</td><td>prima snagu (troši)</td></tr>
+<tr><td>$p\lt0$</td><td>daje snagu</td></tr>
+</table>
+<p><b>Pasivan</b>: $p\ge0$ za <b>sve</b> dozvoljene napone i struje. &nbsp;<b>Aktivan</b>: postoji <b>bar jedan</b> slučaj sa $p\lt0$.</p>
+
+<h4>Korak 2: jedan pristup, na slici</h4>
+<p>$p=u\,i$ je pozitivno kad su $u$ i $i$ istog znaka. To su osenčena polja. Pasivan element mora <b>ceo</b> da bude u njima:</p>
+<div class="skc hand pan p3 mini"><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="fl" style="stroke:none" d="M120,98V18H212V98ZM120,98V178H28V98Z"/><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/><path class="th" d="M35,153L205,43"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text></svg><p class="cap"><b>Pasivan</b>: $u=Ri$, $R\gt0$. Cela prava je u osenčenom.</p></div><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="fl" style="stroke:none" d="M120,98V18H212V98ZM120,98V178H28V98Z"/><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/><path class="th" d="M80,168L212,36"/><circle class="dot" cx="135" cy="113" r="6"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text><text x="154" y="132" text-anchor="middle">P</text></svg><p class="cap"><b>Aktivan</b>: $u=Ri+E$. Deo prave kod $P$ je van osenčenog.</p></div><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="fl" style="stroke:none" d="M120,98V18H212V98ZM120,98V178H28V98Z"/><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/><path class="th" d="M35,43L205,153"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text></svg><p class="cap"><b>Aktivan</b>: $u=-Ri$. Cela prava je van osenčenog.</p></div></div>
+<p class="ans">$u=Ri+E$ je pasivan ⇔ $R\ge0$ i $E=0$.</p>
+<p><b>Zašto $E$ mora biti 0?</b> Uzmi $u=2i+4$. Za $i=-1\,$A: $\;u=2\,$V, $\;p=2\cdot(-1)=-2\,$W. Našli smo negativnu snagu → aktivan. Čim postoji $E$, takva tačka uvek postoji, jer prava ne prolazi kroz početak pa mora da zahvati i neosenčeno polje.</p>
 <div class="ex">
-<p>Uslovi pasivnosti afinog jednopristupa $u=Ri+E$ (pitanje sa predavanja).</p>
-<p><b>1. Snaga:</b> $p=ui=(Ri+E)i=Ri^2+Ei$. Treba $p\ge0$ za svako $i$.</p>
-<p><b>2. Ako je $E\neq0$:</b> uzmi $i=-\dfrac{E}{2R}$ (ili za $R=0$ bilo koje $i$ suprotnog znaka od $E$): $p=R\dfrac{E^2}{4R^2}-\dfrac{E^2}{2R}=-\dfrac{E^2}{4R}$. Za $R\gt0$ ovo je negativno → aktivan. Dakle mora $E=0$.</p>
-<p><b>3. Ako je $E=0$:</b> $p=Ri^2\ge0$ za svako $i$ ⇔ $R\ge0$.</p>
-<p class="ans">Pasivan ⇔ $R\ge0$ i $E=0$.</p>
-<p class="rez">Pasivnost = „snaga uvek $\ge0$”. Da bismo dokazali da uslov MORA da važi, našli smo jednu struju koja daje negativnu snagu čim $E\neq0$.</p>
+<p><b>Isto sa slovima</b> (pitanje sa predavanja), za $R\gt0$.</p>
+<p><b>1.</b> $p=u\,i=(Ri+E)\,i=Ri^2+Ei$.</p>
+<p><b>2. Ako je $E=0$:</b> $p=Ri^2$. Kvadrat nije negativan, pa je $p\ge0$ uvek → pasivan.</p>
+<p><b>3. Ako je $E\neq0$:</b> probaj $i=-\dfrac E{2R}$:</p>
+$$p=R\cdot\frac{E^2}{4R^2}-\frac{E^2}{2R}=\frac{E^2}{4R}-\frac{2E^2}{4R}=-\frac{E^2}{4R}\lt0$$
+<p>→ aktivan. Za $R\lt0$ dovoljno je uzeti veliku struju, jer tada $Ri^2$ postane jako negativno. Za $R=0$, $E\neq0$ uzmi struju suprotnog znaka od $E$.</p>
+<p class="rez">„Pasivan” dokazuješ za <b>sve</b> struje. „Aktivan” dokazuješ <b>jednim</b> primerom. Zato je aktivnost lakša za dokazivanje.</p>
 </div>
+
+<h4>Korak 3: posebni elementi</h4>
 <div class="ex">
-<p><b>Pitanje (jan. 2017, T3):</b> Definiši SKSI i pokaži da je aktivan.</p>
-<p><b>1. Definicija:</b> SKSI je dvopristup sa KR $u_1=0$, $i_2=\gamma i_1$ ($\gamma\neq0$), ulaz je kratak spoj, na izlazu strujni izvor $\gamma i_1$.</p>
-<p><b>2. Snaga:</b> $p=u_1i_1+u_2i_2=0\cdot i_1+u_2\cdot\gamma i_1=\gamma\,u_2\,i_1$.</p>
-<p><b>3. Jedan protivprimer:</b> $u_2$ i $i_1$ su slobodni (bilo koje vrednosti). Uzmi $i_1=1$, $u_2=-\frac1\gamma$ → $p=\gamma\cdot(-\frac1\gamma)\cdot1=-1\lt0$.</p>
-<p class="ans">Postoji kombinacija sa $p\lt0$, pa je SKSI <b>aktivan</b>.</p>
-<p class="rez">Za aktivnost je dovoljan jedan primer negativne snage. Isto važi za sve kontrolisane izvore, nezavisne izvore i norator. Pasivni su: otpornik $R\ge0$, nulator, kratak spoj, otvorena veza, idealni transformator, žirator.</p>
+<p><b>Pitanje (jan. 2017, T3):</b> definiši SKSI i pokaži da je aktivan.</p>
+<p><b>1. Definicija:</b> strujom kontrolisan strujni izvor, $u_1=0$, $\;i_2=\gamma i_1$, $\;\gamma\neq0$.</p>
+<p><b>2. Snaga:</b> $p=u_1i_1+u_2i_2=0\cdot i_1+u_2\cdot\gamma i_1=\gamma\,i_1u_2$.</p>
+<p><b>3. Nađi negativan primer.</b> $i_1$ i $u_2$ biram slobodno. Uzmi $i_1=1$, $u_2=-\dfrac1\gamma$ → $p=\gamma\cdot1\cdot\left(-\dfrac1\gamma\right)=-1\lt0$ → <b>aktivan</b> ∎</p>
+<p class="rez">Za ostala tri kontrolisana izvora radi se isto: snaga ispadne proizvod dve veličine koje biraš slobodno, pa im izabereš suprotne znakove.</p>
 </div>
-<h4>Dvopristup u r-formi (važi isto za g, h, k — samo zameniš slova)</h4>
-$$p=r_{11}i_1^2+(r_{12}+r_{21})i_1i_2+r_{22}i_2^2\ge0$$
-<p>Pasivan ⇔ $\big(r_{11}=r_{22}=r_{12}+r_{21}=0\big)$ ili $\left(r_{11}\gt0\ \wedge\ r_{22}\ge\dfrac{(r_{12}+r_{21})^2}{4r_{11}}\right)$ ili $\left(r_{22}\gt0\ \wedge\ r_{11}\ge\dfrac{(r_{12}+r_{21})^2}{4r_{22}}\right)$.</p>
-<p class="fw">kvadratni izraz po $i_1,i_2$ mora biti uvek $\ge0$: koeficijenti uz kvadrate pozitivni, a „mešani” član ne sme biti prevelik. Dobije se dopunjavanjem do kvadrata.</p>
+<p><b>Transformator:</b> $p=u_1i_1+u_2i_2=(m\,u_2)\,i_1+u_2(-m\,i_1)=0$. &nbsp; <b>Žirator:</b> $p=(-\alpha i_2)\,i_1+(\alpha i_1)\,i_2=0$. Snaga je uvek tačno 0: ništa ne troše i ništa ne daju. Pošto 0 nije negativno, oba su <b>pasivna</b>, i to <b>bez gubitaka</b>.</p>
+<table>
+<tr><th>Pasivni</th><th>Aktivni</th></tr>
+<tr><td>otpornik $R\ge0$, kratak spoj, otvorena veza, nulator, transformator, žirator</td><td>nezavisni izvori, sva četiri kontrolisana izvora, negativan otpornik, norator, nulor</td></tr>
+</table>
+
+<h4>Korak 4: dvopristup zadat matricom</h4>
+<p>Snaga u r-formi, kad ubaciš $u_1=r_{11}i_1+r_{12}i_2$ i $u_2=r_{21}i_1+r_{22}i_2$:</p>
+$$p=r_{11}i_1^2+(r_{12}+r_{21})\,i_1i_2+r_{22}i_2^2$$
+<p>Kvadrati su uvek pozitivni. Srednji član može biti negativan, kad $i_1$ i $i_2$ imaju suprotne znakove. Pitanje je samo da li je <b>previše velik</b>:</p>
+$$\boxed{\;r_{11}\ge0,\qquad r_{22}\ge0,\qquad 4\,r_{11}r_{22}\ge(r_{12}+r_{21})^2\;}$$
+<p class="fw">sva tri uslova važe → pasivan. Bar jedan ne važi → aktivan. Isto važi i za g, h i k, samo zameniš slovo. Za a i b formu prvo pređi u neku od te četiri.</p>
+<p>(U svesci je isti uslov zapisan kao $r_{11}\gt0$ i $r_{22}\ge\dfrac{(r_{12}+r_{21})^2}{4r_{11}}$. Samo je podeljeno sa $4r_{11}$.)</p>
+<div class="ex">
+<p><b>Primer 1:</b> $r=\begin{bmatrix}3&1\\1&1\end{bmatrix}$ (dva otpornika iz 3.2).</p>
+<p>$3\ge0$ ✓, $\;1\ge0$ ✓, $\;4\cdot3\cdot1=12\ge(1+1)^2=4$ ✓ → <b>pasivan</b>. Logično, unutra su samo otpornici.</p>
+<p><b>Primer 2:</b> $r=\begin{bmatrix}1&4\\2&1\end{bmatrix}$.</p>
+<p>$4\cdot1\cdot1=4$, a $(4+2)^2=36$. Nije $4\ge36$ → <b>aktivan</b>. Dokaz: za $i_1=1$, $i_2=-1$ je $p=1-6+1=-4\lt0$ ✓.</p>
+<p><b>Primer 3 (rok 2007, iz 3.4):</b> $h_{11}=1000$, $h_{12}=-0{,}001$, $h_{21}=100$, $h_{22}=10^{-5}$.</p>
+<p>Leva strana: $4\cdot1000\cdot10^{-5}=0{,}04$. Desna: $(100-0{,}001)^2\approx10000$. Nije $0{,}04\ge10000$ → <b>aktivan</b>. To je model tranzistora, a on pojačava.</p>
+<p class="rez">Izračunaš dva broja i uporediš ih. Sporedna dijagonala mnogo veća od glavne znači jak uticaj jedne strane na drugu, a to može samo element koji ume da daje snagu.</p>
+</div>
+
+<div class="ex">
+<p><b>Probaj sam</b>, pa otvori rešenje: pasivan ili aktivan?</p>
+<p>a) $u=3i$</p><p>b) $u=3i-2$</p><p>c) NKSI: $i_1=0$, $i_2=g\,u_1$</p><p>d) $r=\begin{bmatrix}2&1\\1&2\end{bmatrix}$</p><p>e) $g=\begin{bmatrix}1&0\\5&1\end{bmatrix}$</p>
+<details><summary>Rešenje</summary>
+<ul><li><b>a)</b> pasivan: $R=3\ge0$, $E=0$.</li>
+<li><b>b)</b> aktivan: $E=-2\neq0$. Na primer $i=\frac13$: $u=-1$, $p=-\frac13\lt0$.</li>
+<li><b>c)</b> aktivan: $p=u_1\cdot0+u_2\cdot g\,u_1=g\,u_1u_2$. Uzmi $u_1=1$, $u_2=-\frac1g$ → $p=-1$.</li>
+<li><b>d)</b> pasivan: $4\cdot2\cdot2=16\ge(1+1)^2=4$.</li>
+<li><b>e)</b> aktivan: $4\cdot1\cdot1=4$, a $(0+5)^2=25$.</li></ul>
+</details>
+</div>
 </div>
 
 <h2 id="jed">3.6 Kada afino rezistivno kolo ima jedinstveno rešenje; degeneracije izvora</h2>
 <div class="card">
-<p>Afino rezistivno kolo (otpornici + izvori) može da ima <b>jedinstveno</b> rešenje, <b>beskonačno mnogo</b> rešenja ili <b>nijedno</b> (protivrečno).</p>
+<p><b>Cela lekcija u jednoj rečenici:</b> kolo je sistem jednačina, pa kao i svaki sistem može imati <b>jedno</b>, <b>nijedno</b> ili <b>beskonačno mnogo</b> rešenja. („Afino rezistivno kolo” = otpornici i izvori, bez $L$ i $C$.)</p>
+
+<h4>Korak 1: tri kola, tri ishoda</h4>
+<div class="skc hand pan p3"><div><svg viewBox="0 0 290 200"><g filter="url(#hand)"><path class="w" d="M50,40H150M50,160H150M50,40V70M50,130V160M150,40V70M150,130V160"/><use href="#sV" transform="translate(50,130) rotate(-90)"/><use href="#sR" transform="translate(150,70) rotate(90)"/></g><text x="24" y="106" text-anchor="middle">E</text><text x="172" y="106" text-anchor="start">R</text></svg><p class="cap"><b>Jedno rešenje.</b> $i_R=\frac ER$, izvor daje baš toliko.</p></div><div><svg viewBox="0 0 290 200"><g filter="url(#hand)"><path class="w" d="M50,40H150M50,160H150M50,40V70M50,130V160M150,40V70M150,130V160"/><use href="#sV" transform="translate(50,130) rotate(-90)"/><use href="#sR" transform="translate(150,70) rotate(90)"/><path class="w" d="M150,40H230V70M150,160H230V130"/><use href="#sV" transform="translate(230,130) rotate(-90)"/><circle class="dot" cx="150" cy="40" r="4"/><circle class="dot" cx="150" cy="160" r="4"/></g><text x="24" y="106" text-anchor="middle">E</text><text x="172" y="106" text-anchor="start">R</text><text x="254" y="106" text-anchor="start">E</text></svg><p class="cap"><b>Beskonačno mnogo.</b> Ne zna se koliko daje koji izvor.</p></div><div><svg viewBox="0 0 290 200"><g filter="url(#hand)"><path class="w" d="M50,40H150M50,160H150M50,40V70M50,130V160M150,40V70M150,130V160"/><use href="#sV" transform="translate(50,130) rotate(-90)"/><use href="#sR" transform="translate(150,70) rotate(90)"/><path class="w" d="M150,40H230V70M150,160H230V130"/><use href="#sV" transform="translate(230,130) rotate(-90)"/><circle class="dot" cx="150" cy="40" r="4"/><circle class="dot" cx="150" cy="160" r="4"/></g><text x="24" y="106" text-anchor="middle">E</text><text x="172" y="106" text-anchor="start">R</text><text x="254" y="106" text-anchor="start">2E</text></svg><p class="cap"><b>Nijedno.</b> Isti napon bi morao biti i $E$ i $2E$.</p></div></div>
+<p>Neka je $E=10\,$V, $R=5\,\Omega$. U prva dva kola kroz $R$ teče $\frac{10}5=2\,$A.</p>
+<ul><li><b>Prvo:</b> izvor mora da da tih $2\,$A. Sve je određeno.</li>
+<li><b>Drugo:</b> dva izvora zajedno daju $2\,$A. Može 1 i 1, može 2 i 0, može 100 i −98. Ništa ne kaže koje.</li>
+<li><b>Treće:</b> gornja i donja žica su iste za sve, pa bi napon morao biti i $10\,$V i $20\,$V. Nemoguće.</li></ul>
+
+<h4>Korak 2: isto to kao sistem jednačina</h4>
+<p>Dve jednačine sa dve nepoznate su dve prave. Rešenje je tačka u kojoj se seku:</p>
+<div class="skc hand pan p3 mini"><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/><path class="th" d="M40,148L210,42"/><path class="th" d="M60,32L205,148"/><circle class="dot" cx="135" cy="88.6" r="6"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text><text x="142" y="72" text-anchor="middle">Q</text></svg><p class="cap"><b>Seku se</b>: jedno rešenje.</p></div><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/><path class="th" d="M35,128L210,38"/><path class="th" d="M60,170L215,90"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text></svg><p class="cap"><b>Paralelne</b>: nijedno.</p></div><div><svg viewBox="0 0 240 195"><g filter="url(#hand)"><path class="ar" d="M16,98H222"/><path class="ar" d="M120,184V14"/><path class="th" d="M35,143L210,50"/><path class="ds" d="M35,149L210,56"/></g><text x="224" y="116" text-anchor="middle">u</text><text x="134" y="20">i</text></svg><p class="cap"><b>Poklapaju se</b>: beskonačno mnogo.</p></div></div>
+<table>
+<tr><th>Determinanta sistema</th><th>Prave</th><th>Rešenja</th></tr>
+<tr><td>$\neq0$</td><td>seku se</td><td><b>jedno</b></td></tr>
+<tr><td>$=0$</td><td>paralelne ili iste</td><td>nijedno ili beskonačno mnogo</td></tr>
+</table>
+<p class="ans">Kolo ima jedinstveno rešenje ⇔ determinanta njegovog sistema (SKZ + NKZ + KR) je $\neq0$.</p>
+<p><b>Kako tada izgleda rešenje</b> (drugi deo pitanja T3 iz 2009): svaki napon i struja je zbir doprinosa pojedinačnih izvora (superpozicija):</p>
+$$x=a_1u_{g1}+a_2u_{g2}+\dots+b_1i_{g1}+b_2i_{g2}+\dots$$
+<p>Brojevi $a$ i $b$ zavise samo od otpornika i kontrolisanih izvora.</p>
+
 <div class="ex">
-<p>Tri mala kola sa predavanja:</p>
-<p><b>1.</b> Izvor $E$ paralelno otpornik $R$: $u=E$, $i_R=E/R$, $i_E=-E/R$ → <b>jedinstveno</b>.</p>
-<p><b>2.</b> $E\ \|\ R\ \|\ E$ (dva ista izvora paralelno): naponi su svi $E$, ali raspodela struje između dva izvora je proizvoljna ($i_1=a$, $i_3=-a-E/R$, $a$ bilo koje) → <b>beskonačno mnogo</b>.</p>
-<p><b>3.</b> $E\ \|\ R\ \|\ 2E$: NKZ traži $E=2E$ ↯ → <b>nema rešenja</b>.</p>
-<p class="rez">Problem nastaje kad izvori „zatvore petlju” sami sa sobom: onda njihovi naponi moraju da zadovolje vezu (inače protivrečno), a struja kroz petlju ostaje neodređena.</p>
+<p><b>Odakle uslovi kao $gr\neq1$ u zadacima.</b> Nađi $i$:</p>
+<div class="skc hand pan p1"><div><svg viewBox="0 0 330 200"><g filter="url(#hand)"><path class="w" d="M50,50H110M170,50H260V80M260,140V170H50M50,50V80M50,140V170"/><use href="#sV" transform="translate(50,140) rotate(-90)"/><use href="#sR" transform="translate(110,50) rotate(0)"/><use href="#sDV" transform="translate(260,80) rotate(90)"/><path class="ar" d="M56,36H96"/></g><text x="22" y="116" text-anchor="middle">E</text><text x="140" y="82" text-anchor="middle">R</text><text x="76" y="26" text-anchor="middle">i</text><text x="286" y="116" text-anchor="start">r·i</text></svg><p class="cap">Kontrolisani izvor $r\,i$ ima $+$ dole, pa gura struju u istom smeru kao i $E$.</p></div></div>
+<p><b>1. NKZ:</b> oba izvora guraju u istom smeru, otpornik koči: $\;E+r\,i-R\,i=0$.</p>
+<p><b>2. Sredi:</b> $(R-r)\,i=E$.</p>
+<p><b>3. Sada pazi pre deljenja:</b></p>
+<ul><li>$R\neq r$ → smeš da podeliš: $\;i=\dfrac{E}{R-r}$, <b>jedno</b> rešenje;</li>
+<li>$R=r$, $E\neq0$ → $0\cdot i=E$, <b>nijedno</b>;</li>
+<li>$R=r$, $E=0$ → $0\cdot i=0$, <b>beskonačno mnogo</b>.</li></ul>
+<p class="rez">$(R-r)$ je ovde „determinanta”. Kad u zadatku piše uslov $gr\neq1$ ili $R\neq r$, to je samo dozvola da na kraju podeliš tim izrazom. Napiši to u rešenju.</p>
 </div>
-<p><b>Degeneracija nezavisnih izvora</b> = algebarska veza između signala nezavisnih izvora koja mora da važi $\forall t$:</p>
-$$\alpha_1u_{g1}(t)+\dots+\alpha_nu_{gn}(t)+\beta_1i_{g1}(t)+\dots+\beta_mi_{gm}(t)=0$$
-<ul>
-<li><b>Topološke:</b> <b>E</b> — kontura sastavljena samo od naponskih izvora (i kratkih spojeva): $\pm u_{g1}\pm\dots=0$; <b>J</b> — snop sastavljen samo od strujnih izvora (i otvorenih veza): $\pm i_{g1}\pm\dots=0$.</li>
-<li><b>Algebarske:</b> veza preko nekog elementa, npr. naponski izvori na oba pristupa transformatora: $u_{g1}=m\,u_{g2}$; strujni izvori na oba pristupa: $i_{g2}=-m\,i_{g1}$; naponski na jednom i strujni na drugom pristupu žiratora: $u_g=-\alpha i_g$.</li>
-</ul>
-<p><b>Odgovor na pitanje „kada afino rezistivno kolo ima jedinstveno rešenje”:</b> kad je matrica redukovanog tabloa (sistema SKZ + NKZ + KR) <b>regularna</b> (determinanta $\neq0$). Tada se rešenje može opisati kao: svaki napon i struja = linearna kombinacija signala nezavisnih izvora, $x=\sum_k a_k u_{gk}+\sum_l b_l i_{gl}$ (superpozicija). Ako postoji degeneracija izvora, signali izvora <b>ne mogu</b> da se zadaju nezavisno — kolo je ili protivrečno ili neodređeno.</p>
-<div class="warn">Ako u zadatku piše uslov tipa $gr\neq1$, to je skoro uvek uslov da determinanta sistema nije nula, tj. da rešenje bude jedinstveno. Iskoristi ga na kraju: „pošto je $1-gr\neq0$, sledi…”.</div>
+
+<h4>Korak 3: degeneracija izvora</h4>
+<p>U trećem kolu problem je bio što izvore <b>ne smeš da zadaš nezavisno</b>: ako jedan daje $E$, mora i drugi. Takva obavezna veza između izvora zove se <b>degeneracija</b>. Prepoznaješ je ovako:</p>
+<div class="skc hand pan p2"><div><svg viewBox="0 0 270 200"><g filter="url(#hand)"><path class="w" d="M60,40H200M60,160H200M60,40V70M60,130V160M200,40V70M200,130V160"/><use href="#sV" transform="translate(60,130) rotate(-90)"/><use href="#sV" transform="translate(200,130) rotate(-90)"/><path class="kont" marker-end="url(#arr)" d="M145,82A24,24 0 1 1 115,82"/></g><text x="22" y="106" text-anchor="middle">u_g1</text><text x="240" y="106" text-anchor="middle">u_g2</text></svg><p class="cap"><b>E-degeneracija</b>: petlja samo od naponskih izvora → $u_{g1}-u_{g2}=0$.</p></div><div><svg viewBox="0 0 270 200"><g filter="url(#hand)"><path class="w" d="M20,100H40M100,100H170M230,100H250"/><use href="#sJ" transform="translate(40,100) rotate(0)"/><use href="#sJ" transform="translate(170,100) rotate(0)"/><circle class="dot" cx="135" cy="100" r="4"/><ellipse class="kont" cx="135" cy="100" rx="22" ry="30"/></g><text x="70" y="70" text-anchor="middle">i_g1</text><text x="200" y="70" text-anchor="middle">i_g2</text></svg><p class="cap"><b>J-degeneracija</b>: balon seče samo strujne izvore → $i_{g1}-i_{g2}=0$.</p></div></div>
+<table>
+<tr><th>Vrsta</th><th>Kako je nađeš</th><th>Veza</th></tr>
+<tr><td><b>E</b> (topološka)</td><td>petlja u kojoj su <b>samo naponski izvori</b></td><td>zbir njihovih napona $=0$</td></tr>
+<tr><td><b>J</b> (topološka)</td><td>snop (balon) koji seče <b>samo strujne izvore</b></td><td>zbir njihovih struja $=0$</td></tr>
+<tr><td><b>algebarska</b></td><td>izvori su vezani preko nekog elementa, npr. transformatora</td><td>iz jednačine tog elementa</td></tr>
+</table>
+<p class="fw">topološka = vidi se sa crteža, bez računa. Algebarska = vidi se tek kad napišeš jednačine.</p>
+<p><b>Primer algebarske:</b></p>
+<div class="skc hand pan p1"><div><svg viewBox="0 0 330 200"><g filter="url(#hand)"><path class="w" d="M60,50H145M60,170H145M175,50H270M175,170H270M60,50V80M60,140V170M270,50V80M270,140V170"/><path class="w" d="M145,55V50M145,115V170"/><use href="#sL" transform="translate(145,55) rotate(90)"/><use href="#sL" transform="translate(175,115) rotate(-90)"/><path class="w" d="M175,55V50M175,115V170"/><circle class="dot" cx="132" cy="60" r="4"/><circle class="dot" cx="188" cy="60" r="4"/><use href="#sV" transform="translate(60,140) rotate(-90)"/><use href="#sV" transform="translate(270,140) rotate(-90)"/></g><text x="22" y="116" text-anchor="middle">u_g1</text><text x="308" y="116" text-anchor="middle">u_g2</text><text x="160" y="36" text-anchor="middle">m : 1</text></svg><p class="cap">Nema petlje od samih izvora, ali transformator traži $u_{g1}=m\,u_{g2}$.</p></div></div>
+<p>Na isti način: dva strujna izvora na transformatoru daju $i_{g2}=-m\,i_{g1}$. Naponski i strujni izvor na žiratoru daju $u_g=-\alpha\,i_g$.</p>
+<p><b>Šta biva ako postoji degeneracija?</b> Ako izvori <b>ne</b> poštuju vezu → nijedno rešenje. Ako je poštuju → beskonačno mnogo. Jedinstvenog nema nikad.</p>
+<p><b>Opšta definicija</b> (za teoriju): degeneracija je veza koja mora da važi u svakom trenutku,</p>
+$$\alpha_1u_{g1}(t)+\dots+\alpha_nu_{gn}(t)+\beta_1i_{g1}(t)+\dots+\beta_mi_{gm}(t)=0,\quad\forall t$$
+
+<div class="ex">
+<p><b>Probaj sam</b>, pa otvori rešenje: koliko rešenja ima kolo?</p>
+<p>a) Izvori $5\,$V i $5\,$V paralelno (plus uz plus), i uz njih otpornik.</p><p>b) Strujni izvori $2\,$A i $3\,$A na red, u istom smeru.</p><p>c) Izvori $5\,$V i $3\,$V na red sa otpornikom $4\,\Omega$, u istom smeru.</p><p>d) Transformator $2:1$, levo izvor $10\,$V, desno izvor $4\,$V.</p>
+<details><summary>Rešenje</summary>
+<ul><li><b>a)</b> E-degeneracija, veza $5=5$ je ispunjena → <b>beskonačno mnogo</b>.</li>
+<li><b>b)</b> J-degeneracija, veza $2=3$ nije ispunjena → <b>nijedno</b>.</li>
+<li><b>c)</b> U petlji je i otpornik, pa nema degeneracije → <b>jedno</b>: $i=\frac{8}{4}=2\,$A.</li>
+<li><b>d)</b> Algebarska degeneracija: treba $u_{g1}=2u_{g2}$, a $10\neq8$ → <b>nijedno</b>.</li></ul>
+</details>
+</div>
 </div>
 
 <p class="part">Deo 4 — Zadatak 1: rezistivna kola (tablo, strujni i naponski graf)</p>

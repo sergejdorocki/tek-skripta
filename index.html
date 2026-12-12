@@ -101,7 +101,7 @@ details .rez,.ex .rez{margin:10px 0 4px}
 <div class="top">
 <nav>
 <b>Start:</b><a href="#kako">Kako izgleda K1</a><a href="#pod">Podsetnici</a>
-<b>Teorija:</b><a href="#top">Topologija</a><a href="#kz">Kirhof</a><a href="#graf">Stablo, konture</a><a href="#rel">Rez. elementi</a><a href="#forme">Forme r g h k a b</a><a href="#nulor">Nulor, izvori</a><a href="#pas">Pasivnost</a><a href="#jed">Jedinstvenost</a>
+<b>Teorija:</b><a href="#top">Topologija</a><a href="#kz">Kirhof</a><a href="#graf">Stablo, konture</a><a href="#rel">Rez. elementi</a><a href="#mat">Matrice</a><a href="#forme">Forme r g h k a b</a><a href="#nulor">Nulor, izvori</a><a href="#pas">Pasivnost</a><a href="#jed">Jedinstvenost</a>
 <b>Zadatak 1:</b><a href="#tablo">Tablo</a><a href="#ig">Strujni/naponski graf</a><a href="#z1p">Primeri Z1</a><a href="#pwl">Diode, radna prava</a>
 <b>Zadatak 2:</b><a href="#lc">L i C</a><a href="#deg">Degeneracije</a><a href="#js">Jednačine stanja</a><a href="#kh">Kejli-Hamilton</a><a href="#rui">Rešavanje RUI</a><a href="#ht">h(t)</a><a href="#z2p">Primeri Z2</a>
 <b>Kraj:</b><a href="#teor">Teorijska pitanja</a><a href="#vez">Vežba</a><a href="#bub">Bubalica</a>
@@ -210,7 +210,7 @@ $$u_1=L_1\frac{di_1}{dt}+M\frac{di_2}{dt},\qquad u_2=M\frac{di_1}{dt}+L_2\frac{d
 <p class="rez">Diskriminanta je bila negativna, pa smo koren pisali kao „realni deo ± j·imaginarni deo”. Ovo je tačno iz kolokvijuma 16.12.2007.</p>
 </div>
 <h4>Determinanta 2×2 i množenje matrica</h4>
-<p>$\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$. &nbsp; Matrica puta vektor: $\begin{bmatrix}a&b\\c&d\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}ax+by\\cx+dy\end{bmatrix}$ (red puta kolona).</p>
+<p>$\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$. &nbsp; Matrica puta vektor: $\begin{bmatrix}a&b\\c&d\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}ax+by\\cx+dy\end{bmatrix}$ (red puta kolona). Ako si slab sa matricama, sve od nule je u <a href="#mat">podsetniku za matrice</a>.</p>
 <div class="ex">
 <p>$A=\begin{bmatrix}-1&2\\-3&0\end{bmatrix}$. Nađi $\det(sI-A)$.</p>
 <p><b>1.</b> $sI-A=\begin{bmatrix}s&0\\0&s\end{bmatrix}-\begin{bmatrix}-1&2\\-3&0\end{bmatrix}=\begin{bmatrix}s+1&-2\\3&s\end{bmatrix}$ (od svakog elementa oduzmeš).</p>
@@ -533,36 +533,178 @@ $$\alpha u+\beta i+\gamma=0,\qquad \gamma\neq0$$
 </div>
 </div>
 
+<h2 id="mat">Podsetnik pre 3.2: matrice od nule</h2>
+<div class="card">
+<p>Za ovaj kolokvijum ti treba samo 6 stvari o matricama, i skoro uvek su veličine 2×2. Evo ih redom.</p>
+
+<h4>1. Šta je matrica</h4>
+<p>Tabela brojeva. Ništa više. Red je vodoravno, kolona je uspravno. Mesto u tabeli se piše sa dva broja:</p>
+<div class="skc hand pan p1"><div><svg viewBox="0 0 325 150"><g filter="url(#hand)"><path class="w" d="M99,26H90V124H99M221,26H230V124H221"/><ellipse class="ds" style="stroke-width:2.4" cx="160" cy="100" rx="64" ry="21" transform="rotate(0 160 100)"/><ellipse class="ds" style="stroke-width:2.4" cx="125" cy="74" rx="22" ry="48" transform="rotate(0 125 74)"/></g><text x="125" y="54" text-anchor="middle" style="font-size:24px">a₁₁</text><text x="195" y="54" text-anchor="middle" style="font-size:24px">a₁₂</text><text x="125" y="108" text-anchor="middle" style="font-size:24px">a₂₁</text><text x="195" y="108" text-anchor="middle" style="font-size:24px">a₂₂</text><text x="38" y="108" text-anchor="middle" style="font-size:17px">red 2</text><text x="125" y="18" text-anchor="middle" style="font-size:15px">kolona 1</text></svg><p class="cap">$a_{21}$ = <b>red 2</b>, <b>kolona 1</b>. Uvek prvo red, pa kolona.</p></div></div>
+
+<h4>2. Matrica puta vektor (najvažnije)</h4>
+<p>Vektor je matrica sa jednom kolonom. Pravilo: <b>red puta kolona</b>. Prvi sa prvim, drugi sa drugim, pa saberi.</p>
+<div class="skc hand pan p2"><div><svg viewBox="0 0 325 150"><g filter="url(#hand)"><path class="w" d="M29,26H20V124H29M111,26H120V124H111"/><path class="w" d="M149,26H140V124H149M176,26H185V124H176"/><path class="w" d="M234,26H225V124H234M296,26H305V124H296"/><ellipse class="ds" style="stroke-width:2.4" cx="70" cy="46" rx="46" ry="21" transform="rotate(0 70 46)"/><ellipse class="ds" style="stroke-width:2.4" cx="162" cy="74" rx="17" ry="45" transform="rotate(0 162 74)"/><ellipse class="ds" style="stroke-width:2.4" cx="265" cy="46" rx="32" ry="21" transform="rotate(0 265 46)"/></g><text x="46" y="54" text-anchor="middle" style="font-size:24px">2</text><text x="94" y="54" text-anchor="middle" style="font-size:24px">3</text><text x="46" y="108" text-anchor="middle" style="font-size:24px">1</text><text x="94" y="108" text-anchor="middle" style="font-size:24px">4</text><text x="162" y="54" text-anchor="middle" style="font-size:24px">5</text><text x="162" y="108" text-anchor="middle" style="font-size:24px">6</text><text x="205" y="82" text-anchor="middle" style="font-size:24px">=</text><text x="265" y="54" text-anchor="middle" style="font-size:24px">28</text><text x="265" y="108" text-anchor="middle" style="font-size:24px">?</text></svg><p class="cap"><b>Prvi red</b> × kolona: $2\cdot5+3\cdot6=10+18=28$.</p></div><div><svg viewBox="0 0 325 150"><g filter="url(#hand)"><path class="w" d="M29,26H20V124H29M111,26H120V124H111"/><path class="w" d="M149,26H140V124H149M176,26H185V124H176"/><path class="w" d="M234,26H225V124H234M296,26H305V124H296"/><ellipse class="ds" style="stroke-width:2.4" cx="70" cy="100" rx="46" ry="21" transform="rotate(0 70 100)"/><ellipse class="ds" style="stroke-width:2.4" cx="162" cy="74" rx="17" ry="45" transform="rotate(0 162 74)"/><ellipse class="ds" style="stroke-width:2.4" cx="265" cy="100" rx="32" ry="21" transform="rotate(0 265 100)"/></g><text x="46" y="54" text-anchor="middle" style="font-size:24px">2</text><text x="94" y="54" text-anchor="middle" style="font-size:24px">3</text><text x="46" y="108" text-anchor="middle" style="font-size:24px">1</text><text x="94" y="108" text-anchor="middle" style="font-size:24px">4</text><text x="162" y="54" text-anchor="middle" style="font-size:24px">5</text><text x="162" y="108" text-anchor="middle" style="font-size:24px">6</text><text x="205" y="82" text-anchor="middle" style="font-size:24px">=</text><text x="265" y="54" text-anchor="middle" style="font-size:24px">28</text><text x="265" y="108" text-anchor="middle" style="font-size:24px">29</text></svg><p class="cap"><b>Drugi red</b> × kolona: $1\cdot5+4\cdot6=5+24=29$.</p></div></div>
+<p><b>Zašto je to korisno:</b> dve jednačine možeš da zapišeš kao jednu matricu, i obrnuto.</p>
+$$\begin{aligned}u_1&=2i_1+3i_2\\u_2&=1i_1+4i_2\end{aligned}\qquad\Longleftrightarrow\qquad\begin{bmatrix}u_1\\u_2\end{bmatrix}=\begin{bmatrix}2&3\\1&4\end{bmatrix}\begin{bmatrix}i_1\\i_2\end{bmatrix}$$
+<p class="fw">iz jednačina u matricu: samo prepiši brojeve ispred $i_1$ i $i_2$. Ako nekog člana nema, piši <b>0</b>. Ako piše samo $i_1$, broj je <b>1</b>. Ako piše $-i_2$, broj je <b>−1</b>.</p>
+<p>Na primer, $u_1=5i_1$ i $u_2=i_1-i_2$ daju $\begin{bmatrix}5&0\\1&-1\end{bmatrix}$.</p>
+
+<h4>3. Sabiranje i množenje brojem</h4>
+<p>Mesto po mesto:</p>
+$$\begin{bmatrix}1&2\\3&4\end{bmatrix}+\begin{bmatrix}5&0\\1&1\end{bmatrix}=\begin{bmatrix}6&2\\4&5\end{bmatrix}\qquad\qquad 2\cdot\begin{bmatrix}1&2\\3&4\end{bmatrix}=\begin{bmatrix}2&4\\6&8\end{bmatrix}$$
+
+<h4>4. Matrica puta matrica</h4>
+<p>Isto pravilo, red puta kolona, samo sada desna matrica ima dve kolone. Broj u <b>redu 1, koloni 2</b> rezultata = <b>red 1</b> leve × <b>kolona 2</b> desne.</p>
+$$\begin{bmatrix}1&2\\3&4\end{bmatrix}\begin{bmatrix}5&6\\7&8\end{bmatrix}=\begin{bmatrix}1\cdot5+2\cdot7&1\cdot6+2\cdot8\\3\cdot5+4\cdot7&3\cdot6+4\cdot8\end{bmatrix}=\begin{bmatrix}19&22\\43&50\end{bmatrix}$$
+<div class="warn">Redosled je važan! Ako zameniš mesta, dobiješ $\begin{bmatrix}5&6\\7&8\end{bmatrix}\begin{bmatrix}1&2\\3&4\end{bmatrix}=\begin{bmatrix}23&34\\31&46\end{bmatrix}$, a to je nešto drugo.</div>
+<p>U <a href="#kh">Kejli-Hamiltonu</a> će ti trebati još dva slučaja, po istom pravilu:</p>
+<ul><li>red × kolona = jedan broj: $\;\begin{bmatrix}1&2\end{bmatrix}\begin{bmatrix}3\\4\end{bmatrix}=1\cdot3+2\cdot4=11$ &nbsp;(to je $CB$);</li>
+<li>red × matrica = red: $\;\begin{bmatrix}1&2\end{bmatrix}\begin{bmatrix}1&0\\3&4\end{bmatrix}=\begin{bmatrix}1\cdot1+2\cdot3&1\cdot0+2\cdot4\end{bmatrix}=\begin{bmatrix}7&8\end{bmatrix}$ &nbsp;(to je $CA$).</li></ul>
+
+<h4>5. Determinanta</h4>
+<p>Jedan broj koji izračunaš iz matrice 2×2, unakrsno:</p>
+$$\det\begin{bmatrix}A&B\\C&D\end{bmatrix}=AD-BC$$
+<div class="skc hand pan p1"><div><svg viewBox="0 0 325 150"><g filter="url(#hand)"><path class="w" d="M99,26H90V124H99M221,26H230V124H221"/><path class="th" d="M112,38L208,112"/><path class="ds" style="stroke-width:2.4" d="M208,38L112,112"/></g><text x="108" y="50" text-anchor="middle" style="font-size:24px">4</text><text x="212" y="50" text-anchor="middle" style="font-size:24px">2</text><text x="108" y="118" text-anchor="middle" style="font-size:24px">1</text><text x="212" y="118" text-anchor="middle" style="font-size:24px">3</text><text x="276" y="118" text-anchor="middle" style="font-size:18px">+12</text><text x="44" y="118" text-anchor="middle" style="font-size:18px">−2</text></svg><p class="cap"><b>Determinanta</b>: puna dijagonala minus isprekidana: $4\cdot3-2\cdot1=10$.</p></div></div>
+<p>Na primer, $\det\begin{bmatrix}4&2\\1&3\end{bmatrix}=4\cdot3-2\cdot1=10$.</p>
+<p class="fw">šta ti govori? Ako je <b>0</b>, dve jednačine su u stvari jedna ista. Na primer, $x+2y$ i $2x+4y$: druga je samo dvaput prva. Matrica je $\begin{bmatrix}1&2\\2&4\end{bmatrix}$, a $\det=1\cdot4-2\cdot2=0$. Tada ne možeš da nađeš $x$ i $y$.</p>
+
+<h4>6. Inverzna matrica = „deljenje”</h4>
+<p>Kod brojeva: iz $5x=10$ dobiješ $x=\frac15\cdot10$. Kod matrica se ne deli, nego se množi <b>inverznom</b> matricom $M^{-1}$:</p>
+$$y=Mx\quad\Longrightarrow\quad x=M^{-1}y$$
+$$\begin{bmatrix}A&B\\C&D\end{bmatrix}^{-1}=\frac1{AD-BC}\begin{bmatrix}D&-B\\-C&A\end{bmatrix}$$
+<p><b>Recept u 3 poteza</b> za $\begin{bmatrix}4&2\\1&3\end{bmatrix}$:</p>
+<ol><li>determinanta: $4\cdot3-2\cdot1=10$;</li>
+<li>4 i 3 <b>zamene mesta</b>, a 2 i 1 <b>promene znak</b>: $\;\begin{bmatrix}3&-2\\-1&4\end{bmatrix}$;</li>
+<li>podeli determinantom: $\;\dfrac1{10}\begin{bmatrix}3&-2\\-1&4\end{bmatrix}$.</li></ol>
+<p><b>Provera:</b> matrica puta njen inverz mora dati <b>jediničnu matricu</b> $I=\begin{bmatrix}1&0\\0&1\end{bmatrix}$, koja je kao broj 1 kod običnog množenja:</p>
+$$\frac1{10}\begin{bmatrix}3&-2\\-1&4\end{bmatrix}\begin{bmatrix}4&2\\1&3\end{bmatrix}=\frac1{10}\begin{bmatrix}10&0\\0&10\end{bmatrix}=\begin{bmatrix}1&0\\0&1\end{bmatrix}\ ✓$$
+<p class="fw">ako je determinanta 0, delio bi nulom → <b>inverz ne postoji</b>. Zato u 3.2 neke forme ne postoje.</p>
+
+<div class="ex">
+<p><b>Sve zajedno:</b> reši $4x+2y=10$, $\;x+3y=5$.</p>
+<p><b>1. Zapiši matricom:</b> $\begin{bmatrix}4&2\\1&3\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}10\\5\end{bmatrix}$.</p>
+<p><b>2. Pomnoži inverzom:</b> $\begin{bmatrix}x\\y\end{bmatrix}=\dfrac1{10}\begin{bmatrix}3&-2\\-1&4\end{bmatrix}\begin{bmatrix}10\\5\end{bmatrix}=\dfrac1{10}\begin{bmatrix}3\cdot10-2\cdot5\\-1\cdot10+4\cdot5\end{bmatrix}=\dfrac1{10}\begin{bmatrix}20\\10\end{bmatrix}=\begin{bmatrix}2\\1\end{bmatrix}$.</p>
+<p><b>3. Provera:</b> $4\cdot2+2\cdot1=10$ ✓, $\;2+3\cdot1=5$ ✓.</p>
+<p class="rez">Inverz je „prekidač” koji okrene šta znaš i šta računaš. Isto se dobije i običnim ubacivanjem jedne jednačine u drugu, pa to slobodno radi ako ti je lakše.</p>
+</div>
+
+<h4>Unapred za Zadatak 2: $\det(sI-A)$</h4>
+<p>Ovo ćeš videti u <a href="#kh">Kejli-Hamiltonu</a>. Izgleda strašno, a radi se uvek isto. Neka je $A=\begin{bmatrix}-3&1\\-2&0\end{bmatrix}$.</p>
+<ol><li><b>Svim brojevima promeni znak:</b> $\;\begin{bmatrix}3&-1\\2&0\end{bmatrix}$;</li>
+<li><b>na glavnu dijagonalu dodaj $s$:</b> $\;sI-A=\begin{bmatrix}s+3&-1\\2&s\end{bmatrix}$;</li>
+<li><b>determinanta:</b> $\;(s+3)\cdot s-(-1)\cdot2=s^2+3s+2$.</li></ol>
+
+<div class="ex">
+<p><b>Probaj sam</b>, pa otvori rešenje.</p>
+<p>a) $\begin{bmatrix}1&2\\0&3\end{bmatrix}\begin{bmatrix}4\\1\end{bmatrix}$</p><p>b) zapiši matricom: $u_1=5i_1-i_2$, $u_2=2i_2$</p><p>c) $\det\begin{bmatrix}3&4\\1&2\end{bmatrix}$</p><p>d) $\begin{bmatrix}3&4\\1&2\end{bmatrix}^{-1}$</p><p>e) $\det(sI-A)$ za $A=\begin{bmatrix}0&1\\-6&-5\end{bmatrix}$</p>
+<details><summary>Rešenje</summary>
+<ul><li><b>a)</b> $\begin{bmatrix}1\cdot4+2\cdot1\\0\cdot4+3\cdot1\end{bmatrix}=\begin{bmatrix}6\\3\end{bmatrix}$.</li>
+<li><b>b)</b> $\begin{bmatrix}5&-1\\0&2\end{bmatrix}$. U drugoj jednačini nema $i_1$, pa je tu 0.</li>
+<li><b>c)</b> $3\cdot2-4\cdot1=2$.</li>
+<li><b>d)</b> $\dfrac12\begin{bmatrix}2&-4\\-1&3\end{bmatrix}$: zameni 3 i 2, promeni znak 4 i 1, podeli sa 2.</li>
+<li><b>e)</b> $sI-A=\begin{bmatrix}s&-1\\6&s+5\end{bmatrix}$, pa je $\;s(s+5)-(-1)\cdot6=s^2+5s+6$.</li></ul>
+</details>
+</div>
+</div>
+
 <h2 id="forme">3.2 Element sa dva pristupa: šest formi KR (r, g, h, k, a, b)</h2>
 <div class="card">
-<p>Dvopristupni element ima 4 veličine $(u_1,i_1,u_2,i_2)$ i <b>2 jednačine</b> (KR). Struje $i_1$, $i_2$ obe <b>ulaze</b> na gornji kraj svog pristupa.</p>
-<div class="skc hand"><svg viewBox="0 0 440 150"><g filter="url(#hand)">
-<rect class="w" x="160" y="30" width="120" height="90"/>
-<path class="w" d="M60,45H160M60,105H160M280,45H380M280,105H380"/>
-<path class="ar" d="M80,35H130"/>
-<path class="ar" d="M360,35H310"/>
-<path class="ar" d="M70,100V52"/>
-<path class="ar" d="M370,100V52"/>
+<p><b>Cela lekcija u jednoj rečenici:</b> element ima 4 broja i 2 jednačine. <b>Forma</b> samo kaže koja dva broja <b>znaš</b>, a koja dva <b>računaš</b>. Element je sve vreme isti.</p>
 
-</g><text x="208" y="82" font-size="20">𝓡</text><text x="98" y="27">i₁</text><text x="330" y="27">i₂</text><text x="44" y="82">u₁</text><text x="76" y="62">+</text><text x="378" y="82">u₂</text><text x="356" y="62">+</text><text x="80" y="140">pristup 1</text><text x="300" y="140">pristup 2</text></svg><p class="cap">Dvopristupni element: obe struje ulaze na „+” kraj.</p></div>
-<p>Linearan oblik: $\alpha u+\beta i=0$ (implicitna forma, $\alpha,\beta$ su 2×2 matrice). Ako se može rešiti po nekim veličinama, dobijaš <b>eksplicitne forme</b>:</p>
+<h4>Korak 1: šta je dvopristupni element</h4>
+<div class="skc hand pan p2"><div><svg viewBox="0 0 240 200"><g filter="url(#hand)"><path class="w" d="M40,50H150V80M150,140V170H40"/><rect class="w" x="126" y="80" width="48" height="60"/><path class="ar" d="M70,38H110"/><circle class="nod" cx="40" cy="50" r="5"/><circle class="nod" cx="40" cy="170" r="5"/></g><text x="90" y="28" text-anchor="middle">i</text><text x="150" y="116" text-anchor="middle">?</text><text x="40" y="74" text-anchor="middle">+</text><text x="40" y="116" text-anchor="middle">u</text><text x="40" y="160" text-anchor="middle">−</text></svg><p class="cap"><b>Jedan pristup</b> (3.1): 2 broja ($u$, $i$), 1 jednačina.</p></div><div><svg viewBox="0 0 340 200"><g filter="url(#hand)"><path class="w" d="M40,50H120M40,170H120M220,50H300M220,170H300"/><rect class="w" x="120" y="34" width="100" height="152"/><circle class="nod" cx="40" cy="50" r="5"/><circle class="nod" cx="40" cy="170" r="5"/><circle class="nod" cx="300" cy="50" r="5"/><circle class="nod" cx="300" cy="170" r="5"/><path class="ar" d="M60,38H100"/><path class="ar" d="M280,38H240"/></g><text x="80" y="28" text-anchor="middle">i₁</text><text x="260" y="28" text-anchor="middle">i₂</text><text x="170" y="116" text-anchor="middle">?</text><text x="40" y="74" text-anchor="middle">+</text><text x="40" y="116" text-anchor="middle">u₁</text><text x="40" y="160" text-anchor="middle">−</text><text x="300" y="74" text-anchor="middle">+</text><text x="300" y="116" text-anchor="middle">u₂</text><text x="300" y="160" text-anchor="middle">−</text></svg><p class="cap"><b>Dva pristupa</b>: 4 broja ($u_1,i_1,u_2,i_2$), 2 jednačine. Obe struje <b>ulaze</b> na $+$ kraj.</p></div></div>
+<p>Levi par krajeva je <b>pristup 1</b> (ulaz), desni je <b>pristup 2</b> (izlaz). Primeri: transformator, pojačavač, ili nekoliko otpornika spakovanih u kutiju.</p>
+
+<h4>Korak 2: zašto uopšte postoji više formi</h4>
+<p>Već si video to kod običnog otpornika od $2\,\Omega$:</p>
 <table>
-<tr><th>Forma</th><th>Šta je kontrolišuće (desno)</th><th>Jednačina</th></tr>
-<tr><td><b>r</b> (otpornosna)</td><td>struje $i_1,i_2$</td><td>$\begin{bmatrix}u_1\\u_2\end{bmatrix}=r\begin{bmatrix}i_1\\i_2\end{bmatrix}$</td></tr>
-<tr><td><b>g</b> (provodnosna)</td><td>naponi $u_1,u_2$</td><td>$\begin{bmatrix}i_1\\i_2\end{bmatrix}=g\begin{bmatrix}u_1\\u_2\end{bmatrix}$, $g=r^{-1}$</td></tr>
-<tr><td><b>h</b> (hibridna)</td><td>$i_1$ i $u_2$</td><td>$\begin{bmatrix}u_1\\i_2\end{bmatrix}=h\begin{bmatrix}i_1\\u_2\end{bmatrix}$</td></tr>
-<tr><td><b>k</b> (inverzna hibridna)</td><td>$u_1$ i $i_2$</td><td>$\begin{bmatrix}i_1\\u_2\end{bmatrix}=k\begin{bmatrix}u_1\\i_2\end{bmatrix}$, $k=h^{-1}$</td></tr>
-<tr><td><b>a</b> (transmisiona)</td><td>izlaz $u_2$ i $-i_2$</td><td>$\begin{bmatrix}u_1\\i_1\end{bmatrix}=a\begin{bmatrix}u_2\\-i_2\end{bmatrix}$</td></tr>
-<tr><td><b>b</b> (inverzna transm.)</td><td>ulaz $u_1$ i $i_1$</td><td>$\begin{bmatrix}u_2\\-i_2\end{bmatrix}=b\begin{bmatrix}u_1\\i_1\end{bmatrix}$, $b=a^{-1}$</td></tr>
+<tr><th>Znam</th><th>Računam</th><th>Jednačina</th></tr>
+<tr><td>struju $i$</td><td>napon $u$</td><td>$u=2i$</td></tr>
+<tr><td>napon $u$</td><td>struju $i$</td><td>$i=\frac12u$</td></tr>
 </table>
-<p class="fw">forma kaže šta izražavaš preko čega. „r”: naponi preko struja. „g”: struje preko napona. „h”: ($u_1$, $i_2$) preko ($i_1$, $u_2$). „a”: ulaz (pristup 1) preko izlaza (pristup 2) — pazi, uz $-i_2$ (struja koja izlazi).</p>
-<div class="warn">U a-formi je $-i_2$, ne $i_2$! To je zato što je kod kaskadnog vezivanja izlazna struja jednog bloka ulazna struja sledećeg.</div>
+<p>Isti otpornik, dva zapisa. Kod dva pristupa imaš 4 broja: $u_1,i_1,u_2,i_2$. Od njih biraš 2 koja znaš, a to može na <b>6 načina</b>. Zato postoji 6 formi.</p>
+
+<h4>Korak 3: od kola do dve jednačine</h4>
+<p>U kutiji su dva otpornika:</p>
+<div class="skc hand pan p1"><div><svg viewBox="0 0 340 200"><g filter="url(#hand)"><path class="w" d="M40,50H70M130,50H300M185,50V80M185,140V170M40,170H300"/><use href="#sR" transform="translate(70,50) rotate(0)"/><use href="#sR" transform="translate(185,80) rotate(90)"/><circle class="nod" cx="40" cy="50" r="5"/><circle class="nod" cx="40" cy="170" r="5"/><circle class="nod" cx="300" cy="50" r="5"/><circle class="nod" cx="300" cy="170" r="5"/><circle class="dot" cx="185" cy="50" r="4"/><circle class="dot" cx="185" cy="170" r="4"/><path class="ar" d="M40,32H66"/><path class="ar" d="M288,32H250"/><path class="ar" d="M172,62V88"/></g><text x="100" y="82" text-anchor="middle">2 Ω</text><text x="206" y="116" text-anchor="start">1 Ω</text><text x="40" y="74" text-anchor="middle">+</text><text x="40" y="116" text-anchor="middle">u₁</text><text x="40" y="160" text-anchor="middle">−</text><text x="300" y="74" text-anchor="middle">+</text><text x="300" y="116" text-anchor="middle">u₂</text><text x="300" y="160" text-anchor="middle">−</text><text x="52" y="24" text-anchor="middle">i₁</text><text x="270" y="24" text-anchor="middle">i₂</text><text x="160" y="100" text-anchor="end">i₁+i₂</text></svg><p class="cap">Kroz $2\,\Omega$ teče $i_1$. U srednjem čvoru joj se pridruži $i_2$, pa kroz $1\,\Omega$ teče $i_1+i_2$.</p></div></div>
+<p><b>Desni napon</b> $u_2$ je napon na otporniku od $1\,\Omega$: $\;u_2=1\cdot(i_1+i_2)$.</p>
+<p><b>Levi napon</b> $u_1$ je napon na $2\,\Omega$ plus napon na $1\,\Omega$: $\;u_1=2i_1+1\cdot(i_1+i_2)=3i_1+i_2$.</p>
+$$\boxed{\;u_1=3i_1+i_2\quad(1)\qquad\qquad u_2=i_1+i_2\quad(2)\;}$$
+<p>Te dve jednačine su <b>KR</b> (konstitutivna relacija) ove kutije. Sve ostalo je prepisivanje.</p>
+
+<h4>Korak 4: šta je matrica</h4>
+<p>Matrica je samo <b>tabela brojeva iz te dve jednačine</b>. Prvi red su brojevi iz prve jednačine, drugi red iz druge. (Ako ti ovo nije jasno, vrati se na <a href="#mat">podsetnik za matrice</a>.)</p>
+$$\begin{bmatrix}u_1\\u_2\end{bmatrix}=\begin{bmatrix}3&1\\1&1\end{bmatrix}\begin{bmatrix}i_1\\i_2\end{bmatrix}\qquad\Longleftrightarrow\qquad\begin{aligned}u_1&=3\cdot i_1+1\cdot i_2\\u_2&=1\cdot i_1+1\cdot i_2\end{aligned}$$
+<p>Levo su <b>naponi</b> (računaš ih), desno su <b>struje</b> (znaš ih). To je <b>r-forma</b>, a tabela je matrica $r$.</p>
+
+<h4>Korak 5: svih šest formi ovog istog kola</h4>
+<p>Za svaku formu: iz (1) i (2) izrazi ono što računaš preko onoga što znaš. Obično sabiranje i prebacivanje, ništa više.</p>
+<table>
+<tr><th>Forma</th><th>Znam</th><th>Računam</th><th>Za naše kolo</th><th>Matrica</th></tr>
+<tr><td><b>r</b></td><td>$i_1,\ i_2$</td><td>$u_1,\ u_2$</td><td>$u_1=3i_1+i_2$<br>$u_2=i_1+i_2$</td><td>$r=\begin{bmatrix}3&1\\1&1\end{bmatrix}$</td></tr>
+<tr><td><b>g</b></td><td>$u_1,\ u_2$</td><td>$i_1,\ i_2$</td><td>$i_1=\frac12u_1-\frac12u_2$<br>$i_2=-\frac12u_1+\frac32u_2$</td><td>$g=\frac12\begin{bmatrix}1&-1\\-1&3\end{bmatrix}$</td></tr>
+<tr><td><b>h</b></td><td>$i_1,\ u_2$</td><td>$u_1,\ i_2$</td><td>$u_1=2i_1+u_2$<br>$i_2=-i_1+u_2$</td><td>$h=\begin{bmatrix}2&1\\-1&1\end{bmatrix}$</td></tr>
+<tr><td><b>k</b></td><td>$u_1,\ i_2$</td><td>$i_1,\ u_2$</td><td>$i_1=\frac13u_1-\frac13i_2$<br>$u_2=\frac13u_1+\frac23i_2$</td><td>$k=\frac13\begin{bmatrix}1&-1\\1&2\end{bmatrix}$</td></tr>
+<tr><td><b>a</b></td><td>desno: $u_2,\ -i_2$</td><td>levo: $u_1,\ i_1$</td><td>$u_1=3u_2+2(-i_2)$<br>$i_1=u_2+(-i_2)$</td><td>$a=\begin{bmatrix}3&2\\1&1\end{bmatrix}$</td></tr>
+<tr><td><b>b</b></td><td>levo: $u_1,\ i_1$</td><td>desno: $u_2,\ -i_2$</td><td>$u_2=u_1-2i_1$<br>$-i_2=-u_1+3i_1$</td><td>$b=\begin{bmatrix}1&-2\\-1&3\end{bmatrix}$</td></tr>
+</table>
+<p class="fw">kako zapamtiti: <b>r</b> kao otpornost (računaš napone), <b>g</b> kao provodnost (računaš struje), <b>h</b> kao hibrid (znaš po jedno od oba: struju levo, napon desno), <b>k</b> je obrnuto od h, <b>a</b> računa ulaz iz izlaza, <b>b</b> je obrnuto od a.</p>
+<p class="fw">tri para su suprotna, jer zamene „znam” i „računam”: $g=r^{-1}$, $\;k=h^{-1}$, $\;b=a^{-1}$.</p>
+<p><b>Zašto $-i_2$ u a-formi?</b> Zato što a-forma služi za vezivanje blokova jedan za drugim (kaskada):</p>
+<div class="skc hand pan p1"><div><svg viewBox="0 0 440 150"><g filter="url(#hand)"><path class="w" d="M30,60H80M30,120H80M170,60H270M170,120H270M360,60H410M360,120H410"/><rect class="w" x="80" y="44" width="90" height="92"/><rect class="w" x="270" y="44" width="90" height="92"/><path class="ar" d="M36,48H66"/><path class="ar" d="M202,48H172"/><path class="ar" d="M236,48H266"/></g><text x="52" y="36" text-anchor="middle">i₁</text><text x="188" y="36" text-anchor="middle">i₂</text><text x="250" y="36" text-anchor="middle">−i₂</text><text x="125" y="96" text-anchor="middle">a′</text><text x="315" y="96" text-anchor="middle">a″</text></svg><p class="cap">Struja $i_2$ ulazi u levi blok. U desni blok ulazi suprotna, $-i_2$. Zato je u a-formi baš $-i_2$.</p></div></div>
+<p>Tada se matrice samo pomnože: $a=a'\cdot a''$, istim redom kojim su blokovi nacrtani.</p>
+
 <div class="ex">
-<p>KR: $u_1=3i_1+2i_2$, $u_2=i_1+i_2$. Napiši r i g formu.</p>
-<p><b>1. r-forma</b> (već jeste: naponi preko struja): $r=\begin{bmatrix}3&2\\1&1\end{bmatrix}$.</p>
-<p><b>2. g-forma</b> = inverz: $\det r=3\cdot1-2\cdot1=1$, &nbsp;$g=r^{-1}=\dfrac1{\det r}\begin{bmatrix}1&-2\\-1&3\end{bmatrix}=\begin{bmatrix}1&-2\\-1&3\end{bmatrix}$.</p>
-<p><b>3. Provera:</b> $i_1=u_1-2u_2=(3i_1+2i_2)-2(i_1+i_2)=i_1$ ✓.</p>
-<p class="rez">Inverz 2×2: zameni mesta na glavnoj dijagonali, promeni znak na sporednoj, podeli determinantom. Forma postoji samo ako je ta determinanta $\neq0$.</p>
+<p><b>Kako smo dobili g, h i a, polako.</b> Krećemo od (1) $u_1=3i_1+i_2$ i (2) $u_2=i_1+i_2$.</p>
+<p><b>h-forma</b> (znam $i_1,u_2$; tražim $u_1,i_2$):</p>
+<ul><li>iz (2) prebaci $i_1$ na levu stranu: $\;i_2=u_2-i_1$. Desno su samo $i_1$ i $u_2$ ✓.</li>
+<li>to ubaci u (1) umesto $i_2$: $\;u_1=3i_1+(u_2-i_1)=2i_1+u_2$ ✓.</li></ul>
+<p><b>g-forma</b> (znam $u_1,u_2$; tražim $i_1,i_2$):</p>
+<ul><li>oduzmi (2) od (1), da $i_2$ nestane: $\;u_1-u_2=2i_1$ → $i_1=\frac12u_1-\frac12u_2$ ✓.</li>
+<li>iz (2): $\;i_2=u_2-i_1=u_2-\frac12u_1+\frac12u_2=-\frac12u_1+\frac32u_2$ ✓.</li></ul>
+<p><b>a-forma</b> (znam $u_2,-i_2$; tražim $u_1,i_1$):</p>
+<ul><li>iz (2): $\;i_1=u_2-i_2=1\cdot u_2+1\cdot(-i_2)$ ✓.</li>
+<li>ubaci u (1): $\;u_1=3(u_2-i_2)+i_2=3u_2-2i_2=3u_2+2\cdot(-i_2)$ ✓.</li></ul>
+<p><b>Provera brojevima:</b> neka je $i_1=1\,$A, $i_2=2\,$A. Iz (1) i (2): $u_1=5\,$V, $u_2=3\,$V. g-forma: $i_1=\frac52-\frac32=1$ ✓, $i_2=-\frac52+\frac92=2$ ✓.</p>
+<p class="rez">Svaki put isto: pogledaš šta smeš da imaš desno, pa iz jednačina izbaciš sve ostalo. Brojevi koji ostanu uz poznate veličine su matrica.</p>
+</div>
+
+<h4>Korak 6: prečica, matrica r direktno iz kola</h4>
+<p>Ne moraš da pišeš jednačine. Isključi jednu struju, pa izmeri napone:</p>
+<div class="skc hand pan p2"><div><svg viewBox="0 0 340 200"><g filter="url(#hand)"><path class="w" d="M40,50H70M130,50H300M185,50V80M185,140V170M40,170H300"/><use href="#sR" transform="translate(70,50) rotate(0)"/><use href="#sR" transform="translate(185,80) rotate(90)"/><circle class="nod" cx="40" cy="50" r="5"/><circle class="nod" cx="40" cy="170" r="5"/><circle class="nod" cx="300" cy="50" r="5"/><circle class="nod" cx="300" cy="170" r="5"/><circle class="dot" cx="185" cy="50" r="4"/><circle class="dot" cx="185" cy="170" r="4"/><path class="ar" d="M40,32H66"/><path class="ar" d="M172,62V88"/></g><text x="100" y="82" text-anchor="middle">2 Ω</text><text x="206" y="116" text-anchor="start">1 Ω</text><text x="40" y="74" text-anchor="middle">+</text><text x="40" y="116" text-anchor="middle">u₁</text><text x="40" y="160" text-anchor="middle">−</text><text x="300" y="74" text-anchor="middle">+</text><text x="300" y="116" text-anchor="middle">u₂</text><text x="300" y="160" text-anchor="middle">−</text><text x="52" y="24" text-anchor="middle">i₁</text><text x="270" y="24" text-anchor="middle">i₂ = 0</text><text x="160" y="100" text-anchor="end">i₁</text></svg><p class="cap"><b>Desno otvoreno</b> ($i_2=0$): $u_1=(2+1)i_1$, $\;u_2=1\cdot i_1$ → <b>prva kolona</b>: $r_{11}=3$, $r_{21}=1$.</p></div><div><svg viewBox="0 0 340 200"><g filter="url(#hand)"><path class="w" d="M40,50H70M130,50H300M185,50V80M185,140V170M40,170H300"/><use href="#sR" transform="translate(70,50) rotate(0)"/><use href="#sR" transform="translate(185,80) rotate(90)"/><circle class="nod" cx="40" cy="50" r="5"/><circle class="nod" cx="40" cy="170" r="5"/><circle class="nod" cx="300" cy="50" r="5"/><circle class="nod" cx="300" cy="170" r="5"/><circle class="dot" cx="185" cy="50" r="4"/><circle class="dot" cx="185" cy="170" r="4"/><path class="ar" d="M288,32H250"/><path class="ar" d="M172,62V88"/></g><text x="100" y="82" text-anchor="middle">2 Ω</text><text x="206" y="116" text-anchor="start">1 Ω</text><text x="40" y="74" text-anchor="middle">+</text><text x="40" y="116" text-anchor="middle">u₁</text><text x="40" y="160" text-anchor="middle">−</text><text x="300" y="74" text-anchor="middle">+</text><text x="300" y="116" text-anchor="middle">u₂</text><text x="300" y="160" text-anchor="middle">−</text><text x="62" y="24" text-anchor="middle">i₁ = 0</text><text x="270" y="24" text-anchor="middle">i₂</text><text x="160" y="100" text-anchor="end">i₂</text></svg><p class="cap"><b>Levo otvoreno</b> ($i_1=0$): $u_1=1\cdot i_2$, $\;u_2=1\cdot i_2$ → <b>druga kolona</b>: $r_{12}=1$, $r_{22}=1$.</p></div></div>
+<p class="fw">za <b>r</b> isključuješ struje, pa pristup ostaje <b>otvoren</b>. Za <b>g</b> isključuješ napone, pa pristup <b>kratko spojiš</b>.</p>
+
+<div class="ex">
+<p><b>Primer sa inverznom matricom.</b> KR: $u_1=3i_1+2i_2$, $\;u_2=i_1+i_2$. Napiši r-formu i g-formu.</p>
+<p><b>1. r-forma.</b> Levo su već naponi, desno struje, pa samo prepiši brojeve: $\;r=\begin{bmatrix}3&2\\1&1\end{bmatrix}$.</p>
+<p><b>2. g-forma, običnim računom.</b> Treba da struje budu same levo.</p>
+<ul><li>Hoću da $i_2$ nestane. U prvoj stoji $2i_2$, pa drugu pomnoži sa 2: $\;2u_2=2i_1+2i_2$.</li>
+<li>Oduzmi je od prve: $\;u_1-2u_2=(3i_1+2i_2)-(2i_1+2i_2)=i_1$ → $\;i_1=u_1-2u_2$.</li>
+<li>Iz druge: $\;i_2=u_2-i_1=u_2-(u_1-2u_2)=-u_1+3u_2$.</li></ul>
+<p>Prepiši brojeve: $\;g=\begin{bmatrix}1&-2\\-1&3\end{bmatrix}$.</p>
+<p><b>3. Isto to, formulom za inverz 2×2.</b></p>
+$$\begin{bmatrix}A&B\\C&D\end{bmatrix}^{-1}=\frac{1}{AD-BC}\begin{bmatrix}D&-B\\-C&A\end{bmatrix}$$
+<ul><li>Determinanta: $AD-BC=3\cdot1-2\cdot1=1$.</li>
+<li>Glavna dijagonala (3 i 1) zameni mesta, pa je sada 1 i 3.</li>
+<li>Druga dijagonala (2 i 1) promeni znak, pa je sada $-2$ i $-1$.</li>
+<li>Sve podeli determinantom (ovde 1, pa se ništa ne menja): $\;g=\begin{bmatrix}1&-2\\-1&3\end{bmatrix}$ ✓ isto.</li></ul>
+<p class="rez">g-forma je ista KR, samo rešena po strujama. Inverz je prečica za to rešavanje. Ako se ne sećaš formule, uradi kao pod 2.</p>
+</div>
+
+<h4>Korak 7: nekad forma ne postoji</h4>
+<div class="skc hand pan p1"><div><svg viewBox="0 0 340 200"><g filter="url(#hand)"><path class="w" d="M40,50H140M200,50H300M40,170H300"/><use href="#sR" transform="translate(140,50) rotate(0)"/><circle class="nod" cx="40" cy="50" r="5"/><circle class="nod" cx="40" cy="170" r="5"/><circle class="nod" cx="300" cy="50" r="5"/><circle class="nod" cx="300" cy="170" r="5"/><path class="ar" d="M60,38H100"/><path class="ar" d="M280,38H240"/></g><text x="80" y="28" text-anchor="middle">i₁</text><text x="260" y="28" text-anchor="middle">i₂</text><text x="170" y="82" text-anchor="middle">R</text><text x="40" y="74" text-anchor="middle">+</text><text x="40" y="116" text-anchor="middle">u₁</text><text x="40" y="160" text-anchor="middle">−</text><text x="300" y="74" text-anchor="middle">+</text><text x="300" y="116" text-anchor="middle">u₂</text><text x="300" y="160" text-anchor="middle">−</text></svg><p class="cap">Samo otpornik između pristupa: šta uđe levo, izađe desno, pa je uvek $i_2=-i_1$.</p></div></div>
+<p>Pokušaj r-formu: hoću da zadam obe struje, npr. $i_1=1\,$A i $i_2=5\,$A. Ne može, jer ovde uvek mora da bude $i_2=-i_1$. Zato <b>r-forma ne postoji</b>.</p>
+<p>g-forma postoji: $\;i_1=\dfrac{u_1-u_2}{R}$, $\;i_2=-\dfrac{u_1-u_2}{R}$ → $\;g=\dfrac1R\begin{bmatrix}1&-1\\-1&1\end{bmatrix}$. Njena determinanta je $1-1=0$, pa inverz (a to je $r$) ne postoji ✓.</p>
+<p class="fw">forma postoji samo ako veličine koje „znaš” smeš da zadaš nezavisno. Računski: determinanta $\neq0$ → postoji inverzna forma; determinanta $=0$ → ne postoji.</p>
+<p><b>Implicitna forma</b> (za teoriju): sve prebaciš na levu stranu, $\;\alpha u+\beta i=0$, gde su $\alpha$ i $\beta$ matrice 2×2. Ona postoji uvek, i kad neke od šest formi ne postoje.</p>
+
+<div class="ex">
+<p><b>Probaj sam</b>, pa otvori rešenje. KR: $u_1=2i_1+i_2$, $\;u_2=i_1+i_2$. Nađi r, g i h.</p>
+<details><summary>Rešenje</summary>
+<p><b>r:</b> prepiši: $\;r=\begin{bmatrix}2&1\\1&1\end{bmatrix}$.</p>
+<p><b>g:</b> oduzmi drugu od prve: $\;u_1-u_2=i_1$. Zatim $\;i_2=u_2-i_1=-u_1+2u_2$. $\;g=\begin{bmatrix}1&-1\\-1&2\end{bmatrix}$.</p>
+<p><b>h:</b> iz druge $\;i_2=-i_1+u_2$. Ubaci u prvu: $\;u_1=2i_1+u_2-i_1=i_1+u_2$. $\;h=\begin{bmatrix}1&1\\-1&1\end{bmatrix}$.</p>
+</details>
 </div>
 </div>
 
@@ -970,7 +1112,7 @@ $$\begin{bmatrix}\dot u_C\\ \dot i_L\end{bmatrix}=\underbrace{\begin{bmatrix}-\f
 
 <h2 id="kh">5.4 Od JS do RUI: Kejli-Hamiltonova teorema</h2>
 <div class="card">
-<p><b>Kejli-Hamiltonova teorema:</b> svaka kvadratna matrica zadovoljava svoju karakterističnu jednačinu: ako je $P_n(s)=\det(sI-A)$, onda je $P_n(A)=0$.</p>
+<p><b>Kejli-Hamiltonova teorema:</b> svaka kvadratna matrica zadovoljava svoju karakterističnu jednačinu: ako je $P_n(s)=\det(sI-A)$, onda je $P_n(A)=0$. (Kako se računa $\det(sI-A)$: <a href="#mat">podsetnik za matrice</a>.)</p>
 <p><b>Posledica:</b> karakteristični polinom $P_n(s)=\det(sI-A)$ daje <b>levu stranu RUI za bilo koji izlaz</b> — samo zameniš $s^k\to\dfrac{d^k}{dt^k}$.</p>
 <p class="fw">napraviš $\det(sI-A)$, npr. $s^2+3s+2$, i leva strana RUI je $\ddot y+3\dot y+2y$. Desnu stranu (sa pobudom) dobiješ iz formula ispod.</p>
 <h4>Formule za red 1 i red 2 (napamet!)</h4>

@@ -62,7 +62,7 @@ details[open] summary{margin-bottom:8px;border-bottom:1px solid var(--line);padd
 .skc.hand svg .nt{font-size:14px}
 .skc.hand svg .w,.skc.hand svg .th{stroke-linecap:round;stroke-linejoin:round}
 .skc svg .fl{fill:var(--fill);stroke:var(--tx);stroke-width:2}
-@media (max-width:760px){.top{position:static}html{scroll-padding-top:10px}.card{padding:14px 12px}main{padding:16px 8px 120px}table{display:block;overflow-x:auto}.card p,.card li,.ans{overflow-x:auto;overflow-y:hidden}.card .katex-display,p .katex-display{overflow-x:auto;overflow-y:hidden}}
+@media (max-width:760px){.top{position:static}html{scroll-padding-top:10px}.card{padding:14px 12px}main{padding:16px 8px 120px}table{display:block;overflow-x:auto}.katex-display{position:relative;padding:3px 0}.card .katex-display,p .katex-display{overflow-x:auto;overflow-y:hidden}}
 .part{font-size:15px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;margin:64px 0 0}
 main a{color:var(--tx);text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .ex{border:2px solid var(--line);border-radius:8px;padding:10px 16px;margin:16px 0}
@@ -1726,7 +1726,8 @@ $$\boxed{u_2(t)=\frac{3U}{T}\,t\,e^{-t/T}-2U\,e^{-\frac t{2T}},\quad t\ge0}$$
 <p><b>1. Degeneracija:</b> kontura $v_i$–$C_1$–nulator: NKZ $v_i-u_{C1}-0=0$ → $u_{C1}=v_i$ $\forall t$ → <b>CE degeneracija</b>; $u_{C1}(0_-)=v_i(0_-)=0$ ✓. Red: $\sigma=2+0-1=1$.</p>
 <p><b>2. Tablo:</b> kroz nulator nema struje, pa sva struja kroz $C_1$ ide u $C_2$ i $R$ (napon N je 0, pa je $u_{C2}=-v_o$):</p>
 $$C\frac{dv_i}{dt}=-C\frac{dv_o}{dt}-\frac{v_o}R\ \Rightarrow\ \boxed{\frac{dv_o}{dt}+\frac1{RC}v_o=-\frac{dv_i}{dt},\quad v_o(0_-)=-u_{C2}(0_-)=0}$$
-<p><b>3. (TEK) Desna strana:</b> $-\dot v_i=-U\left(-\frac1{RC}e^{-t/RC}\sin\omega t+\omega e^{-t/RC}\cos\omega t\right)=\frac U{RC}e^{-t/RC}(\sin\omega t-\cos\omega t)$ (jer $\omega=\frac1{RC}$).</p>
+<p><b>3. (TEK) Desna strana</b> (jer $\omega=\frac1{RC}$):</p>
+$$-\dot v_i=-U\left(-\frac1{RC}e^{-t/RC}\sin\omega t+\omega e^{-t/RC}\cos\omega t\right)=\frac U{RC}e^{-t/RC}(\sin\omega t-\cos\omega t)$$
 <p><b>4. Homogeno:</b> $Ke^{-t/RC}$. <b>Partikularno:</b> $s_f=-\frac1{RC}+j\omega\neq-\frac1{RC}$ → $v_p=e^{-t/RC}(E\cos\omega t+F\sin\omega t)$. Uvrštavanjem (članovi sa $\frac1{RC}$ se skrate): uz $\cos$: $\omega F=-\frac U{RC}$; uz $\sin$: $-\omega E=\frac U{RC}$ ⇒ $E=F=-U$.</p>
 <p><b>5. Konstanta:</b> $v_o(0)=K-U=0\Rightarrow K=U$.</p>
 $$\boxed{v_o(t)=U\,e^{-t/RC}\left(1-\cos\omega t-\sin\omega t\right)}$$
@@ -1897,7 +1898,8 @@ $$\boxed{u(t)=U_0+\frac{IT}C\left(1-2e^{-t/T}\right)=U_0+I\sqrt{\tfrac LC}\left(
 <details><summary>V7. Strujni izvor $i_g$ paralelno $R$ paralelno $C$. Napiši JS i RUI za struju kroz otpornik $i_R$.</summary>
 <p class="rez">Jedna promenljiva stanja ($u_C$); red 1; formule $\dot y+a_0y=(CB+a_0D)w+D\dot w$.</p>
 <p><b>JS:</b> SKZ $C\dot u_C=i_g-\frac{u_C}R$ ⇒ $\dot u_C=-\frac1{RC}u_C+\frac1Ci_g$. <b>IJ:</b> $i_R=\frac1Ru_C$ ($C=\frac1R$, $D=0$).</p>
-<p>$a_0=\frac1{RC}$, $CB=\frac1R\cdot\frac1C$. &nbsp; $\boxed{\dot i_R+\frac1{RC}i_R=\frac1{RC}i_g,\quad i_R(0_-)=\frac{u_C(0_-)}R}$</p>
+<p>$a_0=\frac1{RC}$, $CB=\frac1R\cdot\frac1C$.</p>
+$$\boxed{\dot i_R+\frac1{RC}i_R=\frac1{RC}i_g,\quad i_R(0_-)=\frac{u_C(0_-)}R}$$
 </details>
 
 <details><summary>V8. Zener regulator iz Primera (jan. 2017) sa $E=6\,$V (ostalo isto: $E_z=5\,$V, $R=1\,\text{k}\Omega$, $R_L=2\,\text{k}\Omega$). Koliko je $u_0$?</summary>

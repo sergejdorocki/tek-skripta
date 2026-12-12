@@ -1079,9 +1079,35 @@ $$\text{I: } U_g-U_3-U_2=0,\qquad \text{II: } \mu U_1-U_5-U_2=0,\quad U_1=U_g$$
 
 <h2 id="z1p">4.3 Rešeni zadaci sa rokova (Zadatak 1)</h2>
 
+<div class="card" id="mosfet">
+<h3>Pre Primera A: šta je MOSFET?</h3>
+<p><b>MOSFET</b> je vrsta tranzistora: element sa <b>tri kraja</b>. Ponaša se kao <b>slavina za struju</b>: napon na jednom kraju određuje koliko struje teče između druga dva.</p>
+<table>
+<tr><th>Kraj</th><th>Ime</th><th>Kod slavine</th></tr>
+<tr><td><b>G</b></td><td>gejt (gate)</td><td>ručka: kroz nju ne teče ništa, ona samo upravlja</td></tr>
+<tr><td><b>D</b></td><td>drejn (drain)</td><td>gde struja ulazi</td></tr>
+<tr><td><b>S</b></td><td>sors (source)</td><td>gde struja izlazi</td></tr>
+</table>
+<div class="skc hand pan p2"><div><svg viewBox="0 0 200 200"><g filter="url(#hand)"><path class="w" d="M50,100H88M88,76V124M100,68V132M100,76H145V40M100,124H145V160"/><path class="ar" d="M104,124H138"/><circle class="nod" cx="50" cy="100" r="5"/><circle class="nod" cx="145" cy="40" r="5"/><circle class="nod" cx="145" cy="160" r="5"/></g><text x="32" y="106" text-anchor="middle">G</text><text x="168" y="42" text-anchor="middle">D</text><text x="168" y="168" text-anchor="middle">S</text></svg><p class="cap"><b>Znak za MOSFET.</b> Tri kraja: G, D, S.</p></div><div><svg viewBox="0 0 290 200"><g filter="url(#hand)"><path class="w" d="M50,70H95M180,30V60M180,120V170M50,170H180"/><circle class="dot" cx="95" cy="70" r="3"/><use href="#sDJ" transform="translate(180,60) rotate(90)"/><circle class="nod" cx="50" cy="70" r="5"/><circle class="nod" cx="180" cy="30" r="5"/><circle class="dot" cx="180" cy="170" r="4"/><circle class="nod" cx="50" cy="170" r="5"/></g><text x="32" y="76" text-anchor="middle">G</text><text x="202" y="34" text-anchor="middle">D</text><text x="202" y="176" text-anchor="middle">S</text><text x="32" y="176" text-anchor="middle">S</text><text x="50" y="102" text-anchor="middle">+</text><text x="50" y="128" text-anchor="middle">v_gs</text><text x="50" y="154" text-anchor="middle">−</text><text x="204" y="96" text-anchor="start">g_m·v_gs</text></svg><p class="cap"><b>Zamena.</b> Na G ne ulazi struja. Od D ka S teče $g_mv_{gs}$.</p></div></div>
+<p>Za ovaj predmet ti trebaju samo dve jednačine:</p>
+<ul>
+<li>$i_G=0$: u G ne ulazi struja;</li>
+<li>$i_D=g_m\,v_{gs}$: struja od D ka S srazmerna je naponu između G i S.</li>
+</ul>
+<p>$v_{gs}=V_G-V_S$ je napon od G do S, a $g_m$ je običan broj (u simensima): koliko ampera dobiješ po jednom voltu.</p>
+<p><b>Ovo već znaš:</b> napon upravlja strujom, a ulaz je otvoren. To je <a href="#nulor">NKSI</a> iz 3.3, sa $g=g_m$.</p>
+<div class="ex">
+<p>$g_m=2\,$mS, $V_G=3\,$V, $V_S=2\,$V. Kolika struja teče od D ka S?</p>
+<p>$v_{gs}=3-2=1\,$V, pa je $i_D=2\,\text{mS}\cdot1\,\text{V}=2\,$mA.</p>
+<p class="rez">Kad u zadatku vidiš MOSFET, obriši ga i nacrtaj strujni izvor $g_mv_{gs}$ od D ka S, a između G i S ostavi prekid. Posle toga je to obično kolo.</p>
+</div>
+</div>
+
 <div class="card">
 <h3>Primer A — sorsni sledilac sa MOSFET-om <span class="tag">ispit okt. 2009</span></h3>
 <div class="zad">U dvopristupnoj mreži poznato je $0\lt V_{DD},R_L,g_m\lt\infty$. a) Nacrtajte strujni i naponski graf, nakon što MOSFET zamenite sa NKSI ($g_m v_{gs}$ između D i S, a G–S otvoreno sa naponom $v_{gs}$); b) postavite redukovani tablo za $v_O$; c) $v_O/v_I=?$</div>
+<div class="skc hand pan p1"><div><svg viewBox="0 0 360 275"><g filter="url(#hand)"><path class="w" d="M40,130V100H110M40,190V250H310M195,40V30H310V130M310,190V250M195,160V180H250M195,240V250"/><path class="w" d="M100,100H138M138,76V124M150,68V132M150,76H195V40M150,124H195V160"/><path class="ar" d="M154,124H188"/><use href="#sV" transform="translate(40,190) rotate(-90)"/><use href="#sV" transform="translate(310,190) rotate(-90)"/><use href="#sR" transform="translate(195,180) rotate(90)"/><circle class="dot" cx="195" cy="180" r="4"/><circle class="dot" cx="195" cy="250" r="4"/><circle class="nod" cx="250" cy="180" r="5"/><circle class="nod" cx="250" cy="250" r="5"/></g><text x="16" y="124" text-anchor="middle">v_I</text><text x="98" y="88" text-anchor="middle">G</text><text x="214" y="60" text-anchor="middle">D</text><text x="214" y="152" text-anchor="middle">S</text><text x="178" y="216" text-anchor="end">R_L</text><text x="334" y="124" text-anchor="middle">V_DD</text><text x="262" y="220" text-anchor="middle">v_O</text></svg><p class="cap"><b>Polazno kolo:</b> izvor $v_I$ je na G, $V_{DD}$ na D, a otpornik $R_L$ između S i mase. Izlaz $v_O$ je napon na $R_L$.</p></div></div>
+<p>„Sorsni sledilac” je samo ime ovog kola: izlaz je na sorsu (S) i prati ulaz. MOSFET zamenimo kao gore i dobijemo:</p>
 <div class="skc hand"><svg viewBox="0 0 470 230"><g filter="url(#hand)">
 <path class="w" d="M40,60H150M40,200H430"/>
 <use href="#sV" transform="translate(40,200) rotate(-90)"/><path class="w" d="M40,60V140"/>
@@ -1093,7 +1119,7 @@ $$\text{I: } U_g-U_3-U_2=0,\qquad \text{II: } \mu U_1-U_5-U_2=0,\quad U_1=U_g$$
 
 <path class="w" d="M260,90V110"/><use href="#sR" transform="translate(260,110) rotate(90)"/><path class="w" d="M260,170V200"/>
 <path class="w" d="M260,110H330"/><path class="ar" d="M330,195V118"/>
-</g><text x="8" y="135">v_I</text><text x="152" y="55">G</text><text x="112" y="140">v_gs (otvoreno)</text><text x="240" y="104">S</text><text x="275" y="65">g_m·v_gs</text><text x="392" y="115">V_DD</text><text x="262" y="24">D</text><text x="208" y="148">R_L</text><text x="336" y="160">v_O</text></svg><p class="cap">MOSFET zamenjen modelom: NKSI $g_mv_{gs}$ od D ka S; $V_{DD}$ između D i mase; $R_L$ između S i mase; ulaz $v_I$ na G.</p></div>
+</g><text x="8" y="135">v_I</text><text x="152" y="55">G</text><text x="85" y="112">v_gs (otvoreno)</text><text x="240" y="104">S</text><text x="286" y="65">g_m·v_gs</text><text x="392" y="115">V_DD</text><text x="262" y="24">D</text><text x="208" y="148">R_L</text><text x="336" y="160">v_O</text></svg><p class="cap">MOSFET zamenjen modelom: NKSI $g_mv_{gs}$ od D ka S; $V_{DD}$ između D i mase; $R_L$ između S i mase; ulaz $v_I$ na G.</p></div>
 <div class="skc hand"><svg viewBox="0 0 520 310"><g filter="url(#hand)"><path class="w" d="M260,260 Q199,230 151,185 Q104,140 70,80"/><path class="ds" d="M70,80 Q118,70 165,70 Q212,70 260,80"/><path class="w" marker-mid="url(#arr)" d="M450,80 Q402,70 355,70 Q308,70 260,80"/><path class="w" d="M450,80 Q416,140 369,185 Q321,230 260,260"/><path class="w" d="M260,80 Q278,125 278,170 Q278,215 260,260"/><path class="ds" d="M260,80 Q242,125 242,170 Q242,215 260,260"/><circle class="nod" cx="70" cy="80" r="8"/><circle class="dot" cx="70" cy="80" r="3"/><circle class="nod" cx="260" cy="80" r="8"/><circle class="dot" cx="260" cy="80" r="3"/><circle class="nod" cx="450" cy="80" r="8"/><circle class="dot" cx="450" cy="80" r="3"/><circle class="nod" cx="260" cy="260" r="8"/><circle class="dot" cx="260" cy="260" r="3"/></g><text x="140" y="201" text-anchor="end" font-style="italic">v_I</text><text x="165" y="59" text-anchor="middle" font-style="italic">v_gs (otv.)</text><text x="355" y="59" text-anchor="middle" font-style="italic">g_m·v_gs</text><text x="380" y="201" text-anchor="start" font-style="italic">V_DD</text><text x="294" y="175" text-anchor="start" font-style="italic">R_L</text><text x="226" y="175" text-anchor="end" font-style="italic">v_O (otv.)</text><text x="52" y="74" text-anchor="middle" font-weight="700">G</text><text x="260" y="64" text-anchor="middle" font-weight="700">S</text><text x="468" y="74" text-anchor="middle" font-weight="700">D</text><text x="260" y="292" text-anchor="middle" font-weight="700">REF</text></svg><p class="cap">Graf pridružen mreži: 4 čvora, 6 grana. Isprekidane su otvorene veze ($v_{gs}$, $v_O$).</p></div>
 <p><b>1. Strujni graf:</b> sažimamo naponske izvore $V_{DD}$ (D≡masa) i $v_I$ (G≡masa) — njihove struje ne tražimo i ne kontrolišu ništa. Ostaju 2 čvora: S i masa (≡D≡G). Grane između njih: $g_mv_{gs}$, $R_L$, i otvorene grane $v_{gs}$, $v_O$ (struja 0).</p>
 <div class="skc hand"><svg viewBox="0 0 520 290"><g filter="url(#hand)"><path class="w" marker-mid="url(#arr)" d="M260,235 Q225,190 225,145 Q225,100 260,55"/><path class="w" marker-mid="url(#arr)" d="M260,55 Q260,100 260,145 Q260,190 260,235"/><path class="ds" d="M260,55 Q298,100 298,145 Q298,190 260,235"/><circle class="nod" cx="260" cy="55" r="8"/><circle class="dot" cx="260" cy="55" r="3"/><circle class="nod" cx="260" cy="235" r="8"/><circle class="dot" cx="260" cy="235" r="3"/></g><text x="209" y="150" text-anchor="end" font-style="italic">g_m·v_gs</text><text x="272" y="150" text-anchor="start" font-style="italic">R_L</text><text x="318" y="205" text-anchor="start" font-style="italic">v_gs, v_O (i = 0)</text><text x="260" y="39" text-anchor="middle" font-weight="700">S</text><text x="260" y="271" text-anchor="middle" font-weight="700">G≡D≡REF</text></svg><p class="cap">STRUJNI graf: sažeti $V_{DD}$ i $v_I$ (G≡D≡REF). Ostaje čvor S → 1 SKZ. Grane sa $i=0$ (otvorene veze) ne doprinose, pa se mogu i ne crtati.</p></div>
@@ -1103,6 +1129,7 @@ $$\text{I: } U_g-U_3-U_2=0,\qquad \text{II: } \mu U_1-U_5-U_2=0,\quad U_1=U_g$$
 <p>NKZ+KR: $\boxed{v_I-v_{gs}-v_O=0}$, &nbsp; $\boxed{v_{RL}=v_O}$</p>
 <p><b>3. Redukovani tablo:</b> 3 jednačine, nepoznate $\{v_{gs},v_O,v_{RL}\}$ ($v_I$ je poznat). Reši: $v_{gs}=v_I-v_O$ → $\dfrac{v_O}{R_L}=g_m(v_I-v_O)$ → $v_O\left(\dfrac1{R_L}+g_m\right)=g_mv_I$.</p>
 <p class="ans">$\dfrac{v_O}{v_I}=\dfrac{g_mR_L}{1+g_mR_L}$ (malo manje od 1 — zato „sledilac”)</p>
+<p><b>Provera brojevima:</b> $g_m=2\,$mS, $R_L=1\,\text{k}\Omega$, $v_I=3\,$V. Tada je $g_mR_L=2$, pa $v_O=\frac23\cdot3=2\,$V. Onda je $v_{gs}=3-2=1\,$V, struja $2\,$mA, i na $R_L$ stvarno ima $2\,$mA$\,\cdot1\,\text{k}\Omega=2\,$V ✓.</p>
 <p class="rez">Strujni graf: saželi smo oba naponska izvora → ostala jedna SKZ. Naponski graf: otvorili smo strujni izvor, ali zadržali $v_{gs}$ jer kontroliše izvor i $v_O$ jer ga tražimo → dve NKZ. Tri jednačine umesto 12.</p>
 </div>
 

@@ -52,6 +52,7 @@ details[open] summary{margin-bottom:8px;border-bottom:1px solid var(--line);padd
 .skc svg .dot{fill:var(--tx);stroke:none}
 .skc svg .nod{fill:var(--card);stroke:var(--tx);stroke-width:2}
 .skc svg .fd{stroke:var(--tx);stroke-width:1.4;stroke-dasharray:2 6;opacity:.6;fill:none}
+.card a{color:var(--tx);text-decoration:underline;text-underline-offset:3px}
 .skc.pan{display:grid;gap:12px 16px}
 .skc.pan.p2{grid-template-columns:1fr 1fr}.skc.pan.p3{grid-template-columns:1fr 1fr 1fr}
 .skc.pan svg{max-width:420px}
@@ -103,7 +104,7 @@ details .rez,.ex .rez{margin:10px 0 4px}
 <b>Start:</b><a href="#kako">Kako izgleda K1</a><a href="#pod">Podsetnici</a>
 <b>Teorija:</b><a href="#top">Topologija</a><a href="#kz">Kirhof</a><a href="#graf">Stablo, konture</a><a href="#rel">Rez. elementi</a><a href="#mat">Matrice</a><a href="#forme">Forme r g h k a b</a><a href="#nulor">Nulor, izvori</a><a href="#rec">Recipročnost</a><a href="#pas">Pasivnost</a><a href="#jed">Jedinstvenost</a>
 <b>Zadatak 1:</b><a href="#tablo">Tablo</a><a href="#ig">Strujni/naponski graf</a><a href="#z1v">Zadaci od lakšeg</a><a href="#z1p">Primeri Z1</a><a href="#pwl">Diode, radna prava</a>
-<b>Zadatak 2:</b><a href="#lc">L i C</a><a href="#deg">Degeneracije</a><a href="#js">Jednačine stanja</a><a href="#kh">Kejli-Hamilton</a><a href="#rui">Rešavanje RUI</a><a href="#ht">h(t)</a><a href="#z2p">Primeri Z2</a>
+<b>Zadatak 2:</b><a href="#lc">L i C</a><a href="#deg">Degeneracije</a><a href="#js">Jednačine stanja</a><a href="#kh">Kejli-Hamilton</a><a href="#rui">Rešavanje RUI</a><a href="#ht">h(t)</a><a href="#z2v">Zadaci od lakšeg</a><a href="#z2p">Primeri Z2</a>
 <b>Kraj:</b><a href="#teor">Teorijska pitanja</a><a href="#vez">Vežba</a><a href="#bub">Bubalica</a>
 <button onclick="document.body.classList.toggle('light')">Svetla / tamna</button>
 </nav>
@@ -1634,7 +1635,405 @@ $$\boxed{u_2(t)=\frac{U}{\sqrt2}\left(\sin\omega t-\cos\omega t-e^{-\omega t}\ri
 </div>
 </div>
 
-<h2 id="z2p">5.7 Rešeni zadaci sa rokova (Zadatak 2)</h2>
+<h2 id="z2v">5.7 Sedam zadataka, od najlakšeg do ispitnog</h2>
+<div class="card">
+<p>Svaki zadatak dodaje <b>samo jednu novu stvar</b>. Prvo probaj sam na papiru, pa otvori rešenje.</p>
+<table>
+<tr><th>Zadatak</th><th>Šta je novo</th></tr>
+<tr><td>1</td><td>otpornik i kondenzator, stalan izvor</td></tr>
+<tr><td>2</td><td>kalem, izvor koji opada ($e^{-2t}$), rezonancija</td></tr>
+<tr><td>3</td><td>sinusni izvor i degeneracija</td></tr>
+<tr><td>4</td><td>kalem <b>i</b> kondenzator, prvi put matrice</td></tr>
+<tr><td>5</td><td>kolo koje se ljulja (minus ispod korena)</td></tr>
+<tr><td>6</td><td>izlaz koji nije promenljiva stanja, dva ista korena</td></tr>
+<tr><td>7</td><td>pravi ispitni: pojačavač, slova i $h(t)$</td></tr>
+</table>
+<p><b>Šta se uopšte traži?</b> U Zadatku 1 na kolokvijumu tražio si broj. Ovde tražiš <b>funkciju</b>: koliki je napon ili struja u <b>svakom</b> trenutku $t$.</p>
+<p><b>Plan, uvek isti:</b></p>
+<ol>
+<li><b>Prebroj</b> šta pamti: kondenzatori + kalemovi − degeneracije. To je red.</li>
+<li><b>Jednačine stanja:</b> za svaki kondenzator i svaki kalem koji slobodno pamti po jedna.</li>
+<li><b>Jedna jednačina</b> samo za ono što se traži (RUI) i <b>početni uslovi</b>.</li>
+<li><b>Reši je:</b> bez izvora → zbog izvora → saberi → nađi $K$.</li>
+<li><b>Proveri</b> početak ($t=0$) i kraj ($t$ ogromno).</li>
+</ol>
+<p><b>Tri zakona</b> koja koristiš u svakom zadatku (struja ulazi u plus):</p>
+<table>
+<tr><th>Element</th><th>Zakon</th><th>Pročitaj</th></tr>
+<tr><td>otpornik</td><td>$u=R\,i$</td><td>napon je otpornost puta struja</td></tr>
+<tr><td>kondenzator</td><td>$i=C\,\dot u$</td><td>struja je $C$ puta brzina kojom raste napon</td></tr>
+<tr><td>kalem</td><td>$u=L\,\dot i$</td><td>napon je $L$ puta brzina kojom raste struja</td></tr>
+</table>
+<div class="idea"><b>Tačka iznad slova</b> znači izvod, to jest brzinu promene: $\dot u=\frac{du}{dt}$. Dve tačke su izvod od izvoda. <b>Jedinice:</b> V, A, Ω, H, F i sekunde. Zato ih u računu ne pišemo.</div>
+</div>
+
+<div class="card"><h3>Zadatak 1: punjenje kondenzatora <span class="tag">lako</span></h3>
+<div class="zad">Izvor je $u_g=10\,$V. Na početku je kondenzator već malo napunjen: $u(0)=4\,$V. Nađi napon $u(t)$.</div>
+<div class="skc hand"><svg viewBox="0 0 400 215"><g filter="url(#hand)"><path class="w" d="M70,50H130M190,50H290V80M290,140V190H70M70,50V90M70,150V190"/><use href="#sV" transform="translate(70,150) rotate(-90)"/><use href="#sR" transform="translate(130,50) rotate(0)"/><use href="#sC" transform="translate(290,80) rotate(90)"/><path class="ar" d="M80,34H118"/><path class="kont" marker-end="url(#arr)" d="M152,134A24,24 0 1 1 176,146"/></g><text x="48" y="126" text-anchor="end">u<tspan dy="5" font-size="75%">g</tspan></text><text x="98" y="24" text-anchor="middle">i</text><text x="160" y="30" text-anchor="middle">2 Ω</text><text x="122" y="76" text-anchor="middle">+</text><text x="198" y="76" text-anchor="middle">−</text><text x="318" y="116" text-anchor="start">0,5 F</text><text x="268" y="86" text-anchor="middle">+</text><text x="258" y="116" text-anchor="middle">u</text><text x="268" y="148" text-anchor="middle">−</text></svg><p class="cap">Krug u sredini je smer kojim obilazimo petlju.</p></div>
+<details><summary>Rešenje</summary>
+<h4>1. Prebroj</h4>
+<p>Jedan kondenzator, nijedan kalem. Nema degeneracije, jer između izvora i kondenzatora stoji otpornik. Red je <b>1</b>.</p>
+<h4>2. Jednačina stanja</h4>
+<p>Pamti samo kondenzator, pa nam treba jednačina za $\dot u$. Kreni od njegovog zakona:</p>
+$$i=0{,}5\,\dot u$$
+<p>Struja $i$ ne sme da ostane. Desno smeju samo $u$ i izvor. Zato je nađemo iz petlje. Kroz izvor idemo od minusa ka plusu ($+10$), kroz otpornik od plusa ka minusu ($-2i$), kroz kondenzator isto od plusa ka minusu ($-u$):</p>
+$$10-2i-u=0\quad\Rightarrow\quad i=\frac{10-u}2$$
+<p>Ubaci to umesto $i$ u zakon kondenzatora:</p>
+$$0{,}5\,\dot u=\frac{10-u}2$$
+<p>Pomnoži sve sa 2, da levo ostane samo $\dot u$:</p>
+$$\dot u=10-u$$
+<h4>3. Jedna jednačina i početni uslov</h4>
+<p>Sve sa $u$ prebaci levo:</p>
+$$\dot u+u=10,\qquad u(0)=4$$
+<p>To je RUI. Pošto je kolo reda 1, dovoljan je jedan početni uslov.</p>
+<h4>4. Reši je</h4>
+<p><b>a) Bez izvora.</b> Desnu stranu zamisli kao nulu: $\dot u+u=0$. Umesto $\dot u$ piši $s$, a umesto $u$ piši 1:</p>
+$$s+1=0\quad\Rightarrow\quad s=-1$$
+$$\Rightarrow\quad u_h=K\,e^{-t}$$
+<p>Broj $-1$ ide uz $t$ u eksponent. $K$ još ne znamo.</p>
+<p><b>b) Zbog izvora.</b> Desno je broj 10, pa probaj broj: $u_p=A$. Broj se ne menja, pa mu je izvod 0. Uvrsti u $\dot u+u=10$:</p>
+$$0+A=10\quad\Rightarrow\quad A=10$$
+<p><b>c) Saberi:</b></p>
+$$u=K\,e^{-t}+10$$
+<p><b>d) Nađi $K$.</b> Na početku je $t=0$, a $e^0=1$. Znamo da je tada $u=4$:</p>
+$$K\cdot1+10=4\quad\Rightarrow\quad K=-6$$
+<p class="ans">$u(t)=10-6e^{-t}\,$V</p>
+<h4>5. Proveri</h4>
+<ul><li>Početak: $10-6=4\,$V ✓</li><li>Posle mnogo vremena $e^{-t}$ padne na 0, pa ostaje $10\,$V. Kondenzator se napunio do napona izvora ✓</li></ul>
+<div class="skc hand"><svg viewBox="0 0 490 190"><g filter="url(#hand)"><path class="ar" d="M48,166H456"/><path class="ar" d="M56,174V4"/><path class="th" d="M56.0,111.5L58.4,108.9L60.8,106.5L63.1,104.1L65.5,101.8L67.9,99.6L70.2,97.5L72.6,95.4L75.0,93.4L77.4,91.4L79.8,89.5L82.1,87.7L84.5,85.9L86.9,84.1L89.2,82.5L91.6,80.8L94.0,79.3L96.4,77.7L98.8,76.3L101.1,74.8L103.5,73.4L105.9,72.1L108.2,70.8L110.6,69.5L113.0,68.3L115.4,67.1L117.8,65.9L120.1,64.8L122.5,63.7L124.9,62.7L127.2,61.7L129.6,60.7L132.0,59.7L134.4,58.8L136.8,57.9L139.1,57.0L141.5,56.2L143.9,55.4L146.2,54.6L148.6,53.8L151.0,53.1L153.4,52.4L155.8,51.7L158.1,51.0L160.5,50.3L162.9,49.7L165.2,49.1L167.6,48.5L170.0,47.9L172.4,47.3L174.8,46.8L177.1,46.3L179.5,45.7L181.9,45.3L184.2,44.8L186.6,44.3L189.0,43.9L191.4,43.4L193.8,43.0L196.1,42.6L198.5,42.2L200.9,41.8L203.2,41.4L205.6,41.1L208.0,40.7L210.4,40.4L212.8,40.0L215.1,39.7L217.5,39.4L219.9,39.1L222.2,38.8L224.6,38.5L227.0,38.3L229.4,38.0L231.8,37.7L234.1,37.5L236.5,37.2L238.9,37.0L241.2,36.8L243.6,36.6L246.0,36.4L248.4,36.1L250.7,35.9L253.1,35.8L255.5,35.6L257.9,35.4L260.2,35.2L262.6,35.0L265.0,34.9L267.4,34.7L269.8,34.5L272.1,34.4L274.5,34.3L276.9,34.1L279.2,34.0L281.6,33.8L284.0,33.7L286.4,33.6L288.8,33.5L291.1,33.3L293.5,33.2L295.9,33.1L298.2,33.0L300.6,32.9L303.0,32.8L305.4,32.7L307.8,32.6L310.1,32.5L312.5,32.4L314.9,32.3L317.2,32.3L319.6,32.2L322.0,32.1L324.4,32.0L326.8,32.0L329.1,31.9L331.5,31.8L333.9,31.7L336.2,31.7L338.6,31.6L341.0,31.6L343.4,31.5L345.8,31.4L348.1,31.4L350.5,31.3L352.9,31.3L355.2,31.2L357.6,31.2L360.0,31.1L362.4,31.1L364.8,31.0L367.1,31.0L369.5,31.0L371.9,30.9L374.2,30.9L376.6,30.8L379.0,30.8L381.4,30.8L383.8,30.7L386.1,30.7L388.5,30.7L390.9,30.6L393.2,30.6L395.6,30.6L398.0,30.5L400.4,30.5L402.8,30.5L405.1,30.5L407.5,30.4L409.9,30.4L412.2,30.4L414.6,30.4L417.0,30.3L419.4,30.3L421.8,30.3L424.1,30.3L426.5,30.3L428.9,30.2L431.2,30.2L433.6,30.2L436.0,30.2"/><path class="ds" d="M56,111H436"/><path class="ds" d="M56,30H436"/></g><text x="464" y="172.0" text-anchor="start">t</text><text x="44" y="116.45454545454545" text-anchor="end">4</text><text x="44" y="34.63636363636364" text-anchor="end">10</text></svg><p class="cap">Kreće od 4 V i penje se ka 10 V.</p></div>
+<p class="rez">Zakon kondenzatora i petlja dali su jednu jednačinu. Rešenje ima dva dela: $10$ je gde kolo hoće da stigne, a $-6e^{-t}$ je koliko mu još fali.</p>
+<div class="warn">$K$ se traži <b>tek na kraju</b>, kad sabereš oba dela. Ako ga nađeš samo iz $Ke^{-t}$, pogrešićeš.</div>
+</details></div>
+
+<div class="card"><h3>Zadatak 2: kalem i izvor koji opada <span class="tag">lako</span></h3>
+<div class="zad">Izvor je $u_g=10e^{-2t}\,$V, a na početku je $i(0)=1\,$A. a) Nađi struju $i(t)$. b) Isto, ako je $u_g=10e^{-3t}\,$V.</div>
+<div class="skc hand"><svg viewBox="0 0 400 215"><g filter="url(#hand)"><path class="w" d="M70,50H130M190,50H290V80M290,140V190H70M70,50V90M70,150V190"/><use href="#sV" transform="translate(70,150) rotate(-90)"/><use href="#sR" transform="translate(130,50) rotate(0)"/><use href="#sL" transform="translate(290,80) rotate(90)"/><path class="ar" d="M80,34H118"/><path class="kont" marker-end="url(#arr)" d="M152,134A24,24 0 1 1 176,146"/></g><text x="48" y="126" text-anchor="end">u<tspan dy="5" font-size="75%">g</tspan></text><text x="98" y="24" text-anchor="middle">i</text><text x="160" y="30" text-anchor="middle">3 Ω</text><text x="122" y="76" text-anchor="middle">+</text><text x="198" y="76" text-anchor="middle">−</text><text x="318" y="116" text-anchor="start">1 H</text><text x="268" y="86" text-anchor="middle">+</text><text x="258" y="116" text-anchor="middle">u<tspan dy="5" font-size="75%">L</tspan></text><text x="268" y="148" text-anchor="middle">−</text></svg><p class="cap">Struja ulazi u plus, i kod otpornika i kod kalema.</p></div>
+<details><summary>Rešenje</summary>
+<h4>1. Prebroj</h4>
+<p>Jedan kalem. Red je <b>1</b>. Kalem pamti <b>struju</b>, pa tražimo jednačinu za $\dot i$.</p>
+<h4>2. Jednačina stanja</h4>
+<p>Zakon kalema je $u_L=1\cdot\dot i$. Petlja:</p>
+$$u_g-3i-u_L=0$$
+<p>Umesto $u_L$ stavi $\dot i$ i ostavi ga samog levo:</p>
+$$\dot i=u_g-3i$$
+<h4>3. Jedna jednačina i početni uslov</h4>
+$$\dot i+3i=10e^{-2t},\qquad i(0)=1$$
+<h4>4. Reši je</h4>
+<p><b>Bez izvora:</b> $s+3=0$, pa je $s=-3$ i $\;i_h=K\,e^{-3t}$.</p>
+<p><b>Zbog izvora.</b> Desno je $e^{-2t}$, pa probaj isti oblik: $i_p=A\,e^{-2t}$. Broj $-2$ nije koren (koren je $-3$), pa sme bez dodatka.</p>
+<p>Izvod: broj iz eksponenta izađe napred, $\dot i_p=-2A\,e^{-2t}$. Uvrsti:</p>
+$$-2A\,e^{-2t}+3A\,e^{-2t}=10e^{-2t}$$
+<p>Svuda stoji $e^{-2t}$, pa ga skrati: $-2A+3A=10$, dakle $A=10$.</p>
+<p><b>Saberi:</b> $\;i=K\,e^{-3t}+10e^{-2t}$</p>
+<p><b>Nađi $K$:</b> u $t=0$ je $K+10=1$, pa je $K=-9$.</p>
+<p class="ans">$i(t)=10e^{-2t}-9e^{-3t}\,$A</p>
+<h4>5. Proveri</h4>
+<p>Početak: $10-9=1\,$A ✓ Na kraju oba dela padnu na 0. I izvor padne na 0, pa nema ko da gura struju ✓</p>
+<div class="skc hand"><svg viewBox="0 0 490 190"><g filter="url(#hand)"><path class="ar" d="M48,166H456"/><path class="ar" d="M56,174V4"/><path class="th" d="M56.0,91.0L58.4,81.7L60.8,73.4L63.1,66.0L65.5,59.5L67.9,53.7L70.2,48.8L72.6,44.5L75.0,40.8L77.4,37.7L79.8,35.1L82.1,33.1L84.5,31.5L86.9,30.3L89.2,29.4L91.6,29.0L94.0,28.8L96.4,29.0L98.8,29.4L101.1,30.0L103.5,30.9L105.9,31.9L108.2,33.1L110.6,34.5L113.0,36.1L115.4,37.7L117.8,39.5L120.1,41.3L122.5,43.3L124.9,45.3L127.2,47.4L129.6,49.5L132.0,51.7L134.4,53.9L136.8,56.1L139.1,58.4L141.5,60.7L143.9,62.9L146.2,65.2L148.6,67.5L151.0,69.8L153.4,72.1L155.8,74.3L158.1,76.6L160.5,78.8L162.9,81.0L165.2,83.1L167.6,85.3L170.0,87.4L172.4,89.5L174.8,91.5L177.1,93.5L179.5,95.5L181.9,97.5L184.2,99.4L186.6,101.2L189.0,103.1L191.4,104.9L193.8,106.6L196.1,108.4L198.5,110.0L200.9,111.7L203.2,113.3L205.6,114.9L208.0,116.4L210.4,117.9L212.8,119.4L215.1,120.8L217.5,122.2L219.9,123.5L222.2,124.8L224.6,126.1L227.0,127.4L229.4,128.6L231.8,129.7L234.1,130.9L236.5,132.0L238.9,133.1L241.2,134.1L243.6,135.2L246.0,136.2L248.4,137.1L250.8,138.1L253.1,139.0L255.5,139.8L257.9,140.7L260.2,141.5L262.6,142.3L265.0,143.1L267.4,143.9L269.8,144.6L272.1,145.3L274.5,146.0L276.9,146.7L279.2,147.3L281.6,147.9L284.0,148.6L286.4,149.1L288.8,149.7L291.1,150.3L293.5,150.8L295.9,151.3L298.2,151.8L300.6,152.3L303.0,152.8L305.4,153.2L307.8,153.7L310.1,154.1L312.5,154.5L314.9,154.9L317.2,155.3L319.6,155.6L322.0,156.0L324.4,156.3L326.8,156.7L329.1,157.0L331.5,157.3L333.9,157.6L336.2,157.9L338.6,158.2L341.0,158.5L343.4,158.7L345.8,159.0L348.1,159.2L350.5,159.5L352.9,159.7L355.2,159.9L357.6,160.1L360.0,160.3L362.4,160.5L364.8,160.7L367.1,160.9L369.5,161.1L371.9,161.3L374.2,161.4L376.6,161.6L379.0,161.7L381.4,161.9L383.8,162.0L386.1,162.2L388.5,162.3L390.9,162.5L393.2,162.6L395.6,162.7L398.0,162.8L400.4,162.9L402.8,163.0L405.1,163.1L407.5,163.2L409.9,163.3L412.2,163.4L414.6,163.5L417.0,163.6L419.4,163.7L421.8,163.8L424.1,163.9L426.5,163.9L428.9,164.0L431.2,164.1L433.6,164.2L436.0,164.2"/><path class="ds" d="M56,91H436"/></g><text x="464" y="172.0" text-anchor="start">t</text><text x="44" y="96.0" text-anchor="end">1</text></svg><p class="cap">Kreće od 1 A, kratko poraste, pa padne na nulu jer i izvor padne na nulu.</p></div>
+<h4>Pod b) izvor je $10e^{-3t}$: rezonancija</h4>
+<p>Jednačina je sada $\dot i+3i=10e^{-3t}$. Koren je i dalje $-3$, a sad je i desno $-3$. <b>Poklopili su se.</b></p>
+<p>Ako probaš $Ae^{-3t}$, dobiješ $-3A+3A=10$, to jest $0=10$. Nemoguće. Zato oblik pomnoži sa $t$:</p>
+$$i_p=A\,t\,e^{-3t}$$
+<p>Ovo je proizvod, pa izvod ima dva dela. Prvo izvod od $t$ (to je 1), pa izvod od $e^{-3t}$:</p>
+$$\dot i_p=A\,e^{-3t}-3A\,t\,e^{-3t}$$
+<p>Uvrsti:</p>
+$$A\,e^{-3t}-3A\,t\,e^{-3t}+3A\,t\,e^{-3t}=10e^{-3t}$$
+<p>Članovi sa $t$ se skrate i ostane $A=10$. Dalje isto: $i=Ke^{-3t}+10te^{-3t}$. U $t=0$ drugi deo je 0, pa je $K=1$.</p>
+<p class="ans">$i(t)=(1+10t)\,e^{-3t}\,$A</p>
+<p class="rez">Pre koraka „zbog izvora” uvek uporedi broj iz eksponenta izvora sa korenom. Različiti: isti oblik. Isti: oblik puta $t$.</p>
+</details></div>
+
+<div class="card"><h3>Zadatak 3: sinus i degeneracija <span class="tag">srednje</span></h3>
+<div class="zad">Izvor je $u_g=2\sin t\,$V, a $i(0)=0$. a) Nađi red složenosti i navedi degeneraciju. b) Nađi struju $i(t)$.</div>
+<div class="skc hand"><svg viewBox="0 0 460 215"><g filter="url(#hand)"><path class="w" d="M70,50V90M70,150V190H380M70,50H230M290,50H380V80M380,140V190M160,50V90M160,150V190"/><use href="#sV" transform="translate(70,150) rotate(-90)"/><use href="#sC" transform="translate(160,90) rotate(90)"/><use href="#sR" transform="translate(230,50) rotate(0)"/><use href="#sL" transform="translate(380,80) rotate(90)"/><circle class="dot" cx="160" cy="50" r="4.5"/><circle class="dot" cx="160" cy="190" r="4.5"/><path class="ar" d="M182,34H220"/></g><text x="48" y="126" text-anchor="end">u<tspan dy="5" font-size="75%">g</tspan></text><text x="184" y="126" text-anchor="start">1 F</text><text x="138" y="92" text-anchor="middle">+</text><text x="138" y="156" text-anchor="middle">−</text><text x="200" y="24" text-anchor="middle">i</text><text x="260" y="30" text-anchor="middle">1 Ω</text><text x="408" y="116" text-anchor="start">1 H</text></svg></div>
+<details><summary>Rešenje</summary>
+<h4>1. Prebroj</h4>
+<p>Imamo jedan kondenzator i jedan kalem. Na prvi pogled red je 2. Ali pogledaj kondenzator: oba njegova kraja su <b>direktno</b> na krajevima izvora.</p>
+<p>Obiđi malu petlju izvor–kondenzator: $u_g-u_C=0$, pa je $u_C=u_g$ u svakom trenutku. Izvor mu naređuje napon, pa on ništa ne pamti sam.</p>
+$$\sigma=1+1-1=1$$
+<p><b>Ovako pišeš na ispitu:</b> „Kondenzator i naponski izvor čine konturu, pa postoji CE degeneracija: $u_C(t)=u_g(t)$. Zato je $u_C(0_-)=u_g(0_-)=2\sin0=0$. Red složenosti je $\sigma=1+1-1=1$.”</p>
+<h4>2. Jednačina stanja</h4>
+<p>Ostaje samo kalem. Uzmi veliku petlju, kroz izvor, otpornik i kalem. Kondenzator nije na tom putu, pa ga nema u jednačini:</p>
+$$u_g-1\cdot i-1\cdot\dot i=0\quad\Rightarrow\quad\dot i=u_g-i$$
+<h4>3. Jedna jednačina i početni uslov</h4>
+$$\dot i+i=2\sin t,\qquad i(0)=0$$
+<h4>4. Reši je</h4>
+<p><b>a) Bez izvora:</b> $s+1=0$, $s=-1$, pa je $i_h=K\,e^{-t}$.</p>
+<p><b>b) Zbog izvora.</b> Desno je sinus. Probaj <b>i kosinus i sinus</b>, jer se izvodom jedan pretvara u drugi:</p>
+$$i_p=A\cos t+B\sin t$$
+<p>Izvod: kosinus postaje minus sinus, a sinus postaje kosinus.</p>
+$$\dot i_p=-A\sin t+B\cos t$$
+<p>Uvrsti u $\dot i+i=2\sin t$:</p>
+$$\underbrace{-A\sin t+B\cos t}_{\dot i}+\underbrace{A\cos t+B\sin t}_{i}$$
+<p>To mora da bude jednako $2\sin t$.</p>
+<p>Sad skupi posebno ono uz kosinus, a posebno ono uz sinus:</p>
+<table>
+<tr><th></th><th>levo</th><th>desno</th></tr>
+<tr><td>uz $\cos t$</td><td>$B+A$</td><td>$0$ (desno nema kosinusa)</td></tr>
+<tr><td>uz $\sin t$</td><td>$-A+B$</td><td>$2$</td></tr>
+</table>
+<p>Iz prvog reda je $A=-B$. Ubaci u drugi: $B+B=2$, pa je $B=1$ i $A=-1$.</p>
+$$i_p=\sin t-\cos t$$
+<p><b>c) Saberi:</b> $\;i=K\,e^{-t}+\sin t-\cos t$</p>
+<p><b>d) Nađi $K$:</b> $\sin0=0$, $\cos0=1$, pa je $K+0-1=0$ i $K=1$.</p>
+<p class="ans">$i(t)=e^{-t}+\sin t-\cos t\,$A</p>
+<h4>5. Proveri</h4>
+<p>Početak: $1+0-1=0$ ✓ Na kraju $e^{-t}$ nestane i ostane samo talas. Izvor se stalno ljulja, pa se ljulja i struja ✓</p>
+<div class="skc hand"><svg viewBox="0 0 490 190"><g filter="url(#hand)"><path class="ar" d="M48,91H456"/><path class="ar" d="M56,174V4"/><path class="th" d="M56.0,91.0L58.4,90.6L60.8,89.4L63.1,87.4L65.5,84.9L67.9,81.8L70.2,78.3L72.6,74.4L75.0,70.3L77.4,65.9L79.8,61.5L82.1,57.0L84.5,52.6L86.9,48.3L89.2,44.1L91.6,40.3L94.0,36.7L96.4,33.5L98.8,30.7L101.1,28.4L103.5,26.6L105.9,25.2L108.2,24.5L110.6,24.3L113.0,24.7L115.4,25.6L117.8,27.2L120.1,29.3L122.5,32.0L124.9,35.2L127.2,38.9L129.6,43.1L132.0,47.7L134.4,52.8L136.8,58.1L139.1,63.8L141.5,69.8L143.9,75.9L146.2,82.1L148.6,88.4L151.0,94.7L153.4,101.0L155.8,107.2L158.1,113.1L160.5,118.9L162.9,124.3L165.2,129.4L167.6,134.2L170.0,138.4L172.4,142.2L174.8,145.5L177.1,148.3L179.5,150.4L181.9,152.0L184.2,152.9L186.6,153.2L189.0,152.9L191.4,152.0L193.8,150.4L196.1,148.3L198.5,145.6L200.9,142.3L203.2,138.5L205.6,134.3L208.0,129.6L210.4,124.5L212.8,119.1L215.1,113.4L217.5,107.5L219.9,101.4L222.2,95.2L224.6,89.0L227.0,82.8L229.4,76.7L231.8,70.7L234.1,64.9L236.5,59.4L238.9,54.2L241.2,49.3L243.6,44.9L246.0,40.9L248.4,37.5L250.7,34.5L253.1,32.2L255.5,30.4L257.9,29.2L260.2,28.6L262.6,28.7L265.0,29.4L267.4,30.7L269.8,32.6L272.1,35.1L274.5,38.2L276.9,41.7L279.2,45.8L281.6,50.3L284.0,55.2L286.4,60.5L288.8,66.1L291.1,72.0L293.5,78.0L295.9,84.1L298.2,90.4L300.6,96.6L303.0,102.8L305.4,108.8L307.8,114.7L310.1,120.4L312.5,125.7L314.9,130.7L317.2,135.3L319.6,139.5L322.0,143.2L324.4,146.3L326.8,148.9L329.1,150.9L331.5,152.4L333.9,153.2L336.2,153.4L338.6,153.0L341.0,151.9L343.4,150.2L345.8,148.0L348.1,145.2L350.5,141.8L352.9,137.9L355.2,133.6L357.6,128.8L360.0,123.7L362.4,118.2L364.8,112.5L367.1,106.5L369.5,100.4L371.9,94.2L374.2,88.0L376.6,81.8L379.0,75.7L381.4,69.7L383.8,64.0L386.1,58.5L388.5,53.3L390.9,48.6L393.2,44.2L395.6,40.3L398.0,36.9L400.4,34.1L402.8,31.8L405.1,30.1L407.5,29.1L409.9,28.6L412.2,28.8L414.6,29.6L417.0,31.0L419.4,33.0L421.8,35.6L424.1,38.7L426.5,42.4L428.9,46.5L431.2,51.1L433.6,56.1L436.0,61.5"/></g><text x="464" y="97.0" text-anchor="start">t</text><text x="44" y="96.0" text-anchor="end">0</text></svg><p class="cap">Posle početka ostaje čist talas.</p></div>
+<p class="rez">Degeneracija je kolo olakšala: umesto reda 2 dobili smo red 1. Kod sinusa uvek pišeš $A\cos t+B\sin t$, pa upoređuješ posebno kosinuse i posebno sinuse.</p>
+</details></div>
+
+<div class="card"><h3>Zadatak 4: kalem i kondenzator zajedno <span class="tag">srednje</span></h3>
+<div class="zad">Izvor je $u_g=6\,$V, $u(0)=2\,$V, $i(0)=0$. a) Napiši jednačine stanja. b) Nađi RUI i početne uslove za $u$. c) Nađi $u(t)$.</div>
+<div class="skc hand"><svg viewBox="0 0 460 215"><g filter="url(#hand)"><path class="w" d="M70,50H110M170,50H210M270,50H370V80M370,140V190H70M70,50V90M70,150V190"/><use href="#sV" transform="translate(70,150) rotate(-90)"/><use href="#sR" transform="translate(110,50) rotate(0)"/><use href="#sL" transform="translate(210,50) rotate(0)"/><use href="#sC" transform="translate(370,80) rotate(90)"/><path class="ar" d="M76,34H104"/></g><text x="48" y="126" text-anchor="end">u<tspan dy="5" font-size="75%">g</tspan></text><text x="90" y="24" text-anchor="middle">i</text><text x="140" y="30" text-anchor="middle">4 Ω</text><text x="240" y="30" text-anchor="middle">1 H</text><text x="202" y="78" text-anchor="middle">+</text><text x="240" y="78" text-anchor="middle">u<tspan dy="5" font-size="75%">L</tspan></text><text x="278" y="78" text-anchor="middle">−</text><text x="398" y="116" text-anchor="start">⅓ F</text><text x="348" y="86" text-anchor="middle">+</text><text x="342" y="116" text-anchor="middle">u</text><text x="348" y="148" text-anchor="middle">−</text></svg></div>
+<details><summary>Rešenje</summary>
+<h4>1. Prebroj</h4>
+<p>Jedan kalem i jedan kondenzator, bez degeneracije. $\sigma=1+1=2$. Zato trebaju <b>dve</b> jednačine stanja i <b>dva</b> početna uslova.</p>
+<h4>2. Jednačine stanja</h4>
+<p><b>Kondenzator.</b> Sve je na red, pa kroz njega teče ista struja $i$:</p>
+$$\tfrac13\,\dot u=i\quad\Rightarrow\quad\dot u=3i$$
+<p><b>Kalem.</b> Njegov napon nađi iz petlje:</p>
+$$u_g-4i-u_L-u=0$$
+$$\Rightarrow\quad u_L=u_g-4i-u$$
+<p>Pošto je $u_L=1\cdot\dot i$:</p>
+$$\dot i=-u-4i+u_g$$
+<p>Desno su samo $u$, $i$ i izvor. Gotovo.</p>
+<p><b>Upiši u matrice.</b> Pitaj se: koji broj stoji uz $u$, koji uz $i$, a koji uz izvor?</p>
+<table>
+<tr><th></th><th>uz $u$</th><th>uz $i$</th><th>uz $u_g$</th></tr>
+<tr><td>$\dot u=$</td><td>0</td><td>3</td><td>0</td></tr>
+<tr><td>$\dot i=$</td><td>−1</td><td>−4</td><td>1</td></tr>
+</table>
+<p>Prve dve kolone su matrica $A$, poslednja je $B$:</p>
+$$\begin{bmatrix}\dot u\\ \dot i\end{bmatrix}=\underbrace{\begin{bmatrix}0&3\\-1&-4\end{bmatrix}}_{A}\begin{bmatrix}u\\i\end{bmatrix}+\underbrace{\begin{bmatrix}0\\1\end{bmatrix}}_{B}u_g$$
+<p><b>Izlaz</b> je $u$, a to je $1\cdot u+0\cdot i+0\cdot u_g$. Zato je $C=\begin{bmatrix}1&0\end{bmatrix}$ i $D=0$.</p>
+<h4>3. Jedna jednačina (RUI)</h4>
+<p>Imamo dve jednačine sa $u$ i $i$, a hoćemo jednu samo sa $u$.</p>
+<p><b>Način 1, bez matrica.</b> Iz prve je $i=\frac{\dot u}3$. Izvod toga je $\dot i=\frac{\ddot u}3$. Oba ubaci u drugu:</p>
+$$\frac{\ddot u}3=-u-4\cdot\frac{\dot u}3+u_g$$
+<p>Pomnoži sa 3 i prebaci sve sa $u$ levo:</p>
+$$\ddot u+4\dot u+3u=3u_g$$
+<p><b>Način 2, sa matricama</b> (Kejli-Hamilton, ako ga izričito traže). Leva strana je determinanta:</p>
+$$\det(sI-A)=\det\begin{bmatrix}s&-3\\1&s+4\end{bmatrix}$$
+$$=s(s+4)-(-3)\cdot1=s^2+4s+3$$
+<p>Znači $\ddot u+4\dot u+3u$, isto kao gore. Brojevi su $a_1=4$ i $a_0=3$. Za desnu stranu:</p>
+$$CB=\begin{bmatrix}1&0\end{bmatrix}\begin{bmatrix}0\\1\end{bmatrix}=0$$
+$$CA=\begin{bmatrix}0&3\end{bmatrix}$$
+$$CAB=0\cdot0+3\cdot1=3$$
+<p>Uz $u_g$ ide $CAB+a_1CB+a_0D=3+0+0=3$. Uz $\dot u_g$ ide $CB+a_1D=0$. Opet $3u_g$ ✓</p>
+<p><b>Početni uslovi.</b> $u(0)=2$ je dat. Treba još $\dot u(0)$. Njega daje prva jednačina stanja:</p>
+$$\dot u(0)=3\,i(0)=3\cdot0=0$$
+<h4>4. Reši je</h4>
+<p>Ubaci $u_g=6$. Desno je $3\cdot6=18$:</p>
+$$\ddot u+4\dot u+3u=18$$
+<p><b>a) Bez izvora:</b> $s^2+4s+3=0$. Rešenja su</p>
+$$s=\frac{-4\pm\sqrt{16-12}}2=\frac{-4\pm2}2$$
+$$\Rightarrow\quad s_1=-1,\ s_2=-3$$
+$$u_h=K_1e^{-t}+K_2e^{-3t}$$
+<p><b>b) Zbog izvora:</b> desno je broj, pa probaj $A$. Oba izvoda su 0: $3A=18$, $A=6$.</p>
+<p><b>c) Saberi:</b> $\;u=K_1e^{-t}+K_2e^{-3t}+6$</p>
+<p><b>d) Nađi $K_1$ i $K_2$.</b> Prvi uslov, $u(0)=2$:</p>
+$$K_1+K_2+6=2$$
+$$\Rightarrow\quad K_1+K_2=-4$$
+<p>Za drugi treba izvod: $\dot u=-K_1e^{-t}-3K_2e^{-3t}$. U nuli mora da bude 0:</p>
+$$-K_1-3K_2=0\quad\Rightarrow\quad K_1=-3K_2$$
+<p>Ubaci u prvi: $-3K_2+K_2=-4$, pa je $K_2=2$ i $K_1=-6$.</p>
+<p class="ans">$u(t)=6-6e^{-t}+2e^{-3t}\,$V</p>
+<h4>5. Proveri</h4>
+<p>Početak: $6-6+2=2\,$V ✓ Kraj: $6\,$V, koliko daje izvor ✓</p>
+<div class="skc hand"><svg viewBox="0 0 490 190"><g filter="url(#hand)"><path class="ar" d="M48,166H456"/><path class="ar" d="M56,174V4"/><path class="th" d="M56.0,123.1L58.4,123.0L60.8,122.7L63.1,122.1L65.5,121.4L67.9,120.6L70.2,119.6L72.6,118.5L75.0,117.3L77.4,116.0L79.8,114.7L82.1,113.3L84.5,111.9L86.9,110.4L89.2,108.9L91.6,107.4L94.0,105.8L96.4,104.3L98.8,102.8L101.1,101.2L103.5,99.7L105.9,98.1L108.2,96.6L110.6,95.1L113.0,93.6L115.4,92.2L117.8,90.7L120.1,89.3L122.5,87.9L124.9,86.5L127.2,85.2L129.6,83.9L132.0,82.6L134.4,81.3L136.8,80.1L139.1,78.9L141.5,77.7L143.9,76.6L146.2,75.4L148.6,74.3L151.0,73.3L153.4,72.2L155.8,71.2L158.1,70.2L160.5,69.2L162.9,68.3L165.2,67.4L167.6,66.5L170.0,65.6L172.4,64.8L174.8,64.0L177.1,63.2L179.5,62.4L181.9,61.7L184.2,60.9L186.6,60.2L189.0,59.5L191.4,58.9L193.8,58.2L196.1,57.6L198.5,57.0L200.9,56.4L203.2,55.8L205.6,55.3L208.0,54.7L210.4,54.2L212.8,53.7L215.1,53.2L217.5,52.7L219.9,52.2L222.2,51.8L224.6,51.4L227.0,50.9L229.4,50.5L231.8,50.1L234.1,49.7L236.5,49.4L238.9,49.0L241.2,48.6L243.6,48.3L246.0,48.0L248.4,47.6L250.7,47.3L253.1,47.0L255.5,46.7L257.9,46.4L260.2,46.2L262.6,45.9L265.0,45.6L267.4,45.4L269.8,45.1L272.1,44.9L274.5,44.7L276.9,44.5L279.2,44.2L281.6,44.0L284.0,43.8L286.4,43.6L288.8,43.4L291.1,43.3L293.5,43.1L295.9,42.9L298.2,42.7L300.6,42.6L303.0,42.4L305.4,42.3L307.8,42.1L310.1,42.0L312.5,41.8L314.9,41.7L317.2,41.6L319.6,41.4L322.0,41.3L324.4,41.2L326.8,41.1L329.1,41.0L331.5,40.9L333.9,40.7L336.2,40.6L338.6,40.5L341.0,40.5L343.4,40.4L345.8,40.3L348.1,40.2L350.5,40.1L352.9,40.0L355.2,39.9L357.6,39.9L360.0,39.8L362.4,39.7L364.8,39.6L367.1,39.6L369.5,39.5L371.9,39.4L374.2,39.4L376.6,39.3L379.0,39.3L381.4,39.2L383.8,39.2L386.1,39.1L388.5,39.0L390.9,39.0L393.2,38.9L395.6,38.9L398.0,38.9L400.4,38.8L402.8,38.8L405.1,38.7L407.5,38.7L409.9,38.7L412.2,38.6L414.6,38.6L417.0,38.5L419.4,38.5L421.8,38.5L424.1,38.4L426.5,38.4L428.9,38.4L431.2,38.4L433.6,38.3L436.0,38.3"/><path class="ds" d="M56,123H436"/><path class="ds" d="M56,37H436"/></g><text x="464" y="172.0" text-anchor="start">t</text><text x="44" y="128.14285714285714" text-anchor="end">2</text><text x="44" y="42.42857142857143" text-anchor="end">6</text></svg><p class="cap">Kreće od 2 V ravno (bez nagiba) i penje se ka 6 V.</p></div>
+<p class="rez">Dva elementa koja pamte → dve jednačine → drugi izvod → dva korena → dva $K$ → dva početna uslova. Svuda je broj 2.</p>
+</details></div>
+
+<div class="card"><h3>Zadatak 5: kolo koje se ljulja <span class="tag">srednje</span></h3>
+<div class="zad">Kolo je kao u Zadatku 4, samo su brojevi drugi. Izvor je $u_g=10\,$V, a na početku je sve prazno: $u(0)=0$, $i(0)=0$. Nađi $u(t)$.</div>
+<div class="skc hand"><svg viewBox="0 0 460 215"><g filter="url(#hand)"><path class="w" d="M70,50H110M170,50H210M270,50H370V80M370,140V190H70M70,50V90M70,150V190"/><use href="#sV" transform="translate(70,150) rotate(-90)"/><use href="#sR" transform="translate(110,50) rotate(0)"/><use href="#sL" transform="translate(210,50) rotate(0)"/><use href="#sC" transform="translate(370,80) rotate(90)"/><path class="ar" d="M76,34H104"/></g><text x="48" y="126" text-anchor="end">u<tspan dy="5" font-size="75%">g</tspan></text><text x="90" y="24" text-anchor="middle">i</text><text x="140" y="30" text-anchor="middle">2 Ω</text><text x="240" y="30" text-anchor="middle">1 H</text><text x="202" y="78" text-anchor="middle">+</text><text x="240" y="78" text-anchor="middle">u<tspan dy="5" font-size="75%">L</tspan></text><text x="278" y="78" text-anchor="middle">−</text><text x="398" y="116" text-anchor="start">0,2 F</text><text x="348" y="86" text-anchor="middle">+</text><text x="342" y="116" text-anchor="middle">u</text><text x="348" y="148" text-anchor="middle">−</text></svg></div>
+<details><summary>Rešenje</summary>
+<h4>1. Prebroj</h4>
+<p>Isto kao u Zadatku 4: $\sigma=2$.</p>
+<h4>2. Jednačine stanja</h4>
+<p>Kondenzator: $0{,}2\,\dot u=i$. Pomnoži sa 5. Kalem: iz petlje, isto kao malopre.</p>
+$$\dot u=5i\qquad\qquad\dot i=-u-2i+u_g$$
+<h4>3. Jedna jednačina</h4>
+<p>Iz prve je $i=\frac{\dot u}5$ i $\dot i=\frac{\ddot u}5$. Ubaci u drugu:</p>
+$$\frac{\ddot u}5=-u-\frac{2\dot u}5+u_g$$
+<p>Pomnoži sa 5 i stavi $u_g=10$:</p>
+$$\ddot u+2\dot u+5u=50$$
+<p>Početni uslovi: $u(0)=0$ i $\dot u(0)=5\,i(0)=0$.</p>
+<h4>4. Reši je</h4>
+<p><b>a) Bez izvora:</b> $s^2+2s+5=0$.</p>
+$$s=\frac{-2\pm\sqrt{4-20}}2=\frac{-2\pm\sqrt{-16}}2$$
+<p>Ispod korena je minus. $\sqrt{16}=4$, a koren iz $-1$ označavamo slovom $j$, pa je $\sqrt{-16}=4j$:</p>
+$$s=\frac{-2\pm4j}2=-1\pm2j$$
+<p>Sad samo prepiši na pravo mesto. Broj <b>bez</b> $j$ (to je $-1$) ide u $e$. Broj <b>uz</b> $j$ (to je 2) ide u kosinus i sinus:</p>
+$$u_h=e^{-t}\left(K_1\cos2t+K_2\sin2t\right)$$
+<p><b>b) Zbog izvora:</b> desno je broj, $5A=50$, $A=10$.</p>
+<p><b>c) Saberi:</b> $\;u=e^{-t}(K_1\cos2t+K_2\sin2t)+10$</p>
+<p><b>d) Nađi $K_1$ i $K_2$.</b> U nuli je $e^0=1$, $\cos0=1$, $\sin0=0$:</p>
+$$u(0)=K_1+10=0\quad\Rightarrow\quad K_1=-10$$
+<p>Za drugi uslov treba izvod proizvoda. Prvo izvod od $e^{-t}$ puta zagrada, pa $e^{-t}$ puta izvod zagrade:</p>
+$$\dot u=-e^{-t}(K_1\cos2t+K_2\sin2t)$$
+$$\qquad+\,e^{-t}(-2K_1\sin2t+2K_2\cos2t)$$
+<p>U nuli svi sinusi nestanu, a kosinusi su 1:</p>
+$$\dot u(0)=-K_1+2K_2=0$$
+$$\Rightarrow\quad K_2=\frac{K_1}2=-5$$
+<p class="ans">$u(t)=10-e^{-t}\left(10\cos2t+5\sin2t\right)\,$V</p>
+<div class="idea"><b>Prečica za izvod u nuli.</b> Izvod od $e^{at}(K_1\cos bt+K_2\sin bt)$ u $t=0$ je uvek $\;a\,K_1+b\,K_2$. Ovde je $a=-1$, $b=2$, pa je to $-K_1+2K_2$.</div>
+<h4>5. Proveri</h4>
+<p>Početak: $10-10=0$ ✓ Kraj: $e^{-t}$ padne na 0, ostaje $10\,$V ✓</p>
+<div class="skc hand"><svg viewBox="0 0 490 190"><g filter="url(#hand)"><path class="ar" d="M48,166H456"/><path class="ar" d="M56,174V4"/><path class="th" d="M56.0,166.0L58.4,165.6L60.8,164.5L63.1,162.6L65.5,160.2L67.9,157.1L70.2,153.6L72.6,149.6L75.0,145.3L77.4,140.6L79.8,135.7L82.1,130.5L84.5,125.2L86.9,119.7L89.2,114.2L91.6,108.6L94.0,103.1L96.4,97.6L98.8,92.1L101.1,86.8L103.5,81.7L105.9,76.6L108.2,71.8L110.6,67.2L113.0,62.8L115.4,58.6L117.8,54.7L120.1,51.1L122.5,47.7L124.9,44.5L127.2,41.7L129.6,39.1L132.0,36.7L134.4,34.7L136.8,32.8L139.1,31.3L141.5,30.0L143.9,28.9L146.2,28.0L148.6,27.4L151.0,26.9L153.4,26.7L155.8,26.6L158.1,26.7L160.5,27.0L162.9,27.4L165.2,27.9L167.6,28.5L170.0,29.3L172.4,30.1L174.8,31.0L177.1,32.0L179.5,33.1L181.9,34.1L184.2,35.2L186.6,36.4L189.0,37.5L191.4,38.7L193.8,39.8L196.1,41.0L198.5,42.1L200.9,43.2L203.2,44.3L205.6,45.3L208.0,46.3L210.4,47.3L212.8,48.2L215.1,49.0L217.5,49.9L219.9,50.6L222.2,51.3L224.6,52.0L227.0,52.5L229.4,53.1L231.8,53.6L234.1,54.0L236.5,54.3L238.9,54.7L241.2,54.9L243.6,55.2L246.0,55.3L248.4,55.5L250.8,55.5L253.1,55.6L255.5,55.6L257.9,55.6L260.2,55.5L262.6,55.4L265.0,55.3L267.4,55.2L269.8,55.0L272.1,54.9L274.5,54.7L276.9,54.5L279.2,54.2L281.6,54.0L284.0,53.8L286.4,53.5L288.8,53.3L291.1,53.1L293.5,52.8L295.9,52.6L298.2,52.4L300.6,52.1L303.0,51.9L305.4,51.7L307.8,51.5L310.1,51.3L312.5,51.1L314.9,50.9L317.2,50.8L319.6,50.6L322.0,50.5L324.4,50.3L326.8,50.2L329.1,50.1L331.5,50.0L333.9,49.9L336.2,49.8L338.6,49.8L341.0,49.7L343.4,49.7L345.8,49.6L348.1,49.6L350.5,49.6L352.9,49.6L355.2,49.6L357.6,49.6L360.0,49.6L362.4,49.6L364.8,49.6L367.1,49.7L369.5,49.7L371.9,49.7L374.2,49.8L376.6,49.8L379.0,49.9L381.4,49.9L383.8,50.0L386.1,50.0L388.5,50.1L390.9,50.1L393.2,50.2L395.6,50.2L398.0,50.3L400.4,50.3L402.8,50.4L405.1,50.4L407.5,50.4L409.9,50.5L412.2,50.5L414.6,50.6L417.0,50.6L419.4,50.6L421.8,50.7L424.1,50.7L426.5,50.7L428.9,50.7L431.2,50.7L433.6,50.8L436.0,50.8"/><path class="ds" d="M56,51H436"/></g><text x="464" y="172.0" text-anchor="start">t</text><text x="44" y="55.61538461538462" text-anchor="end">10</text></svg><p class="cap">Preleti 10 V, pa se ljulja i smiri na 10 V.</p></div>
+<p class="rez">Kolo je istog oblika kao u Zadatku 4, samo sa drugim brojevima. Otpornik sad slabije koči, pa napon preleti cilj i vrati se. To prepoznaješ po minusu ispod korena.</p>
+</details></div>
+
+<div class="card"><h3>Zadatak 6: izlaz nije promenljiva stanja <span class="tag">teže</span></h3>
+<div class="zad">Izvor je $u_g=4e^{-3t}\,$V, a na početku je $u(0)=0$ i $i_L(0)=0$. Izlaz je struja izvora $i(t)$. a) Napiši jednačine stanja i izlaznu jednačinu. b) Nađi RUI i početne uslove za $i$. c) Nađi $i(t)$.</div>
+<div class="skc hand"><svg viewBox="0 0 500 215"><g filter="url(#hand)"><path class="w" d="M70,50H120M180,50H380V80M380,140V190H70M70,50V90M70,150V190M270,50V80M270,140V190"/><use href="#sV" transform="translate(70,150) rotate(-90)"/><use href="#sR" transform="translate(120,50) rotate(0)"/><use href="#sL" transform="translate(270,80) rotate(90)"/><use href="#sC" transform="translate(380,80) rotate(90)"/><circle class="dot" cx="270" cy="50" r="4.5"/><circle class="dot" cx="270" cy="190" r="4.5"/><path class="ar" d="M78,34H112"/><path class="ar" d="M254,58V82"/><path class="ar" d="M364,58V82"/></g><text x="48" y="126" text-anchor="end">u<tspan dy="5" font-size="75%">g</tspan></text><text x="95" y="24" text-anchor="middle">i</text><text x="150" y="30" text-anchor="middle">1 Ω</text><text x="270" y="34" text-anchor="middle">A</text><text x="244" y="76" text-anchor="end">i<tspan dy="5" font-size="75%">L</tspan></text><text x="354" y="76" text-anchor="end">i<tspan dy="5" font-size="75%">C</tspan></text><text x="294" y="116" text-anchor="start">2 H</text><text x="408" y="116" text-anchor="start">0,5 F</text><text x="408" y="84" text-anchor="start">+</text><text x="408" y="148" text-anchor="start">−</text><text x="470" y="116" text-anchor="start">u</text></svg></div>
+<details><summary>Rešenje</summary>
+<h4>1. Prebroj</h4>
+<p>Jedan kalem, jedan kondenzator, $\sigma=2$. Pamte se $u$ (kondenzator) i $i_L$ (kalem). Kalem i kondenzator su paralelno, pa je napon na kalemu isto $u$.</p>
+<h4>2. Jednačine stanja i izlazna jednačina</h4>
+<p><b>Prvo izlaz</b>, jer će nam trebati. Petlja izvor–otpornik–kondenzator: $u_g-1\cdot i-u=0$:</p>
+$$i=-u+u_g$$
+<p>To je izlazna jednačina (IJ). Pazi: u njoj direktno stoji izvor, pa ovde $D$ <b>nije</b> nula.</p>
+<p><b>Kondenzator.</b> Čvor A: struja $i$ ulazi, a izlaze $i_L$ i $i_C$. Zato je $i_C=i-i_L$. Struju $i$ odmah zameni onim iz izlazne jednačine, jer ona nije promenljiva stanja i ne sme da ostane:</p>
+$$0{,}5\,\dot u=i-i_L=-u+u_g-i_L$$
+<p>Pomnoži sa 2:</p>
+$$\dot u=-2u-2i_L+2u_g$$
+<p><b>Kalem:</b></p>
+$$2\,\frac{di_L}{dt}=u\quad\Rightarrow\quad\frac{di_L}{dt}=0{,}5\,u$$
+<p><b>Matrice</b>, čitanjem brojeva uz $u$, uz $i_L$ i uz $u_g$:</p>
+$$A=\begin{bmatrix}-2&-2\\0{,}5&0\end{bmatrix}\qquad B=\begin{bmatrix}2\\0\end{bmatrix}$$
+$$C=\begin{bmatrix}-1&0\end{bmatrix}\qquad D=1$$
+<h4>3. Jedna jednačina (RUI)</h4>
+<p><b>Leva strana:</b></p>
+$$\det(sI-A)=\det\begin{bmatrix}s+2&2\\-0{,}5&s\end{bmatrix}$$
+$$=(s+2)s-2\cdot(-0{,}5)=s^2+2s+1$$
+<p>Zato je $a_1=2$, $a_0=1$, a levo stoji $\ddot i+2\dot i+i$.</p>
+<p><b>Desna strana.</b> Prvo tri mala proizvoda (red puta stubac):</p>
+<ul>
+<li>$CB=(-1)\cdot2+0\cdot0=-2$</li>
+<li>$CA$: prvi broj $(-1)(-2)+0\cdot0{,}5=2$, drugi broj $(-1)(-2)+0\cdot0=2$, pa je $CA=\begin{bmatrix}2&2\end{bmatrix}$</li>
+<li>$CAB=2\cdot2+2\cdot0=4$</li>
+</ul>
+<table>
+<tr><th>Uz šta</th><th>Formula</th><th>Broj</th></tr>
+<tr><td>$u_g$</td><td>$CAB+a_1CB+a_0D$</td><td>$4+2(-2)+1\cdot1=1$</td></tr>
+<tr><td>$\dot u_g$</td><td>$CB+a_1D$</td><td>$-2+2\cdot1=0$</td></tr>
+<tr><td>$\ddot u_g$</td><td>$D$</td><td>$1$</td></tr>
+</table>
+$$\ddot i+2\dot i+i=\ddot u_g+u_g$$
+<p><b>Početni uslovi.</b> Prvi iz izlazne jednačine. Izvor je u nuli $4e^0=4$:</p>
+$$i(0)=-u(0)+u_g(0)=0+4=4$$
+<p>Za drugi uzmi izvod izlazne jednačine, $\dot i=-\dot u+\dot u_g$. Oba dela znamo u nuli:</p>
+<ul>
+<li>$\dot u(0)=-2\cdot0-2\cdot0+2\cdot4=8$ (iz jednačine stanja)</li>
+<li>$\dot u_g=-12e^{-3t}$, pa je $\dot u_g(0)=-12$</li>
+</ul>
+$$\dot i(0)=-8-12=-20$$
+<h4>4. Reši je</h4>
+<p><b>Sredi desnu stranu.</b> Svaki izvod donosi $-3$ napred, pa je $\ddot u_g=4\cdot9\,e^{-3t}=36e^{-3t}$:</p>
+$$\ddot i+2\dot i+i=36e^{-3t}+4e^{-3t}=40e^{-3t}$$
+<p><b>a) Bez izvora:</b> $s^2+2s+1=(s+1)^2=0$. Oba korena su $-1$. Kad su isti, drugom dodaj $t$:</p>
+$$i_h=K_1e^{-t}+K_2\,t\,e^{-t}$$
+<p><b>b) Zbog izvora:</b> $-3$ nije koren, pa probaj $A\,e^{-3t}$. Prvi izvod je $-3Ae^{-3t}$, drugi $9Ae^{-3t}$:</p>
+$$9A-6A+A=40$$
+$$4A=40\quad\Rightarrow\quad A=10$$
+<p><b>c) Saberi:</b> $\;i=K_1e^{-t}+K_2\,t\,e^{-t}+10e^{-3t}$</p>
+<p><b>d) Nađi $K_1$ i $K_2$.</b> U nuli član sa $t$ nestane:</p>
+$$i(0)=K_1+10=4\quad\Rightarrow\quad K_1=-6$$
+<p>Izvod (srednji član je proizvod, pa daje dva dela):</p>
+$$\dot i=-K_1e^{-t}+K_2e^{-t}-K_2\,t\,e^{-t}-30e^{-3t}$$
+<p>U nuli:</p>
+$$-K_1+K_2-30=-20$$
+$$6+K_2-30=-20\quad\Rightarrow\quad K_2=4$$
+<p class="ans">$i(t)=(4t-6)\,e^{-t}+10e^{-3t}\,$A</p>
+<h4>5. Proveri</h4>
+<p>Početak: $-6+10=4\,$A. Prazan kondenzator je u prvom trenutku kao žica, pa je $i=\frac{4\,\text V}{1\,\Omega}=4\,$A ✓ Kraj: sve padne na 0, kao i izvor ✓</p>
+<div class="skc hand"><svg viewBox="0 0 490 190"><g filter="url(#hand)"><path class="ar" d="M48,110H456"/><path class="ar" d="M56,174V4"/><path class="th" d="M56.0,20.5L58.4,40.9L60.8,57.6L63.1,71.3L65.5,82.5L67.9,91.5L70.2,98.6L72.6,104.3L75.0,108.6L77.4,111.9L79.8,114.4L82.1,116.1L84.5,117.3L86.9,117.9L89.2,118.2L91.6,118.2L94.0,117.9L96.4,117.4L98.8,116.8L101.1,116.1L103.5,115.4L105.9,114.5L108.2,113.7L110.6,112.8L113.0,112.0L115.4,111.2L117.8,110.4L120.1,109.6L122.5,108.9L124.9,108.2L127.2,107.5L129.6,106.9L132.0,106.4L134.4,105.9L136.8,105.4L139.1,105.0L141.5,104.6L143.9,104.2L146.2,103.9L148.6,103.7L151.0,103.4L153.4,103.2L155.8,103.0L158.1,102.9L160.5,102.8L162.9,102.7L165.2,102.6L167.6,102.6L170.0,102.6L172.4,102.5L174.8,102.6L177.1,102.6L179.5,102.6L181.9,102.7L184.2,102.7L186.6,102.8L189.0,102.9L191.4,103.0L193.8,103.1L196.1,103.2L198.5,103.3L200.9,103.4L203.2,103.6L205.6,103.7L208.0,103.8L210.4,103.9L212.8,104.1L215.1,104.2L217.5,104.3L219.9,104.5L222.2,104.6L224.6,104.8L227.0,104.9L229.4,105.0L231.8,105.2L234.1,105.3L236.5,105.4L238.9,105.5L241.2,105.7L243.6,105.8L246.0,105.9L248.4,106.1L250.7,106.2L253.1,106.3L255.5,106.4L257.9,106.5L260.2,106.6L262.6,106.7L265.0,106.8L267.4,106.9L269.8,107.0L272.1,107.1L274.5,107.2L276.9,107.3L279.2,107.4L281.6,107.5L284.0,107.6L286.4,107.7L288.8,107.8L291.1,107.8L293.5,107.9L295.9,108.0L298.2,108.1L300.6,108.1L303.0,108.2L305.4,108.3L307.8,108.3L310.1,108.4L312.5,108.5L314.9,108.5L317.2,108.6L319.6,108.6L322.0,108.7L324.4,108.7L326.8,108.8L329.1,108.8L331.5,108.9L333.9,108.9L336.2,109.0L338.6,109.0L341.0,109.0L343.4,109.1L345.8,109.1L348.1,109.1L350.5,109.2L352.9,109.2L355.2,109.2L357.6,109.3L360.0,109.3L362.4,109.3L364.8,109.4L367.1,109.4L369.5,109.4L371.9,109.4L374.2,109.5L376.6,109.5L379.0,109.5L381.4,109.5L383.8,109.5L386.1,109.6L388.5,109.6L390.9,109.6L393.2,109.6L395.6,109.6L398.0,109.6L400.4,109.7L402.8,109.7L405.1,109.7L407.5,109.7L409.9,109.7L412.2,109.7L414.6,109.7L417.0,109.8L419.4,109.8L421.8,109.8L424.1,109.8L426.5,109.8L428.9,109.8L431.2,109.8L433.6,109.8L436.0,109.8"/><path class="ds" d="M56,20H436"/></g><text x="464" y="116.02985074626866" text-anchor="start">t</text><text x="44" y="25.477611940298512" text-anchor="end">4</text><text x="44" y="115.02985074626866" text-anchor="end">0</text></svg><p class="cap">Kreće od 4 A, padne malo ispod nule, pa se smiri na nuli.</p></div>
+<p class="rez">Izlaz nije bio ni $u$ ni $i_L$, pa smo ga prvo izrazili preko njih i izvora. Zato se pojavio $D=1$, a desno $\ddot u_g$. Sve ostalo je isto kao u Zadatku 4.</p>
+<div class="warn">Ovde je $i(0)=4\,$A, iako su oba početna stanja nula. Napon kondenzatora i struja kalema ne smeju da skoče. Struja otpornika sme da skoči. Zato početni uslov za izlaz uvek <b>računaš</b>, a ne pretpostavljaš da je nula.</div>
+</details></div>
+
+<div class="card"><h3>Zadatak 7: ceo ispitni zadatak <span class="tag">teško</span> <span class="tag">ispit okt. 2009, Z2 (TEK1)</span></h3>
+<div class="zad">Oba kondenzatora su $C$, $\omega=\frac1{RC}$, svi početni uslovi su nula. a) Nađi red složenosti i navedi degeneraciju. b) Nađi RUI i početni uslov za $v_o$. c) Nađi ukupni odziv $v_o(t)$ za $v_i=U\,e^{-t/RC}\sin\omega t\cdot h(t)$. Pojačavač modeluj nulorom.</div>
+<div class="skc hand"><svg viewBox="0 0 550 262"><g filter="url(#hand)"><path class="w" d="M40,170H120M180,170H280M230,170V50H300M360,50H470V190M230,110H300M360,110H470M280,210H240V240"/><path class="w" d="M280,145V235L370,190Z"/><path class="w" d="M370,190H510"/><path class="w" d="M226,240H254M232,246H248M237,252H243"/><use href="#sC" transform="translate(120,170) rotate(0)"/><use href="#sR" transform="translate(300,50) rotate(0)"/><use href="#sC" transform="translate(300,110) rotate(0)"/><circle class="dot" cx="230" cy="170" r="4.5"/><circle class="dot" cx="230" cy="110" r="4.5"/><circle class="dot" cx="470" cy="110" r="4.5"/><circle class="dot" cx="470" cy="190" r="4.5"/></g><text x="40" y="156" text-anchor="middle">v<tspan dy="5" font-size="75%">i</tspan></text><text x="150" y="146" text-anchor="middle">C</text><text x="212" y="160" text-anchor="middle">N</text><text x="330" y="32" text-anchor="middle">R</text><text x="330" y="146" text-anchor="middle">C</text><text x="294" y="176" text-anchor="middle">−</text><text x="294" y="216" text-anchor="middle">+</text><text x="512" y="176" text-anchor="middle">v<tspan dy="5" font-size="75%">o</tspan></text></svg><p class="cap">Običan crtež sa pojačavačem. Ulaz „+” je na masi.</p></div>
+<details><summary>Rešenje</summary>
+<p><b>Ne boj se slova.</b> $R$, $C$ i $U$ su brojevi koje ne znaš. Radiš isto kao dosad. Da bude manje pisanja, uvedi $T=RC$. Onda je $\omega=\frac1T$.</p>
+<h4>0. Zameni pojačavač nulorom</h4>
+<div class="skc hand"><svg viewBox="0 0 540 270"><g filter="url(#hand)"><path class="w" d="M40,170H120M180,170H230M430,170H480M230,170V50H300M360,50H430V170M230,110H300M360,110H430M40,250H480M230,230V250M430,230V250"/><use href="#sC" transform="translate(120,170) rotate(0)"/><use href="#sR" transform="translate(300,50) rotate(0)"/><use href="#sC" transform="translate(300,110) rotate(0)"/><use href="#sO" transform="translate(230,170) rotate(90)"/><use href="#sN" transform="translate(430,170) rotate(90)"/><circle class="dot" cx="230" cy="170" r="4.5"/><circle class="dot" cx="230" cy="110" r="4.5"/><circle class="dot" cx="430" cy="110" r="4.5"/><circle class="dot" cx="430" cy="170" r="4.5"/><circle class="dot" cx="230" cy="250" r="4.5"/><circle class="dot" cx="430" cy="250" r="4.5"/><path class="ar" d="M70,186H108"/><path class="ar" d="M246,34H290"/><path class="ar" d="M246,94H290"/></g><text x="40" y="156" text-anchor="middle">v<tspan dy="5" font-size="75%">i</tspan></text><text x="150" y="146" text-anchor="middle">C</text><text x="212" y="160" text-anchor="middle">N</text><text x="330" y="32" text-anchor="middle">R</text><text x="330" y="146" text-anchor="middle">C</text><text x="88" y="208" text-anchor="middle">i<tspan dy="5" font-size="75%">1</tspan></text><text x="268" y="24" text-anchor="middle">i<tspan dy="5" font-size="75%">R</tspan></text><text x="268" y="84" text-anchor="middle">i<tspan dy="5" font-size="75%">2</tspan></text><text x="250" y="206" text-anchor="start">0 V, 0 A</text><text x="446" y="160" text-anchor="start">O</text><text x="450" y="212" text-anchor="start">norator</text><text x="494" y="176" text-anchor="start">v<tspan dy="5" font-size="75%">o</tspan></text><text x="212" y="206" text-anchor="end">nulator</text></svg><p class="cap">Isto kolo, pojačavač zamenjen nulorom. N je na 0 V, ali nije spojen na masu.</p></div>
+<p>Na <b>nulatoru</b> je napon 0 i struja 0. Iz toga izlaze dve stvari:</p>
+<ul>
+<li>Napon 0: čvor N je na <b>0 V</b>, kao masa.</li>
+<li>Struja 0: kroz nulator ništa ne teče. Sve što dođe u N mora dalje kroz $R$ i gornji $C$.</li>
+</ul>
+<p><b>Norator</b> može da ima bilo koju struju. Zato za čvor O ne pišemo jednačinu, ništa nam ne bi rekla.</p>
+<h4>1. Prebroj</h4>
+<p>Levi kondenzator, $C_1$, je između $v_i$ i N. N je na 0 V, pa je njegov napon $v_i-0=v_i$. Izvor mu opet naređuje napon.</p>
+<p><b>Ovako pišeš:</b> „Izvor, $C_1$ i nulator čine konturu, pa postoji CE degeneracija: $v_{C1}(t)=v_i(t)$. $\sigma=2-1=1$.”</p>
+<h4>2. Jednačina za čvor N</h4>
+<p>Sve tri struje na slici napiši preko napona. Svaka teče s leva na desno, pa je napon uvek „levi kraj minus desni kraj”:</p>
+<table>
+<tr><th>Struja</th><th>Napon na elementu</th><th>Zakon</th></tr>
+<tr><td>$i_1$ kroz levi $C$</td><td>$v_i-0=v_i$</td><td>$i_1=C\,\dot v_i$</td></tr>
+<tr><td>$i_R$ kroz $R$</td><td>$0-v_o=-v_o$</td><td>$i_R=-\dfrac{v_o}R$</td></tr>
+<tr><td>$i_2$ kroz gornji $C$</td><td>$0-v_o=-v_o$</td><td>$i_2=-C\,\dot v_o$</td></tr>
+</table>
+<p>Minusi su zato što je levi kraj na 0 V, a desni na $v_o$.</p>
+<p>U N ulazi $i_1$, izlaze $i_R$ i $i_2$:</p>
+$$C\,\dot v_i=-\frac{v_o}R-C\,\dot v_o$$
+<h4>3. Jedna jednačina (RUI)</h4>
+<p>Podeli sa $C$ (tada je $\frac1{RC}=\frac1T$) i prebaci $v_o$ levo:</p>
+$$\dot v_o+\frac1T\,v_o=-\dot v_i,\qquad v_o(0_-)=0$$
+<p>Početni uslov je nula jer je gornji kondenzator prazan, a njegov napon je $-v_o$.</p>
+<h4>4. Desna strana i $h(t)$</h4>
+<p>Desno stoji <b>izvod</b> izvora, a izvor ima $h(t)$. Zato prvo proveri ima li udara $\delta(t)$. Pogledaj koliki je izvor bez $h(t)$ u nuli:</p>
+$$f(t)=U\,e^{-t/T}\sin\omega t$$
+$$f(0)=U\cdot1\cdot\sin0=0$$
+<p>Nula je, pa <b>nema udara</b>. Radiš kao da $h(t)$ ne postoji, a na kraju ga dopišeš.</p>
+<p>Izvod od $f$ je izvod proizvoda:</p>
+$$\dot f=-\frac UTe^{-t/T}\sin\omega t+U\omega\,e^{-t/T}\cos\omega t$$
+<p>Pošto je $\omega=\frac1T$, ispred oba stoji $\frac UT$. Desna strana je $-\dot f$, pa se znaci okrenu:</p>
+$$\dot v_o+\frac1Tv_o=\frac UT\,e^{-t/T}\left(\sin\omega t-\cos\omega t\right)$$
+<h4>5. Reši je</h4>
+<p><b>a) Bez izvora:</b> $s+\frac1T=0$, $s=-\frac1T$, pa je $v_h=K\,e^{-t/T}$.</p>
+<p><b>b) Zbog izvora.</b> Da li je ovo rezonancija? Desno je $e^{-t/T}$, ali <b>puta sinus</b>. To odgovara broju $-\frac1T+j\omega$, a koren je samo $-\frac1T$. Nisu isti, pa <b>nema</b> rezonancije.</p>
+<p>Probaj isti oblik, i sa kosinusom i sa sinusom:</p>
+$$v_p=e^{-t/T}\left(E\cos\omega t+F\sin\omega t\right)$$
+<p>Izvod proizvoda. Prvo izvod od $e^{-t/T}$, pa izvod zagrade:</p>
+$$\dot v_p=-\frac1T\,v_p+e^{-t/T}\,(\omega F\cos\omega t-\omega E\sin\omega t)$$
+<p>Prvi deo je $-\frac1Tv_p$, jer izvod od $e^{-t/T}$ samo donese $-\frac1T$ napred. Kad sve uvrstiš u $\dot v_o+\frac1Tv_o$, taj deo se <b>skrati</b>. Levo ostane samo:</p>
+$$e^{-t/T}\left(\omega F\cos\omega t-\omega E\sin\omega t\right)$$
+<p>To mora da bude isto što i desna strana. Skrati $e^{-t/T}$ i uporedi (seti se da je $\omega=\frac1T$):</p>
+<table>
+<tr><th></th><th>levo</th><th>desno</th><th>odatle</th></tr>
+<tr><td>uz $\cos\omega t$</td><td>$\frac1TF$</td><td>$-\frac UT$</td><td>$F=-U$</td></tr>
+<tr><td>uz $\sin\omega t$</td><td>$-\frac1TE$</td><td>$\frac UT$</td><td>$E=-U$</td></tr>
+</table>
+<p><b>c) Saberi:</b></p>
+$$v_o=K\,e^{-t/T}-U\,e^{-t/T}\left(\cos\omega t+\sin\omega t\right)$$
+<p><b>d) Nađi $K$:</b> u nuli je $K-U(1+0)=0$, pa je $K=U$.</p>
+<p>Izvuci $U\,e^{-t/T}$ ispred zagrade i dopiši $h(t)$:</p>
+$$\boxed{v_o(t)=U\,e^{-t/RC}\left(1-\cos\omega t-\sin\omega t\right)h(t)}$$
+<h4>6. Proveri</h4>
+<p>Početak: $U(1-1-0)=0$ ✓ Kraj: $e^{-t/RC}$ sve spusti na 0, a i ulaz tada padne na 0 ✓</p>
+<div class="skc hand"><svg viewBox="0 0 490 190"><g filter="url(#hand)"><path class="ar" d="M48,66H456"/><path class="ar" d="M56,174V4"/><path class="th" d="M56.0,66.0L58.4,81.5L60.8,94.6L63.1,105.7L65.5,114.8L67.9,122.2L70.2,127.9L72.6,132.3L75.0,135.4L77.4,137.3L79.8,138.2L82.1,138.2L84.5,137.3L86.9,135.8L89.2,133.7L91.6,131.1L94.0,128.0L96.4,124.6L98.8,120.9L101.1,116.9L103.5,112.8L105.9,108.6L108.2,104.3L110.6,99.9L113.0,95.6L115.4,91.2L117.8,87.0L120.1,82.8L122.5,78.8L124.9,74.9L127.2,71.1L129.6,67.5L132.0,64.0L134.4,60.7L136.8,57.6L139.1,54.7L141.5,52.0L143.9,49.5L146.2,47.2L148.6,45.1L151.0,43.1L153.4,41.4L155.8,39.8L158.1,38.4L160.5,37.2L162.9,36.1L165.2,35.2L167.6,34.5L170.0,33.9L172.4,33.4L174.8,33.1L177.1,32.9L179.5,32.8L181.9,32.8L184.2,32.9L186.6,33.1L189.0,33.4L191.4,33.8L193.8,34.2L196.1,34.7L198.5,35.3L200.9,35.9L203.2,36.6L205.6,37.3L208.0,38.1L210.4,38.8L212.8,39.6L215.1,40.4L217.5,41.3L219.9,42.1L222.2,43.0L224.6,43.8L227.0,44.7L229.4,45.6L231.8,46.4L234.1,47.2L236.5,48.1L238.9,48.9L241.2,49.7L243.6,50.5L246.0,51.3L248.4,52.0L250.7,52.8L253.1,53.5L255.5,54.2L257.9,54.9L260.2,55.5L262.6,56.1L265.0,56.8L267.4,57.3L269.8,57.9L272.1,58.4L274.5,58.9L276.9,59.4L279.2,59.9L281.6,60.3L284.0,60.8L286.4,61.2L288.8,61.5L291.1,61.9L293.5,62.2L295.9,62.6L298.2,62.9L300.6,63.1L303.0,63.4L305.4,63.6L307.8,63.9L310.1,64.1L312.5,64.3L314.9,64.5L317.2,64.6L319.6,64.8L322.0,64.9L324.4,65.1L326.8,65.2L329.1,65.3L331.5,65.4L333.9,65.5L336.2,65.6L338.6,65.7L341.0,65.7L343.4,65.8L345.8,65.9L348.1,65.9L350.5,65.9L352.9,66.0L355.2,66.0L357.6,66.0L360.0,66.1L362.4,66.1L364.8,66.1L367.1,66.1L369.5,66.1L371.9,66.1L374.2,66.1L376.6,66.1L379.0,66.1L381.4,66.1L383.8,66.1L386.1,66.1L388.5,66.1L390.9,66.1L393.2,66.1L395.6,66.1L398.0,66.1L400.4,66.1L402.8,66.1L405.1,66.1L407.5,66.1L409.9,66.1L412.2,66.1L414.6,66.0L417.0,66.0L419.4,66.0L421.8,66.0L424.1,66.0L426.5,66.0L428.9,66.0L431.2,66.0L433.6,66.0L436.0,66.0"/></g><text x="464" y="72.0" text-anchor="start">t</text><text x="44" y="71.0" text-anchor="end">0</text></svg><p class="cap">Kreće od nule, ode u minus, pa malo u plus, i smiri se na nuli.</p></div>
+<p class="rez">Nulor nam je dao dve stvari: N je na 0 V i struja ide pravo kroz N. Odatle je izašla jedna jednačina prvog reda. Posle toga je sve isto kao u Zadatku 3, samo sa slovima i sa $e^{-t/T}$ ispred.</p>
+</details></div>
+
+<div class="card"><h3>Gde se najčešće greši</h3>
+<table>
+<tr><th>Greška</th><th>Kako treba</th></tr>
+<tr><td>U jednačini stanja ostane struja otpornika</td><td>Zameni je preko $u_C$, $i_L$ i izvora (Zadatak 1 i 6)</td></tr>
+<tr><td>$K$ se traži pre sabiranja</td><td>Prvo saberi oba dela, pa tek onda $t=0$ (Zadatak 1)</td></tr>
+<tr><td>Zaboravljena rezonancija</td><td>Uporedi broj desno sa korenima (Zadatak 2)</td></tr>
+<tr><td>Za sinus se proba samo $A\sin t$</td><td>Uvek $A\cos t+B\sin t$ (Zadatak 3)</td></tr>
+<tr><td>Fali $\dot y(0)$</td><td>Daje ga jednačina stanja u $t=0$ (Zadatak 4)</td></tr>
+<tr><td>Dva ista korena, a napisano $K_1e^{-t}+K_2e^{-t}$</td><td>Drugom dodaj $t$ (Zadatak 6)</td></tr>
+</table>
+<p>Kad ti ovih sedam bude jasno, pređi na <a href="#z2p">zadatke sa rokova</a>. Primer H tamo je skraćena verzija ovog Zadatka 7.</p>
+</div>
+
+<h2 id="z2p">5.8 Rešeni zadaci sa rokova (Zadatak 2)</h2>
 
 <div class="card">
 <h3>Primer E — spregnuti kalemovi $k=1$, dve degeneracije <span class="tag">ispit jan/1 2017, Z3</span></h3>

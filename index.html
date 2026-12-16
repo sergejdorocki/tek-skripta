@@ -76,6 +76,21 @@ details .rez,.ex .rez{margin:10px 0 4px}
 .tag{display:inline-block;font-size:14px;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:3px;font-weight:600}
 .step{font-weight:800}
 .big{font-size:20px}
+.fx{position:fixed;top:0;right:0;bottom:0;width:300px;z-index:30;background:var(--bg);border-left:2px solid var(--line);padding:8px 14px 24px;overflow-y:auto;font-size:14px;line-height:1.35;display:none}
+.fx .fxh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:15.5px}
+.fx details{border:0;border-radius:0;padding:0;margin:9px 0 0}
+.fx details summary,.fx details[open] summary{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;margin:0 0 3px;padding:0 0 2px;border-bottom:1px solid var(--line)}
+.fx p{margin:2px 0}
+.fx table{display:table;font-size:14px;margin:3px 0;width:100%}
+.fx td,.fx th{padding:1px 6px;vertical-align:middle}
+.fx td:first-child{width:42%}
+.fx .katex{font-size:1em}
+.fx button,.fxb{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:6px;font:inherit;cursor:pointer}
+.fx button{padding:0 8px;font-size:14px;font-weight:600}
+.fxb{position:fixed;right:12px;bottom:12px;z-index:29;padding:6px 14px;font-size:15px;font-weight:700;border:2px solid var(--tx);display:none}
+@media(min-width:1000px){body:not(.fxc) .fx{display:block}body:not(.fxc){padding-right:300px}body.fxc .fxb{display:block}}
+@media(max-width:999px){.fx{width:min(88vw,320px)}body.fxm .fx{display:block}body:not(.fxm) .fxb{display:block}}
+@media print{.fx,.fxb{display:none!important}body{padding-right:0!important}}
 </style>
 <link rel="stylesheet" href="lib/katex/katex.min.css">
 <script defer src="lib/katex/katex.min.js"></script>
@@ -2688,7 +2703,69 @@ $$\boxed{\dot i_R+\frac1{RC}i_R=\frac1{RC}i_g,\quad i_R(0_-)=\frac{u_C(0_-)}R}$$
 
 <p class="sub" style="margin-top:60px">Skripta napravljena iz starih rokova (2003–2017) i sveske sa predavanja i vežbi 2016/17. Rešenja ispitnih zadataka su proverena računski.</p>
 </main>
+<button class="fxb" onclick="fx(1)" aria-label="Otvori formule">Formule</button>
+<aside class="fx" aria-label="Osnovne formule">
+<div class="fxh"><span>Formule pri ruci</span><button onclick="fx(0)" aria-label="Sakrij formule">sakrij ✕</button></div>
+
+<details open><summary>Brzine iz kola</summary>
+<table>
+<tr><td>kondenzator</td><td>$u'=\dfrac{i}{C}$</td></tr>
+<tr><td>kalem</td><td>$i'=\dfrac{u_L}{L}$</td></tr>
+<tr><td>otpornik</td><td>$u=R\,i$</td></tr>
+<tr><td>krug</td><td>zbir napona $=0$</td></tr>
+<tr><td>čvor</td><td>zbir struja $=0$</td></tr>
+</table>
+</details>
+
+<details open><summary>Brzine funkcija (izvodi)</summary>
+<table>
+<tr><td>broj</td><td>$0$</td></tr>
+<tr><td>$t$</td><td>$1$</td></tr>
+<tr><td>$e^{-3t}$</td><td>$-3\,e^{-3t}$</td></tr>
+<tr><td>$\sin t$</td><td>$\cos t$</td></tr>
+<tr><td>$\cos t$</td><td>$-\sin t$</td></tr>
+<tr><td>$\sin 2t$</td><td>$2\cos 2t$</td></tr>
+<tr><td>$\cos 2t$</td><td>$-2\sin 2t$</td></tr>
+<tr><td>$f\cdot g$</td><td>$f'\,g+f\,g'$</td></tr>
+</table>
+</details>
+
+<details open><summary>Deo bez izvora</summary>
+<p>svaka crtica postaje $s$, pa nađi $s$</p>
+<table>
+<tr><td>jedan koren</td><td>$K\,e^{s_1t}$</td></tr>
+<tr><td>dva korena</td><td>$K_1e^{s_1t}+K_2e^{s_2t}$</td></tr>
+<tr><td>isti dvaput</td><td>$(K_1+K_2\,t)\,e^{s_1t}$</td></tr>
+</table>
+<p>koreni $\alpha\pm j\beta$:</p>
+<p>$e^{\alpha t}(K_1\cos\beta t+K_2\sin\beta t)$</p>
+</details>
+
+<details open><summary>Deo zbog izvora (pokušaj)</summary>
+<table>
+<tr><td>broj</td><td>$A$</td></tr>
+<tr><td>$e^{-2t}$</td><td>$A\,e^{-2t}$</td></tr>
+<tr><td>$\sin t$ ili $\cos t$</td><td>$A\cos t+B\sin t$</td></tr>
+<tr><td>isti kao deo bez izvora</td><td>dodaj $t$</td></tr>
+</table>
+<p>pokušaj → brzina → ubaci → uporedi</p>
+</details>
+
+<details open><summary>Na kraju</summary>
+<p>saberi $i=i_h+i_p$, pa stavi $t=0$ i nađi $K$</p>
+</details>
+
+<details open><summary>Red složenosti</summary>
+<p>$\sigma=n_C+n_L-n_{deg}$</p>
+<p><b>CE</b>: kondenzator i naponski izvor u krugu</p>
+<p><b>LJ</b>: kalem i strujni izvor na red</p>
+</details>
+</aside>
 <script>
+function fx(o){var c=document.body.classList;c.toggle("fxc",!o);c.toggle("fxm",!!o);
+if(window.matchMedia("(min-width:1000px)").matches){try{localStorage.setItem("fx",o?"1":"0")}catch(e){}}}
+(function(){var s=null;try{s=localStorage.getItem("fx")}catch(e){}
+if(s==="0")document.body.classList.add("fxc");})();
 document.addEventListener("DOMContentLoaded",function(){
   renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
 });

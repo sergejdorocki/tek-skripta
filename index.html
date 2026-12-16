@@ -1704,10 +1704,12 @@ $$i'=\frac{u_L}{L}$$
 <p>Pamti samo kondenzator, i to svoj napon $u$. Pamti jedan element, pa kažemo da je kolo <b>reda 1</b>. Treba nam jedna brzina: $u'$.</p>
 <h4>2. Koliko brzo se puni</h4>
 <p>Brzina napona je struja kroz $C$. Zato prvo tražimo struju.</p>
-<p>Izvor ima 10 V. Od toga je $u$ na kondenzatoru. Ostatak, $10-u$, je na otporniku. Po Omovom zakonu, struja je taj napon kroz otpornost:</p>
-$$i=\frac{10-u}{2}$$
-<p>Sad brzina. Delimo struju sa $C=0{,}5$, a deliti sa pola je isto što i množiti sa 2:</p>
-$$u'=\frac{i}{0{,}5}=2i$$
+<p>Izvor ima 10 V. Od toga je $u$ na kondenzatoru. Ostatak je napon na otporniku:</p>
+$$u_R=10-u$$
+<p>Napon još nije struja. Struju iz napona daje Omov zakon, $u_R=R\cdot i$. Podeli sa $R$, a ovde je $R=2$:</p>
+$$i=\frac{u_R}{R}=\frac{10-u}{2}$$
+<p>Sad brzina. Brzina napona je struja kroz $C$. Ovde je $C=0{,}5$, a deliti sa pola je isto što i množiti sa 2:</p>
+$$u'=\frac{i}{C}=\frac{i}{0{,}5}=2i$$
 <p>Umesto $i$ stavi ono odozgo:</p>
 $$u'=2\cdot\frac{10-u}{2}=10-u$$
 <div class="idea"><b>Pročitaj:</b> brzina punjenja je tačno onoliko koliko još fali do 10 V. Na početku fali 6, pa napon raste 6 V u sekundi. Kad stigne na 9 V, fali 1, pa raste samo 1 V u sekundi. Zato ide sve sporije.</div>
@@ -1779,13 +1781,14 @@ $$K=-6$$
 <h4>1. Ko pamti</h4>
 <p>Pamti kalem, i to svoju struju $i$. Kolo je reda 1 i treba nam jedna brzina: $i'$.</p>
 <h4>2. Koliko brzo se menja struja</h4>
-<p>Brzina struje je napon na kalemu kroz $L$. Ovde je $L=1$, pa je brzina struje jednaka naponu na kalemu:</p>
-$$i'=u_L$$
-<p>Znači, treba nam samo napon na kalemu.</p>
-<p>Izvor daje $u_g$. Otpornik od toga uzme $3\cdot i$ (Omov zakon). Ono što ostane dobije kalem:</p>
-$$u_L=u_g-3i$$
-<p>To je obična petlja, $u_g-3i-u_L=0$, samo rečena rečima. Pošto je $i'=u_L$:</p>
-$$i'=u_g-3i$$
+<p>Brzina struje je napon na kalemu kroz $L$:</p>
+$$i'=\frac{u_L}{L}$$
+<p>Znači, treba nam napon na kalemu, $u_L$.</p>
+<p>Izvor daje $u_g$. Otpornik od toga uzme $R\cdot i$ (Omov zakon), a ovde je $R=3$. Ono što ostane dobije kalem:</p>
+$$u_L=u_g-R\cdot i=u_g-3i$$
+<p>To je obična petlja, $u_g-R\cdot i-u_L=0$, samo rečena rečima.</p>
+<p>Sad to stavi u formulu za brzinu. Ovde je $L=1$, a deliti sa 1 ne menja ništa:</p>
+$$i'=\frac{u_L}{L}=\frac{u_g-3i}{1}=u_g-3i$$
 <div class="idea"><b>Pročitaj:</b> struja raste dok izvor daje više nego što otpornik uzme. Kad izvor oslabi, otpornik uzima više nego što izvor daje, pa struja pada.</div>
 <p>To je jednačina stanja.</p>
 <h4>3. Sredi jednačinu</h4>
@@ -1873,15 +1876,15 @@ $$\sigma=1+1-1=1$$
 <p>Slovo $\sigma$ je oznaka za red složenosti: koliko elemenata stvarno pamti.</p>
 <p><b>Na ispitu pišeš:</b> „Kondenzator i naponski izvor čine konturu, pa postoji CE degeneracija: $u_C(t)=u_g(t)$. Zato je $u_C(0_-)=u_g(0_-)=2\sin0=0$. Red složenosti je $\sigma=1+1-1=1$.”</p>
 <h4>2. Koliko brzo se menja struja</h4>
-<p>Ostao je kalem, pa tražimo napon na njemu. Isto kao u Zadatku 2: izvor daje $u_g$, otpornik uzme $1\cdot i$, a ostatak ide kalemu.</p>
-$$u_L=u_g-i$$
+<p>Ostao je kalem, pa tražimo napon na njemu. Isto kao u Zadatku 2: izvor daje $u_g$, otpornik uzme $R\cdot i$, a ostatak ide kalemu. Ovde je $R=1$:</p>
+$$u_L=u_g-R\cdot i=u_g-1\cdot i$$
 <p>Kondenzator ovde ne smeta. On visi paralelno sa izvorom i ne menja napon $u_g$.</p>
-<p>Pošto je $L=1$, brzina struje je jednaka naponu na kalemu:</p>
-$$i'=u_g-i$$
+<p>Brzina struje je napon na kalemu kroz $L$. Ovde je i $L=1$, a deliti sa 1 ne menja ništa:</p>
+$$i'=\frac{u_L}{L}=\frac{u_g-1\cdot i}{1}=u_g-i$$
 <h4>3. Sredi jednačinu</h4>
 $$i'+i=2\sin t$$
 <h4>4. Deo bez izvora</h4>
-<p>Ugasi izvor: $i'+i=0$, to jest $i'=-i$. Opet topljenje kao $e^{-t}$. Pravilom: $s+1=0$, pa je $s=-1$.</p>
+<p>Ugasi izvor: $i'+i=0$, to jest $i'=-i$. Opet topljenje kao $e^{-t}$. Pravilom: crtica postaje $s$, a ispred $i$ stoji broj 1, pa je $s+1=0$ i $s=-1$.</p>
 $$i_h=K\,e^{-t}$$
 <h4>5. Deo zbog izvora</h4>
 <p>Izvor se ljulja kao $\sin t$, pa će se i struja ljuljati istim ritmom. Ali struja može da <b>kasni</b> za izvorom. Talas koji kasni piše se kao mešavina kosinusa i sinusa:</p>
@@ -1942,11 +1945,12 @@ $$K=1$$
 $$\sigma=1+1=2$$
 <p>Pamte dvoje, pa imamo dve brzine: $u'$ i $i'$.</p>
 <h4>2. Dve brzine</h4>
-<p><b>Kondenzator.</b> Puni ga struja. Sve je vezano na red, pa je to ista struja $i$ koja teče i kroz kalem. Brzina napona je struja kroz $C$, a deliti sa $\frac13$ je isto što i množiti sa 3:</p>
-$$u'=3i$$
-<p><b>Kalem.</b> Tražimo napon na njemu. Izvor daje $u_g$. Otpornik uzme $4i$, kondenzator uzme $u$. Ostatak ide kalemu:</p>
-$$u_L=u_g-4i-u$$
-<p>$L=1$, pa je brzina struje jednaka tom naponu:</p>
+<p><b>Kondenzator.</b> Puni ga struja. Sve je vezano na red, pa je to ista struja $i$ koja teče i kroz kalem. Brzina napona je struja kroz $C$. Ovde je $C=\frac13$, a deliti sa $\frac13$ je isto što i množiti sa 3:</p>
+$$u'=\frac{i}{C}=\frac{i}{1/3}=3i$$
+<p><b>Kalem.</b> Tražimo napon na njemu. Izvor daje $u_g$. Otpornik uzme $R\cdot i$, a ovde je $R=4$. Kondenzator uzme $u$. Ostatak ide kalemu:</p>
+$$u_L=u_g-R\cdot i-u=u_g-4i-u$$
+<p>Brzina struje je taj napon kroz $L$. Ovde je $L=1$, a deliti sa 1 ne menja ništa:</p>
+$$i'=\frac{u_L}{L}=\frac{u_g-4i-u}{1}$$
 $$i'=-u-4i+u_g$$
 <p>To su dve <b>jednačine stanja</b>. Pogledaj šta je desno: samo $u$, $i$ i izvor. To je ono što kolo pamti i ono što je zadato. Ništa drugo tu ne sme da ostane.</p>
 <p><b>Matrice.</b> Na ispitu se ove dve jednačine pišu i kao tabela brojeva. Ništa se ne računa. Samo prepišeš koji broj stoji uz $u$, koji uz $i$, a koji uz izvor:</p>
@@ -2057,9 +2061,12 @@ $$K_2=2,\qquad K_1=-6$$
 <p>Kondenzator i kalem, kao malopre: $\sigma=2$.</p>
 <h4>2. Dve brzine</h4>
 <p>Sve je isto kao u Zadatku 4, samo sa drugim brojevima.</p>
-<p><b>Kondenzator.</b> Brzina napona je struja kroz $C$. Deliti sa $0{,}2$ je isto što i množiti sa 5:</p>
-$$u'=5i$$
-<p><b>Kalem.</b> Izvor daje $u_g$, otpornik uzme $2i$, kondenzator uzme $u$. Ostatak ide kalemu, a $L=1$:</p>
+<p><b>Kondenzator.</b> Brzina napona je struja kroz $C$. Ovde je $C=0{,}2$, a deliti sa $0{,}2$ je isto što i množiti sa 5:</p>
+$$u'=\frac{i}{C}=\frac{i}{0{,}2}=5i$$
+<p><b>Kalem.</b> Izvor daje $u_g$. Otpornik uzme $R\cdot i$, a ovde je $R=2$. Kondenzator uzme $u$. Ostatak ide kalemu:</p>
+$$u_L=u_g-R\cdot i-u=u_g-2i-u$$
+<p>Brzina struje je taj napon kroz $L$. Ovde je $L=1$, a deliti sa 1 ne menja ništa:</p>
+$$i'=\frac{u_L}{L}=\frac{u_g-2i-u}{1}$$
 $$i'=-u-2i+u_g$$
 <h4>3. Od dve jednačine jedna</h4>
 <p>Traži se $u$, pa izbacujemo $i$. Iz prve jednačine:</p>
@@ -2133,25 +2140,31 @@ $$K_2=-5$$
 <div class="skc hand"><svg viewBox="0 0 500 215"><g filter="url(#hand)"><path class="w" d="M70,50H120M180,50H380V80M380,140V190H70M70,50V90M70,150V190M270,50V80M270,140V190"/><use href="#sV" transform="translate(70,150) rotate(-90)"/><use href="#sR" transform="translate(120,50) rotate(0)"/><use href="#sL" transform="translate(270,80) rotate(90)"/><use href="#sC" transform="translate(380,80) rotate(90)"/><circle class="dot" cx="270" cy="50" r="4.5"/><circle class="dot" cx="270" cy="190" r="4.5"/><path class="ar" d="M78,34H112"/><path class="ar" d="M254,58V82"/><path class="ar" d="M364,58V82"/></g><text x="48" y="126" text-anchor="end">u<tspan dy="5" font-size="75%">g</tspan></text><text x="95" y="24" text-anchor="middle">i</text><text x="150" y="30" text-anchor="middle">1 Ω</text><text x="270" y="34" text-anchor="middle">A</text><text x="244" y="76" text-anchor="end">i<tspan dy="5" font-size="75%">L</tspan></text><text x="354" y="76" text-anchor="end">i<tspan dy="5" font-size="75%">C</tspan></text><text x="294" y="116" text-anchor="start">2 H</text><text x="408" y="116" text-anchor="start">0,5 F</text><text x="408" y="84" text-anchor="start">+</text><text x="408" y="148" text-anchor="start">−</text><text x="470" y="116" text-anchor="start">u</text></svg></div>
 <details open><summary>Rešenje</summary>
 <h4>Šta se dešava</h4>
-<p>Na početku je kondenzator prazan, a izvor daje 4 V. Sva 4 V su na otporniku od $1\,\Omega$, pa struja odmah krene od <b>4 A</b>.</p>
+<p>Na početku je kondenzator prazan, a izvor daje 4 V. Sva 4 V su na otporniku od $1\,\Omega$. Struja je napon kroz otpornost, $\frac{4}{1}$, pa odmah krene od <b>4 A</b>.</p>
 <p>Izvor se gasi, pa na kraju i struja padne na <b>0</b>.</p>
 <p>Novo je ovo: traži se struja $i$ kroz otpornik, a otpornik ništa ne pamti. Zato prvo pišemo brzine za one koji pamte, pa tek onda prelazimo na $i$.</p>
 <h4>1. Ko pamti</h4>
 <p>Kondenzator pamti $u$. Kalem pamti $i_L$. Zato je $\sigma=2$.</p>
 <p>Kalem i kondenzator su vezani paralelno, pa je napon na kalemu isto $u$.</p>
 <h4>2. Veza između $i$ i onoga što kolo pamti</h4>
-<p>Izvor daje $u_g$, kondenzator drži $u$. Razlika je na otporniku. Otpornik je $1\,\Omega$, pa je struja jednaka toj razlici:</p>
-$$i=u_g-u$$
+<p>Izvor daje $u_g$, kondenzator drži $u$. Ono što ostane je napon na otporniku:</p>
+$$u_R=u_g-u$$
+<p>Napon još nije struja. Struju iz napona daje Omov zakon, $u_R=R\cdot i$. Podeli sa $R$:</p>
+$$i=\frac{u_R}{R}=\frac{u_g-u}{R}$$
+<p>Ovde je $R=1\,\Omega$, a deliti sa 1 ne menja ništa:</p>
+$$i=\frac{u_g-u}{1}=u_g-u$$
+<div class="idea">Struja nije isto što i razlika napona. Ovde im je samo <b>broj</b> isti, jer je otpornik baš $1\,\Omega$. Da je otpornik $2\,\Omega$, struja bi bila pola te razlike.</div>
 <p>Ovo se zove <b>izlazna jednačina</b>. Ona kaže kako se ono što se traži dobija iz onoga što kolo pamti.</p>
 <h4>3. Dve brzine</h4>
 <p><b>Kondenzator.</b> Treba nam struja koja ga puni, $i_C$. U čvor A ulazi $i$ i tu se deli na dva puta: $i_L$ ide u kalem, a $i_C$ u kondenzator. Zato je:</p>
 $$i_C=i-i_L$$
-<p>Desno sme da ostane samo ono što kolo pamti i izvor. Struja $i$ nije to, pa je zameni izlaznom jednačinom:</p>
+<p>Desno sme da ostane samo ono što kolo pamti i izvor. Struja $i$ nije to, pa je zameni izlaznom jednačinom, $i=u_g-u$:</p>
 $$i_C=u_g-u-i_L$$
-<p>Brzina napona je $i_C$ kroz $C$. Deliti sa $0{,}5$ je isto što i množiti sa 2:</p>
+<p>Brzina napona je $i_C$ kroz $C$. Ovde je $C=0{,}5$, a deliti sa $0{,}5$ je isto što i množiti sa 2:</p>
+$$u'=\frac{i_C}{C}=\frac{u_g-u-i_L}{0{,}5}$$
 $$u'=-2u-2i_L+2u_g$$
-<p><b>Kalem.</b> Napon na njemu je $u$. Brzina struje je taj napon kroz $L=2$:</p>
-$$i_L'=0{,}5\,u$$
+<p><b>Kalem.</b> Napon na njemu je $u$. Brzina struje je taj napon kroz $L$, a ovde je $L=2$:</p>
+$$i_L'=\frac{u}{L}=\frac{u}{2}=0{,}5\,u$$
 <p><b>Matrice.</b> Opet samo prepiši brojeve uz $u$, uz $i_L$ i uz $u_g$:</p>
 $$A=\begin{bmatrix}-2&-2\\0{,}5&0\end{bmatrix}\qquad B=\begin{bmatrix}2\\0\end{bmatrix}$$
 <p>Isto uradi sa izlaznom jednačinom, $i=-1\cdot u+0\cdot i_L+1\cdot u_g$. Tu se matrice zovu $C$ i $D$:</p>
@@ -2164,7 +2177,7 @@ $$u''=-2u'-2i_L'+2u_g'$$
 $$u''=-2u'-u+2u_g'$$
 <p>Sve sa $u$ levo:</p>
 $$u''+2u'+u=2u_g'$$
-<p><b>Drugi potez: pređi na $i$.</b> Iz izlazne jednačine je $u=u_g-i$. Isto važi i za brzine:</p>
+<p><b>Drugi potez: pređi na $i$.</b> Izlazna jednačina je $i=u_g-u$. Okreni je tako da $u$ ostane samo: $u=u_g-i$. Isto važi i za brzine:</p>
 $$u=u_g-i$$
 $$u'=u_g'-i'$$
 $$u''=u_g''-i''$$
@@ -2190,7 +2203,7 @@ $$=s^2+2s+1$$
 <p>Dobije se isto, $u_g''+u_g$ ✓ Formule se uče napamet. One su ova dva poteza, urađena jednom za sva kola.</p>
 <p><b>Početni uslovi.</b> Trebaju nam početak i brzina na početku, ali sada za $i$.</p>
 <p>Početak daje izlazna jednačina. Izvor je u $t=0$ jednak $4e^0=4$:</p>
-$$i(0)=u_g(0)-u(0)=4-0=4$$
+$$i(0)=\frac{u_g(0)-u(0)}{R}=\frac{4-0}{1}=4$$
 <p>To je onih 4 A iz priče. Brzinu daje $i'=u_g'-u'$. Treba nam svaki deo u $t=0$:</p>
 <ul>
 <li>Brzina izvora: iz $4e^{-3t}$ izađe $-3$ napred, pa je $u_g'=-12e^{-3t}$ i $u_g'(0)=-12$.</li>

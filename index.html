@@ -1735,11 +1735,11 @@ $$u'+u=10$$
 <p><b>Rešenje ima dva dela.</b> To su ona dva koja si već video:</p>
 <table>
 <tr><th>Deo</th><th>Šta je</th><th>Ovde</th></tr>
-<tr><td>deo <b>zbog izvora</b></td><td>gde napon na kraju stigne</td><td>$10$</td></tr>
-<tr><td>deo <b>bez izvora</b></td><td>ono što fali, i topi se</td><td>$-6e^{-t}$</td></tr>
+<tr><td><b>partikularno</b></td><td>gde napon na kraju stigne</td><td>$10$</td></tr>
+<tr><td><b>homogeno</b></td><td>ono što fali, i topi se</td><td>$-6e^{-t}$</td></tr>
 </table>
 <p>Postupak ih samo traži jedan po jedan.</p>
-<p><b>Deo bez izvora.</b> Ugasi izvor, to jest desno stavi 0:</p>
+<p><b>Homogeno.</b> Ugasi izvor, to jest desno stavi 0:</p>
 $$u'+u=0$$
 <p>Ovo je $u'=-u$, ono isto topljenje. Rešenje je $e^{-t}$. Još ne znamo koliko ga ima, pa ispred pišemo nepoznat broj $K$:</p>
 $$u_h=K\,e^{-t}$$
@@ -1747,7 +1747,7 @@ $$u_h=K\,e^{-t}$$
 $$s+1=0$$
 $$s=-1$$
 <p>Taj $s$ je broj koji ide uz $t$ u eksponent. Odakle pravilo dolazi, videćeš u Zadatku 4.</p>
-<p><b>Deo zbog izvora.</b> Izvor je stalan broj, pa će i napon na kraju biti stalan broj. Nazovi ga $A$. Stalan broj ima brzinu 0. Stavi to u $u'+u=10$:</p>
+<p><b>Partikularno.</b> Izvor je stalan broj, pa će i napon na kraju biti stalan broj. Nazovi ga $A$. Stalan broj ima brzinu 0. Stavi to u $u'+u=10$:</p>
 $$0+A=10$$
 $$A=10$$
 <p><b>Saberi oba dela:</b></p>
@@ -1762,8 +1762,8 @@ $$K=-6$$
 <tr><th>Šta se traži</th><th>Pišeš</th></tr>
 <tr><td>jednačina stanja</td><td>$u'=10-u$</td></tr>
 <tr><td>RUI i početni uslov</td><td>$u'+u=10$, $u(0)=4$</td></tr>
-<tr><td>homogeno (bez izvora)</td><td>$s+1=0$, $s=-1$, $u_h=Ke^{-t}$</td></tr>
-<tr><td>partikularno (zbog izvora)</td><td>$u_p=A$, $A=10$</td></tr>
+<tr><td>homogeno</td><td>$s+1=0$, $s=-1$, $u_h=Ke^{-t}$</td></tr>
+<tr><td>partikularno</td><td>$u_p=A$, $A=10$</td></tr>
 <tr><td>opšte rešenje</td><td>$u=Ke^{-t}+10$</td></tr>
 <tr><td>konstanta</td><td>$u(0)=4$, pa je $K=-6$</td></tr>
 <tr><td>odziv</td><td>$u(t)=10-6e^{-t}$</td></tr>
@@ -1794,7 +1794,7 @@ $$i'=\frac{u_L}{L}=\frac{u_g-3i}{1}=u_g-3i$$
 <h4>3. Sredi jednačinu</h4>
 <p>Sve sa $i$ levo, izvor desno:</p>
 $$i'+3i=10e^{-2t}$$
-<h4>4. Deo bez izvora</h4>
+<h4>4. Homogeno</h4>
 <p>Ugasi izvor:</p>
 $$i'+3i=0$$
 <p>To je $i'=-3i$. Struja se topi brzinom <b>3 puta</b> većom od sebe. To radi $e^{-3t}$, jer je njena brzina $-3e^{-3t}$:</p>
@@ -1803,7 +1803,7 @@ $$i_h=K\,e^{-3t}$$
 $$s+3=0$$
 $$s=-3$$
 <p>Zapamti ovaj broj. To je <b>navika kola</b>: kad ga ostaviš samog, struja mu se gasi kao $e^{-3t}$.</p>
-<h4>5. Deo zbog izvora</h4>
+<h4>5. Partikularno</h4>
 <p>Izvor se gasi kao $e^{-2t}$ i tera struju da radi isto. Ne znamo samo koliko jako. Zato pišemo isti oblik, sa nepoznatim brojem $A$ ispred:</p>
 $$i_p=A\,e^{-2t}$$
 <p>$A$ nađemo tako što ovo stavimo u jednačinu. Treba nam i brzina. Broj iz eksponenta izađe napred:</p>
@@ -1883,10 +1883,10 @@ $$u_L=u_g-R\cdot i=u_g-1\cdot i$$
 $$i'=\frac{u_L}{L}=\frac{u_g-1\cdot i}{1}=u_g-i$$
 <h4>3. Sredi jednačinu</h4>
 $$i'+i=2\sin t$$
-<h4>4. Deo bez izvora</h4>
+<h4>4. Homogeno</h4>
 <p>Ugasi izvor: $i'+i=0$, to jest $i'=-i$. Opet topljenje kao $e^{-t}$. Pravilom: crtica postaje $s$, a ispred $i$ stoji broj 1, pa je $s+1=0$ i $s=-1$.</p>
 $$i_h=K\,e^{-t}$$
-<h4>5. Deo zbog izvora</h4>
+<h4>5. Partikularno</h4>
 <p>Izvor se ljulja kao $\sin t$, pa će se i struja ljuljati istim ritmom. Ali struja može da <b>kasni</b> za izvorom. Talas koji kasni piše se kao mešavina kosinusa i sinusa:</p>
 $$i_p=A\cos t+B\sin t$$
 <p>Tražimo $A$ i $B$. Treba nam brzina. Kosinus postaje minus sinus, a sinus postaje kosinus:</p>
@@ -1986,7 +1986,7 @@ $$sI-A=\begin{bmatrix}s&-3\\1&s+4\end{bmatrix}$$
 <p>Onda izračunaš determinantu: glavna dijagonala minus sporedna.</p>
 $$s(s+4)-(-3)\cdot1=s^2+4s+3$$
 <p>Brojevi 1, 4, 3 su isti kao u $u''+4u'+3u$ ✓ Jedno $s$ je jedna crtica.</p>
-<h4>4. Deo bez izvora</h4>
+<h4>4. Homogeno</h4>
 <p>Ugasi izvor:</p>
 $$u''+4u'+3u=0$$
 <p>Ovde se više ne vidi odmah koja funkcija ovo radi. Ali znamo da se kola smiruju topljenjem, a topljenje je uvek $e^{st}$ sa nekim brojem $s$. Zato stavimo $u=e^{st}$ i gledamo koji $s$ prolazi.</p>
@@ -2007,7 +2007,7 @@ $$s=\frac{-4\pm\sqrt{16-12}}2=\frac{-4\pm2}2$$
 $$s_1=-1,\qquad s_2=-3$$
 <p>Prolaze oba broja. Kolo ima dve navike, $e^{-t}$ i $e^{-3t}$. Uzimamo obe, svaku sa svojim nepoznatim brojem:</p>
 $$u_h=K_1e^{-t}+K_2e^{-3t}$$
-<h4>5. Deo zbog izvora</h4>
+<h4>5. Partikularno</h4>
 <p>Izvor je stalan, pa napon na kraju bude stalan broj $A$. Stalan broj ima brzinu 0, i brzinu brzine 0. Desno je $3u_g=3\cdot6=18$:</p>
 $$0+0+3A=18$$
 $$A=6$$
@@ -2078,7 +2078,7 @@ $$u''+2u'+5u=5u_g$$
 <p>Izvor je 10 V, pa je desno $5\cdot10=50$:</p>
 $$u''+2u'+5u=50$$
 <p>Početni uslovi: napon kreće od $u(0)=0$, a brzina na početku je $u'(0)=5\cdot i(0)=0$.</p>
-<h4>4. Deo bez izvora</h4>
+<h4>4. Homogeno</h4>
 <p>Pravilo sa $s$: dve crtice daju $s^2$, jedna daje $s$, a od $5u$ ostane 5.</p>
 $$s^2+2s+5=0$$
 $$s=\frac{-2\pm\sqrt{4-20}}2=\frac{-2\pm\sqrt{-16}}2$$
@@ -2093,7 +2093,7 @@ $$s=\frac{-2\pm4j}2=-1\pm2j$$
 </table>
 $$u_h=e^{-t}(K_1\cos2t+K_2\sin2t)$$
 <p>To je talas koji se gasi. Kosinus i sinus idu oba, svaki sa svojim brojem, kao u Zadatku 3.</p>
-<h4>5. Deo zbog izvora</h4>
+<h4>5. Partikularno</h4>
 <p>Izvor je stalan, pa probamo stalan broj $A$. Obe brzine su mu 0:</p>
 $$5A=50$$
 $$A=10$$
@@ -2215,12 +2215,12 @@ $$i'(0)=-12-8=-20$$
 $$u_g''=4\cdot9\,e^{-3t}=36e^{-3t}$$
 $$i''+2i'+i=36e^{-3t}+4e^{-3t}$$
 $$i''+2i'+i=40e^{-3t}$$
-<h4>6. Deo bez izvora</h4>
+<h4>6. Homogeno</h4>
 $$s^2+2s+1=0$$
 <p>Ovo je $(s+1)^2=0$, pa su oba rešenja ista: $s=-1$. Kolo ima dve iste navike.</p>
 <p>Kad bi napisao $K_1e^{-t}+K_2e^{-t}$, to bi bilo samo $(K_1+K_2)e^{-t}$, jedan broj puta $e^{-t}$. A trebaju nam dva različita dela, da podesimo dva podatka o početku. Zato se drugom doda $t$:</p>
 $$i_h=K_1e^{-t}+K_2\,t\,e^{-t}$$
-<h4>7. Deo zbog izvora</h4>
+<h4>7. Partikularno</h4>
 <p>Izvor se gasi kao $e^{-3t}$. Navika kola je $e^{-t}$. Nisu isti, pa nema rezonancije i probamo isti oblik kao izvor:</p>
 $$i_p=A\,e^{-3t}$$
 $$i_p'=-3A\,e^{-3t}$$
@@ -2331,12 +2331,12 @@ $$\qquad+\,U\omega\,e^{-t/T}\cos\omega t$$
 $$v_i'=\frac UT\,e^{-t/T}(\cos\omega t-\sin\omega t)$$
 <p>U RUI desno stoji <b>minus</b> $v_i'$, pa se znaci u zagradi okrenu:</p>
 $$v_o'+\frac1Tv_o=\frac UT\,e^{-t/T}(\sin\omega t-\cos\omega t)$$
-<h4>7. Deo bez izvora</h4>
+<h4>7. Homogeno</h4>
 <p>Crtica postaje $s$, a od $\frac1Tv_o$ ostane $\frac1T$:</p>
 $$s+\frac1T=0$$
 $$s=-\frac1T$$
 $$v_h=K\,e^{-t/T}$$
-<h4>8. Deo zbog izvora</h4>
+<h4>8. Partikularno</h4>
 <p>Desno je talas koji se gasi: $e^{-t/T}$ puta sinus i kosinus. Probamo isti oblik, sa dva nepoznata broja. Slova $A$ i $B$ su zauzeta za matrice, pa ih zovemo $E$ i $F$:</p>
 $$v_p=e^{-t/T}(E\cos\omega t+F\sin\omega t)$$
 <p>Da li je ovo rezonancija? Nije. Navika kola je čisto topljenje $e^{-t/T}$, bez talasa. Desno je topljenje <b>sa</b> talasom. To nije isto, pa ne dodajemo $t$.</p>
@@ -2381,8 +2381,8 @@ $$K=U$$
 </details>
 </div>
 
-<div class="card"><h3><span id="sablon"></span>Šablon za deo zbog izvora (partikularno)</h3>
-<p>Deo zbog izvora se uvek traži na isti način, u 4 koraka. Menja se samo prvi korak: šta napišeš kao pokušaj.</p>
+<div class="card"><h3><span id="sablon"></span>Šablon za partikularno</h3>
+<p>Partikularno se uvek traži na isti način, u 4 koraka. Menja se samo prvi korak: šta napišeš kao pokušaj.</p>
 <table>
 <tr><th>Korak</th><th>Šta radiš</th></tr>
 <tr><td><b>1. Pokušaj</b></td><td>Pogledaj kako izgleda izvor i napiši isto to, sa nepoznatim brojem $A$ ispred.</td></tr>
@@ -2398,7 +2398,7 @@ $$K=U$$
 <tr><td>$\sin t$ ili $\cos t$</td><td>$A\cos t+B\sin t$</td></tr>
 </table>
 <p>Kod sinusa pišeš oba, i $\cos t$ i $\sin t$, jer je brzina sinusa kosinus, pa se kosinus pojavi čim uradiš korak 2.</p>
-<div class="warn">Ako pokušaj ispadne isti kao deo bez izvora (isto $e$ sa istim brojem u eksponentu), dodaj mu $t$.</div>
+<div class="warn">Ako pokušaj ispadne isti kao homogeno (isto $e$ sa istim brojem u eksponentu), dodaj mu $t$.</div>
 <h4>Isti šablon na Zadatku 1</h4>
 <p>Jednačina je $u'+u=10$.</p>
 <table>
@@ -2427,10 +2427,10 @@ $$K=U$$
 <tr><td>4. Uporedi</td><td>uz $\sin t$: $-A+B=2$. Uz $\cos t$: $A+B=0$, jer desno nema kosinusa. Odatle $A=-1$, $B=1$</td></tr>
 </table>
 <h4>Izuzetak na Zadatku 2 b)</h4>
-<p>Jednačina je $i'+3i=10e^{-3t}$. Deo bez izvora je $Ke^{-3t}$.</p>
+<p>Jednačina je $i'+3i=10e^{-3t}$. Homogeno je $Ke^{-3t}$.</p>
 <table>
 <tr><th>Korak</th><th>Pišeš</th></tr>
-<tr><td>1. Pokušaj</td><td>bio bi $A\,e^{-3t}$, ali to je isto kao deo bez izvora. Zato dodaješ $t$: $i_p=A\,t\,e^{-3t}$</td></tr>
+<tr><td>1. Pokušaj</td><td>bio bi $A\,e^{-3t}$, ali to je isto kao homogeno. Zato dodaješ $t$: $i_p=A\,t\,e^{-3t}$</td></tr>
 <tr><td>2. Brzina</td><td>$i_p'=A\,e^{-3t}-3A\,t\,e^{-3t}$, po pravilu za proizvod $t$ puta $e^{-3t}$</td></tr>
 <tr><td>3. Ubaci</td><td>$A\,e^{-3t}-3A\,t\,e^{-3t}+3A\,t\,e^{-3t}=10\,e^{-3t}$</td></tr>
 <tr><td>4. Uporedi</td><td>članovi sa $t$ se ponište, ostaje $A=10$</td></tr>
@@ -2443,8 +2443,8 @@ $$K=U$$
 <tr><td>1. Ko pamti</td><td>Prebroj kondenzatore i kalemove. Ne broj one kojima izvor određuje napon ili struju.</td></tr>
 <tr><td>2. Brzine</td><td>Kondenzator: $u'$ je struja koja ga puni, kroz $C$. Kalem: $i'$ je napon na njemu, kroz $L$.</td></tr>
 <tr><td>3. Jedna jednačina</td><td>Izbaci sve osim onoga što se traži. Levo ono što se traži, desno izvor.</td></tr>
-<tr><td>4. Deo bez izvora</td><td>Svaka crtica postaje $s$. Reši i stavi $s$ u eksponent.</td></tr>
-<tr><td>5. Deo zbog izvora</td><td>Probaj isti oblik kao izvor. Ako se poklopi sa korakom 4, dodaj $t$.</td></tr>
+<tr><td>4. Homogeno</td><td>Svaka crtica postaje $s$. Reši i stavi $s$ u eksponent.</td></tr>
+<tr><td>5. Partikularno</td><td>Probaj isti oblik kao izvor. Ako se poklopi sa korakom 4, dodaj $t$.</td></tr>
 <tr><td>6. Početak</td><td>Saberi oba dela, stavi $t=0$ i nađi $K$.</td></tr>
 <tr><td>7. Provera</td><td>Početak i kraj moraju da se slože sa pričom.</td></tr>
 </table>
@@ -2800,7 +2800,7 @@ $$\boxed{\dot i_R+\frac1{RC}i_R=\frac1{RC}i_g,\quad i_R(0_-)=\frac{u_C(0_-)}R}$$
 </table>
 </details>
 
-<details open><summary>Deo bez izvora</summary>
+<details open><summary>Homogeno</summary>
 <p>svaka crtica postaje $s$, pa nađi $s$</p>
 <table>
 <tr><td>jedan koren</td><td>$K\,e^{s_1t}$</td></tr>
@@ -2811,12 +2811,12 @@ $$\boxed{\dot i_R+\frac1{RC}i_R=\frac1{RC}i_g,\quad i_R(0_-)=\frac{u_C(0_-)}R}$$
 <p>$e^{\alpha t}(K_1\cos\beta t+K_2\sin\beta t)$</p>
 </details>
 
-<details open><summary>Deo zbog izvora (pokušaj)</summary>
+<details open><summary>Partikularno (pokušaj)</summary>
 <table>
 <tr><td>broj</td><td>$A$</td></tr>
 <tr><td>$e^{-2t}$</td><td>$A\,e^{-2t}$</td></tr>
 <tr><td>$\sin t$ ili $\cos t$</td><td>$A\cos t+B\sin t$</td></tr>
-<tr><td>isti kao deo bez izvora</td><td>dodaj $t$</td></tr>
+<tr><td>isti kao homogeno</td><td>dodaj $t$</td></tr>
 </table>
 <p>pokušaj → brzina → ubaci → uporedi</p>
 <p><a href="#sablon" onclick="if(!window.matchMedia('(min-width:1000px)').matches)fx(0)">ceo šablon sa primerima</a></p>

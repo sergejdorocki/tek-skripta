@@ -85,6 +85,7 @@ details .rez,.ex .rez{margin:10px 0 4px}
 .fx td,.fx th{padding:1px 6px;vertical-align:middle}
 .fx td:first-child{width:42%}
 .fx .katex{font-size:1em}
+.fx a{color:var(--tx);text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .fx button,.fxb{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:6px;font:inherit;cursor:pointer}
 .fx button{padding:0 8px;font-size:14px;font-weight:600}
 .fxb{position:fixed;right:12px;bottom:12px;z-index:29;padding:6px 14px;font-size:15px;font-weight:700;border:2px solid var(--tx);display:none}
@@ -2367,6 +2368,62 @@ $$K=U$$
 </details>
 </div>
 
+<div class="card"><h3><span id="sablon"></span>Šablon za deo zbog izvora (partikularno)</h3>
+<p>Deo zbog izvora se uvek traži na isti način, u 4 koraka. Menja se samo prvi korak: šta napišeš kao pokušaj.</p>
+<table>
+<tr><th>Korak</th><th>Šta radiš</th></tr>
+<tr><td><b>1. Pokušaj</b></td><td>Pogledaj kako izgleda izvor i napiši isto to, sa nepoznatim brojem $A$ ispred.</td></tr>
+<tr><td><b>2. Brzina</b></td><td>Nađi brzinu (izvod) tog pokušaja.</td></tr>
+<tr><td><b>3. Ubaci</b></td><td>Stavi pokušaj i njegovu brzinu u levu stranu jednačine.</td></tr>
+<tr><td><b>4. Uporedi</b></td><td>Levo i desno mora biti isto, pa iz toga izađe $A$.</td></tr>
+</table>
+<h4>Šta pišeš kao pokušaj</h4>
+<table>
+<tr><th>Izvor izgleda kao</th><th>Pokušaj</th></tr>
+<tr><td>broj, npr. $10$</td><td>$A$</td></tr>
+<tr><td>$e^{-2t}$</td><td>$A\,e^{-2t}$</td></tr>
+<tr><td>$\sin t$ ili $\cos t$</td><td>$A\cos t+B\sin t$</td></tr>
+</table>
+<p>Kod sinusa pišeš oba, i $\cos t$ i $\sin t$, jer je brzina sinusa kosinus, pa se kosinus pojavi čim uradiš korak 2.</p>
+<div class="warn">Ako pokušaj ispadne isti kao deo bez izvora (isto $e$ sa istim brojem u eksponentu), dodaj mu $t$.</div>
+<h4>Isti šablon na Zadatku 1</h4>
+<p>Jednačina je $u'+u=10$.</p>
+<table>
+<tr><th>Korak</th><th>Pišeš</th></tr>
+<tr><td>1. Pokušaj</td><td>$u_p=A$</td></tr>
+<tr><td>2. Brzina</td><td>$u_p'=0$, jer se broj ne menja</td></tr>
+<tr><td>3. Ubaci</td><td>$0+A=10$</td></tr>
+<tr><td>4. Uporedi</td><td>$A=10$</td></tr>
+</table>
+<h4>Isti šablon na Zadatku 2 a)</h4>
+<p>Jednačina je $i'+3i=10e^{-2t}$.</p>
+<table>
+<tr><th>Korak</th><th>Pišeš</th></tr>
+<tr><td>1. Pokušaj</td><td>$i_p=A\,e^{-2t}$</td></tr>
+<tr><td>2. Brzina</td><td>$i_p'=-2A\,e^{-2t}$</td></tr>
+<tr><td>3. Ubaci</td><td>$-2A\,e^{-2t}+3A\,e^{-2t}=10\,e^{-2t}$</td></tr>
+<tr><td>4. Uporedi</td><td>svuda stoji isto $e^{-2t}$, pa ostaje $-2A+3A=10$, znači $A=10$</td></tr>
+</table>
+<h4>Isti šablon na Zadatku 3</h4>
+<p>Jednačina je $i'+i=2\sin t$.</p>
+<table>
+<tr><th>Korak</th><th>Pišeš</th></tr>
+<tr><td>1. Pokušaj</td><td>$i_p=A\cos t+B\sin t$</td></tr>
+<tr><td>2. Brzina</td><td>$i_p'=-A\sin t+B\cos t$</td></tr>
+<tr><td>3. Ubaci</td><td>$-A\sin t+B\cos t+A\cos t+B\sin t=2\sin t$</td></tr>
+<tr><td>4. Uporedi</td><td>uz $\sin t$: $-A+B=2$. Uz $\cos t$: $A+B=0$, jer desno nema kosinusa. Odatle $A=-1$, $B=1$</td></tr>
+</table>
+<h4>Izuzetak na Zadatku 2 b)</h4>
+<p>Jednačina je $i'+3i=10e^{-3t}$. Deo bez izvora je $Ke^{-3t}$.</p>
+<table>
+<tr><th>Korak</th><th>Pišeš</th></tr>
+<tr><td>1. Pokušaj</td><td>bio bi $A\,e^{-3t}$, ali to je isto kao deo bez izvora. Zato dodaješ $t$: $i_p=A\,t\,e^{-3t}$</td></tr>
+<tr><td>2. Brzina</td><td>$i_p'=A\,e^{-3t}-3A\,t\,e^{-3t}$, po pravilu za proizvod $t$ puta $e^{-3t}$</td></tr>
+<tr><td>3. Ubaci</td><td>$A\,e^{-3t}-3A\,t\,e^{-3t}+3A\,t\,e^{-3t}=10\,e^{-3t}$</td></tr>
+<tr><td>4. Uporedi</td><td>članovi sa $t$ se ponište, ostaje $A=10$</td></tr>
+</table>
+</div>
+
 <div class="card"><h3>Ceo postupak na jednom mestu</h3>
 <table>
 <tr><th>Korak</th><th>Šta radiš</th></tr>
@@ -2749,6 +2806,7 @@ $$\boxed{\dot i_R+\frac1{RC}i_R=\frac1{RC}i_g,\quad i_R(0_-)=\frac{u_C(0_-)}R}$$
 <tr><td>isti kao deo bez izvora</td><td>dodaj $t$</td></tr>
 </table>
 <p>pokušaj → brzina → ubaci → uporedi</p>
+<p><a href="#sablon" onclick="if(!window.matchMedia('(min-width:1000px)').matches)fx(0)">ceo šablon sa primerima</a></p>
 </details>
 
 <details open><summary>Na kraju</summary>

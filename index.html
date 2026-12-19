@@ -119,7 +119,7 @@ details .rez,.ex .rez{margin:10px 0 4px}
 </svg>
 <div class="top">
 <nav>
-<b>Start:</b><a href="#kako">Kako izgleda K1</a><a href="#pod">Podsetnici</a>
+<b>Start:</b><a href="#kako">Kako izgleda K1</a><a href="#skr">Skraćenice</a><a href="#pod">Podsetnici</a>
 <b>Šabloni:</b><a href="#sz1">Z1</a><a href="#sz2">Z2</a>
 <b>Teorija:</b><a href="#top">Topologija</a><a href="#kz">Kirhof</a><a href="#graf">Stablo, konture</a><a href="#rel">Rez. elementi</a><a href="#mat">Matrice</a><a href="#forme">Forme r g h k a b</a><a href="#nulor">Nulor, izvori</a><a href="#rec">Recipročnost</a><a href="#pas">Pasivnost</a><a href="#jed">Jedinstvenost</a>
 <b>Zadatak 1:</b><a href="#tablo">Tablo</a><a href="#ig">Strujni/naponski graf</a><a href="#z1v">Zadaci od lakšeg</a><a href="#z1p">Primeri Z1</a><a href="#pwl">Diode, radna prava</a>
@@ -152,6 +152,54 @@ details .rez,.ex .rez{margin:10px 0 4px}
 </table>
 <div class="idea"><b>Najvažnije da znaš:</b> Zadatak 2 je skoro uvek isti recept u 4 koraka (<a href="#js">JS</a> → <a href="#kh">RUI</a> → <a href="#rui">homogeno + partikularno</a> → konstante iz PU). Ako naučiš recept, rešiš ga i kad je kolo drugačije. Zadatak 1 je takođe recept: <a href="#ig">sažmi / otvori grane</a> → napiši SKZ i NKZ → reši.</div>
 <p><b>Redosled učenja:</b> 1) Podsetnici (10 min) → 2) Teorija (topologija, elementi) → 3) Zadatak 1 → 4) Zadatak 2 → 5) Teorijska pitanja napamet → 6) Vežba → 7) Bubalica uoči kolokvijuma.</p>
+</div>
+
+<h2 id="skr">Skraćenice: šta koja znači</h2>
+<div class="card">
+<h4>Jednačine (Zadatak 1)</h4>
+<table>
+<tr><th style="width:16%">Skraćenica</th><th style="width:36%">Puno ime</th><th>Šta je to</th></tr>
+<tr><td><b>SKZ</b></td><td>strujni Kirhofov zakon</td><td>zbir struja u čvoru je nula: $\sum i=0$</td></tr>
+<tr><td><b>NKZ</b></td><td>naponski Kirhofov zakon</td><td>zbir napona u krugu je nula: $\sum u=0$</td></tr>
+<tr><td><b>KR</b></td><td>konstitutivna relacija</td><td>zakon samog elementa, npr. $u=R\,i$</td></tr>
+<tr><td><b>PO</b></td><td>primitivni objekat</td><td>deo kola sa krajevima koji su unutra povezani, npr. otpornik</td></tr>
+</table>
+<h4>Jednačine (Zadatak 2)</h4>
+<table>
+<tr><th style="width:16%">Skraćenica</th><th style="width:36%">Puno ime</th><th>Šta je to</th></tr>
+<tr><td><b>JS</b></td><td>jednačine stanja</td><td>brzine $u_C'$ i $i_L'$ preko $u_C$, $i_L$ i izvora: $x'=A\,x+B\,w$</td></tr>
+<tr><td><b>IJ</b></td><td>izlazna jednačina</td><td>ono što se traži, preko $u_C$, $i_L$ i izvora: $y=C\,x+D\,w$</td></tr>
+<tr><td><b>RUI</b></td><td>relacija ulaz-izlaz</td><td>jedna jednačina u kojoj su samo izlaz i izvor, npr. $y'+3y=6w$</td></tr>
+<tr><td><b>PU</b></td><td>početni uslovi</td><td>vrednosti na početku, npr. $u_C(0_-)=4\,$V</td></tr>
+<tr><td><b>K-H</b></td><td>Kejli-Hamiltonova teorema</td><td>način da iz JS i IJ dobiješ RUI (<a href="#kh">5.4</a>)</td></tr>
+</table>
+<h4>Degeneracije</h4>
+<table>
+<tr><th style="width:16%">Skraćenica</th><th style="width:36%">Puno ime</th><th>Šta je to</th></tr>
+<tr><td><b>CE</b></td><td>krug od kondenzatora i naponskih izvora</td><td>izvor određuje napon kondenzatora, pa je red manji za 1</td></tr>
+<tr><td><b>LJ</b></td><td>kalem na red sa strujnim izvorom</td><td>izvor određuje struju kalema, pa je red manji za 1</td></tr>
+</table>
+<h4>Elementi</h4>
+<p>Kod kontrolisanih izvora prva dva slova kažu <b>šta kontroliše</b>, a druga dva <b>kakav je izvor</b>.</p>
+<table>
+<tr><th style="width:16%">Skraćenica</th><th style="width:36%">Puno ime</th><th>Šta je to</th></tr>
+<tr><td><b>NKNI</b></td><td>naponom kontrolisan naponski izvor</td><td>$u_2=\mu\,u_1$</td></tr>
+<tr><td><b>NKSI</b></td><td>naponom kontrolisan strujni izvor</td><td>$i_2=g\,u_1$</td></tr>
+<tr><td><b>SKNI</b></td><td>strujom kontrolisan naponski izvor</td><td>$u_2=r\,i_1$</td></tr>
+<tr><td><b>SKSI</b></td><td>strujom kontrolisan strujni izvor</td><td>$i_2=\gamma\,i_1$</td></tr>
+<tr><td><b>OP</b></td><td>operacioni pojačavač</td><td>u zadatku ga menjaš nulorom (nulator na ulazu, norator na izlazu)</td></tr>
+<tr><td><b>NIC</b></td><td>negativni impedansni konvertor</td><td>$u_1=k\,u_2,\ i_2=k\,i_1$</td></tr>
+<tr><td><b>NIV</b></td><td>negativni impedansni invertor</td><td>$u_1=r\,i_2,\ u_2=r\,i_1$</td></tr>
+<tr><td><b>MOSFET</b></td><td>vrsta tranzistora</td><td>u zadatku ga menjaš sa NKSI</td></tr>
+</table>
+<h4>Ostalo</h4>
+<table>
+<tr><th style="width:16%">Skraćenica</th><th style="width:36%">Puno ime</th><th>Šta je to</th></tr>
+<tr><td><b>RC, LC, RLC</b></td><td>kolo sa tim elementima</td><td>$R$ otpornik, $L$ kalem, $C$ kondenzator</td></tr>
+<tr><td><b>LVN</b></td><td>linearno, vremenski nepromenljivo</td><td>vrednosti elemenata su brojevi koji se ne menjaju tokom vremena</td></tr>
+<tr><td><b>K1, TEK1</b></td><td>1. kolokvijum</td><td>gradivo ove skripte</td></tr>
+<tr><td><b>T1, Z1</b></td><td>teorijsko pitanje 1, zadatak 1</td><td>redni broj na ispitu</td></tr>
+</table>
 </div>
 
 <p class="part">Deo 1 — Podsetnici (stvari koje već znaš, samo da se osveže)</p>

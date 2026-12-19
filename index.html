@@ -8,7 +8,7 @@
 :root{--bg:#121212;--card:#1c1c1c;--line:#4a4a4a;--tx:#f4f4f4;--mu:#cfcfcf;--hl:#ffffff;--fill:rgba(255,255,255,.16);--fill2:rgba(255,255,255,.07)}
 body.light{--bg:#ffffff;--card:#ffffff;--line:#9a9a9a;--tx:#111111;--mu:#333333;--hl:#000000;--fill:rgba(0,0,0,.14);--fill2:rgba(0,0,0,.05)}
 *{box-sizing:border-box}
-html{scroll-padding-top:110px}
+html{scroll-padding-top:235px}
 body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:920px;margin:0 auto;padding:20px 18px 140px}
 h1{font-size:30px;margin:0 0 6px}
@@ -120,6 +120,7 @@ details .rez,.ex .rez{margin:10px 0 4px}
 <div class="top">
 <nav>
 <b>Start:</b><a href="#kako">Kako izgleda K1</a><a href="#pod">Podsetnici</a>
+<b>Šabloni:</b><a href="#sz1">Z1</a><a href="#sz2">Z2</a>
 <b>Teorija:</b><a href="#top">Topologija</a><a href="#kz">Kirhof</a><a href="#graf">Stablo, konture</a><a href="#rel">Rez. elementi</a><a href="#mat">Matrice</a><a href="#forme">Forme r g h k a b</a><a href="#nulor">Nulor, izvori</a><a href="#rec">Recipročnost</a><a href="#pas">Pasivnost</a><a href="#jed">Jedinstvenost</a>
 <b>Zadatak 1:</b><a href="#tablo">Tablo</a><a href="#ig">Strujni/naponski graf</a><a href="#z1v">Zadaci od lakšeg</a><a href="#z1p">Primeri Z1</a><a href="#pwl">Diode, radna prava</a>
 <b>Zadatak 2:</b><a href="#lc">L i C</a><a href="#deg">Degeneracije</a><a href="#js">Jednačine stanja</a><a href="#kh">Kejli-Hamilton</a><a href="#rui">Rešavanje RUI</a><a href="#ht">h(t)</a><a href="#z2v">Zadaci od lakšeg</a><a href="#z2p">Primeri Z2</a>
@@ -1381,7 +1382,7 @@ $$12\ge\big(1+(r+1)\big)^2=(r+2)^2$$
 </div>
 
 <div class="card">
-<h3>Primer A — sorsni sledilac sa MOSFET-om <span class="tag">ispit okt. 2009</span></h3>
+<h3 id="prA">Primer A — sorsni sledilac sa MOSFET-om <span class="tag">ispit okt. 2009</span></h3>
 <div class="zad">U dvopristupnoj mreži poznato je $0\lt V_{DD},R_L,g_m\lt\infty$. a) Nacrtajte strujni i naponski graf, nakon što MOSFET zamenite sa NKSI ($g_m v_{gs}$ između D i S, a G–S otvoreno sa naponom $v_{gs}$); b) postavite redukovani tablo za $v_O$; c) $v_O/v_I=?$</div>
 <div class="skc hand pan p1"><div><svg viewBox="0 0 360 275"><g filter="url(#hand)"><path class="w" d="M40,130V100H110M40,190V250H310M195,40V30H310V130M310,190V250M195,160V180H250M195,240V250"/><path class="w" d="M100,100H138M138,76V124M150,68V132M150,76H195V40M150,124H195V160"/><path class="ar" d="M154,124H188"/><use href="#sV" transform="translate(40,190) rotate(-90)"/><use href="#sV" transform="translate(310,190) rotate(-90)"/><use href="#sR" transform="translate(195,180) rotate(90)"/><circle class="dot" cx="195" cy="180" r="4"/><circle class="dot" cx="195" cy="250" r="4"/><circle class="nod" cx="250" cy="180" r="5"/><circle class="nod" cx="250" cy="250" r="5"/></g><text x="16" y="124" text-anchor="middle">v_I</text><text x="98" y="88" text-anchor="middle">G</text><text x="214" y="60" text-anchor="middle">D</text><text x="214" y="152" text-anchor="middle">S</text><text x="178" y="216" text-anchor="end">R_L</text><text x="334" y="124" text-anchor="middle">V_DD</text><text x="262" y="220" text-anchor="middle">v_O</text></svg><p class="cap"><b>Polazno kolo:</b> izvor $v_I$ je na G, $V_{DD}$ na D, a otpornik $R_L$ između S i mase. Izlaz $v_O$ je napon na $R_L$.</p></div></div>
 <p>„Sorsni sledilac” je samo ime ovog kola: izlaz je na sorsu (S) i prati ulaz. MOSFET zamenimo kao gore i dobijemo:</p>
@@ -1416,7 +1417,7 @@ $$12\ge\big(1+(r+1)\big)^2=(r+2)^2$$
 </div>
 
 <div class="card">
-<h3>Primer B — r-forma jednopristupa sa SKSI <span class="tag">ispit jan/2 2016, Z1</span></h3>
+<h3 id="prB">Primer B — r-forma jednopristupa sa SKSI <span class="tag">ispit jan/2 2016, Z1</span></h3>
 <div class="zad">Odrediti r-formu KR afinog jednopristupnog rezistivnog elementa sa slike, u odnosu na krajeve $a$ i $b$, preko redukovanog tabloa (strujni i naponski graf).</div>
 <div class="skc hand"><svg viewBox="0 0 520 230"><g filter="url(#hand)">
 <path class="w" d="M50,50H120M50,200H470"/>
@@ -1446,7 +1447,7 @@ $$i=\frac{u-24}{2}+4\cdot\frac u8+4=\frac u2-12+\frac u2+4=u-8$$
 </div>
 
 <div class="card">
-<h3>Primer C — mreža sa dva nulora: KR u a-formi i pasivnost <span class="tag">ispit jan/1 2017, Z2</span></h3>
+<h3 id="prC">Primer C — mreža sa dva nulora: KR u a-formi i pasivnost <span class="tag">ispit jan/1 2017, Z2</span></h3>
 <div class="zad">Poznato je $0\lt R_2,R_3,R_4,R_5\lt\infty$. Odredite: a) dimenzije maksimalnog tabloa; b) graf, strujni i naponski graf; c) minimalni tablo za KR u a-formi; d) KR u a-formi; e) potrebne i dovoljne uslove pasivnosti.</div>
 <div class="skc hand"><svg viewBox="0 0 580 270"><g filter="url(#hand)">
 <path class="w" d="M30,130H60M500,130H530M30,240H530"/>
@@ -1484,7 +1485,7 @@ $$u_a=u_b,\qquad R_2i_2+R_3i_3=0,\qquad R_4i_4-R_5i_5=0$$
 </div>
 
 <div class="card">
-<h3>Primer D — dva OP, kontrolisani izvori, uslov $gr\neq1$ <span class="tag">I kolokvijum 16.12.2007, Z1</span></h3>
+<h3 id="prD">Primer D — dva OP, kontrolisani izvori, uslov $gr\neq1$ <span class="tag">I kolokvijum 16.12.2007, Z1</span></h3>
 <div class="zad">U rezistivnom kolu poznato je $0\lt g,r,R,R_1,G_2,U\lt\infty$, $gr\neq1$, $u_g=U$. Odrediti a) redukovani tablo za napon $u$ (strujni i naponski graf); b) $u=?$</div>
 <div class="skc hand pan p1"><div><svg viewBox="0 0 490 360"><g filter="url(#hand)"><path class="w" d="M110,90V40H225M285,40H430V90M50,90H140M200,90H270M330,90H430M50,90V175M50,235V320H430M110,90V105M110,165V220M110,280V320M110,180H140M200,180H255M315,180H340M230,180V140H255M315,140H340V180M230,180V220M230,280V320M340,180V220M340,280V320M430,90V175M430,235V320"/><use href="#sR" transform="translate(225,40) rotate(0)"/><use href="#sR" transform="translate(140,90) rotate(0)"/><use href="#sDJ" transform="translate(270,90) rotate(0)"/><use href="#sR" transform="translate(50,175) rotate(90)"/><use href="#sO" transform="translate(110,105) rotate(90)"/><use href="#sV" transform="translate(110,280) rotate(-90)"/><use href="#sR" transform="translate(140,180) rotate(0)"/><use href="#sDV" transform="translate(315,180) rotate(180)"/><use href="#sR" transform="translate(255,140) rotate(0)"/><use href="#sO" transform="translate(230,220) rotate(90)"/><use href="#sN" transform="translate(340,220) rotate(90)"/><use href="#sN" transform="translate(430,175) rotate(90)"/><path class="ds" d="M340,180L430,90"/><circle class="dot" cx="110" cy="90" r="4"/><circle class="dot" cx="240" cy="90" r="4"/><circle class="dot" cx="430" cy="90" r="4"/><circle class="dot" cx="110" cy="180" r="4"/><circle class="dot" cx="230" cy="180" r="4"/><circle class="dot" cx="340" cy="180" r="4"/><circle class="dot" cx="110" cy="320" r="4"/><circle class="dot" cx="230" cy="320" r="4"/><circle class="dot" cx="340" cy="320" r="4"/><path class="ar" d="M130,28H170"/><path class="ar" d="M112,78H138"/><path class="ar" d="M34,115V155"/><path class="ar" d="M112,168H138"/></g><text x="98" y="82" text-anchor="middle">A</text><text x="240" y="78" text-anchor="middle">B</text><text x="444" y="82" text-anchor="start">C</text><text x="98" y="186" text-anchor="end">D</text><text x="218" y="172" text-anchor="end">E</text><text x="352" y="196" text-anchor="start">F</text><text x="230" y="344" text-anchor="middle">0</text><text x="150" y="20" text-anchor="middle">i₄</text><text x="255" y="26" text-anchor="middle">R</text><text x="125" y="68" text-anchor="middle">i₁</text><text x="170" y="118" text-anchor="middle">R₁</text><text x="300" y="72" text-anchor="middle">g·u₂</text><text x="22" y="140" text-anchor="middle">i₃</text><text x="32" y="212" text-anchor="end">R</text><text x="130" y="140" text-anchor="start">O₁</text><text x="134" y="256" text-anchor="start">u_g</text><text x="125" y="160" text-anchor="middle">i₅</text><text x="170" y="208" text-anchor="middle">R</text><text x="285" y="128" text-anchor="middle">G₂ (u₂)</text><text x="285" y="214" text-anchor="middle">r·i₁</text><text x="250" y="256" text-anchor="start">O₂</text><text x="362" y="256" text-anchor="start">N₂</text><text x="452" y="210" text-anchor="start">N₁</text><text x="402" y="150" text-anchor="start">u = ?</text></svg><p class="cap">Kolo sa lista. $O$ su nulatori, $N$ noratori. Napon $u$ je od F do C (plus kod C), a $u_2$ ima plus kod E.</p></div></div>
 <div class="skc hand pan p1"><div><svg viewBox="0 0 560 385"><g filter="url(#hand)"><path class="w" marker-mid="url(#arr)" d="M130,100 Q215,45 300,45 Q385,45 470,100"/><path class="w" marker-mid="url(#arr)" d="M130,100 Q172,100 215,100 Q258,100 300,100"/><path class="w" marker-mid="url(#arr)" d="M300,100 Q342,100 385,100 Q428,100 470,100"/><path class="w" d="M130,100 Q130,126 130,152 Q130,179 130,205"/><path class="w" marker-mid="url(#arr)" d="M130,100 Q47,201 71,259 Q95,316 225,330"/><path class="th" d="M225,330 Q201,299 178,268 Q154,236 130,205"/><path class="w" marker-mid="url(#arr)" d="M130,205 Q161,205 192,205 Q224,205 255,205"/><path class="w" d="M255,205 Q252,237 245,269 Q237,300 225,330"/><path class="th" d="M255,205 Q289,205 322,205 Q356,205 390,205"/><path class="w" marker-mid="url(#arr)" d="M255,205 Q289,165 322,165 Q356,165 390,205"/><path class="th" d="M390,205 Q355,244 314,275 Q272,307 225,330"/><path class="th" d="M470,100 Q460,212 399,270 Q338,327 225,330"/><path class="ds" d="M390,205 Q410,179 430,152 Q450,126 470,100"/><circle class="nod" cx="130" cy="100" r="8"/><circle class="dot" cx="130" cy="100" r="3"/><circle class="nod" cx="300" cy="100" r="8"/><circle class="dot" cx="300" cy="100" r="3"/><circle class="nod" cx="470" cy="100" r="8"/><circle class="dot" cx="470" cy="100" r="3"/><circle class="nod" cx="130" cy="205" r="8"/><circle class="dot" cx="130" cy="205" r="3"/><circle class="nod" cx="255" cy="205" r="8"/><circle class="dot" cx="255" cy="205" r="3"/><circle class="nod" cx="390" cy="205" r="8"/><circle class="dot" cx="390" cy="205" r="3"/><circle class="nod" cx="225" cy="330" r="8"/><circle class="dot" cx="225" cy="330" r="3"/><circle class="dot" cx="225" cy="330" r="10"/><circle class="dot" cx="130" cy="205" r="10"/><circle class="dot" cx="255" cy="205" r="10"/><circle class="dot" cx="390" cy="205" r="10"/><circle class="dot" cx="390" cy="205" r="10"/><circle class="dot" cx="225" cy="330" r="10"/><circle class="dot" cx="470" cy="100" r="10"/><circle class="dot" cx="225" cy="330" r="10"/></g><text x="300" y="34" text-anchor="middle" font-style="italic">R (i₄)</text><text x="215" y="76" text-anchor="middle" font-style="italic">R₁ (i₁)</text><text x="385" y="76" text-anchor="middle" font-style="italic">g·u₂</text><text x="138" y="158" text-anchor="start" font-style="italic">O₁</text><text x="56" y="270" text-anchor="end" font-style="italic">R (i₃)</text><text x="172" y="286" text-anchor="end" font-style="italic">u_g</text><text x="192" y="228" text-anchor="middle" font-style="italic">R (i₅)</text><text x="256" y="262" text-anchor="start" font-style="italic">O₂</text><text x="325" y="226" text-anchor="middle" font-style="italic">r·i₁</text><text x="318" y="152" text-anchor="middle" font-style="italic">G₂ (u₂)</text><text x="322" y="300" text-anchor="start" font-style="italic">N₂</text><text x="460" y="262" text-anchor="start" font-style="italic">N₁</text><text x="412" y="150" text-anchor="end" font-style="italic">u</text><text x="116" y="88" text-anchor="middle" font-weight="700">A</text><text x="300" y="124" text-anchor="middle" font-weight="700">B</text><text x="484" y="88" text-anchor="middle" font-weight="700">C</text><text x="114" y="197" text-anchor="middle" font-weight="700">D</text><text x="243" y="191" text-anchor="middle" font-weight="700">E</text><text x="406" y="199" text-anchor="middle" font-weight="700">F</text><text x="225" y="364" text-anchor="middle" font-weight="700">0</text></svg><p class="cap"><b>Šta sažimam?</b> Naponske izvore $u_g$ i $r\,i_1$, i oba noratora. Tačke C, D, E, F i 0 postaju jedna tačka.</p></div><div><svg viewBox="0 0 560 385"><g filter="url(#hand)"><path class="w" d="M130,100 Q215,45 300,45 Q385,45 470,100"/><path class="w" d="M130,100 Q172,100 215,100 Q258,100 300,100"/><path class="w" d="M300,100 Q342,100 385,100 Q428,100 470,100"/><path class="w" d="M130,100 Q130,126 130,152 Q130,179 130,205"/><path class="w" d="M130,100 Q47,201 71,259 Q95,316 225,330"/><path class="w" d="M225,330 Q201,299 178,268 Q154,236 130,205"/><path class="w" d="M130,205 Q161,205 192,205 Q224,205 255,205"/><path class="w" d="M255,205 Q252,237 245,269 Q237,300 225,330"/><path class="w" d="M255,205 Q289,205 322,205 Q356,205 390,205"/><path class="w" d="M255,205 Q289,165 322,165 Q356,165 390,205"/><path class="w" d="M390,205 Q355,244 314,275 Q272,307 225,330"/><path class="w" d="M470,100 Q460,212 399,270 Q338,327 225,330"/><path class="ds" d="M390,205 Q410,179 430,152 Q450,126 470,100"/><circle class="nod" cx="130" cy="100" r="8"/><circle class="dot" cx="130" cy="100" r="3"/><circle class="nod" cx="300" cy="100" r="8"/><circle class="dot" cx="300" cy="100" r="3"/><circle class="nod" cx="470" cy="100" r="8"/><circle class="dot" cx="470" cy="100" r="3"/><circle class="nod" cx="130" cy="205" r="8"/><circle class="dot" cx="130" cy="205" r="3"/><circle class="nod" cx="255" cy="205" r="8"/><circle class="dot" cx="255" cy="205" r="3"/><circle class="nod" cx="390" cy="205" r="8"/><circle class="dot" cx="390" cy="205" r="3"/><circle class="nod" cx="225" cy="330" r="8"/><circle class="dot" cx="225" cy="330" r="3"/><path class="w" style="stroke-width:4" d="M372,87L398,113M398,87L372,113"/><path class="w" style="stroke-width:4" d="M301,262L327,288M327,262L301,288"/><path class="w" style="stroke-width:4" d="M386,257L412,283M412,257L386,283"/><path class="w" style="stroke-width:4" d="M202,87L228,113M228,87L202,113"/></g><text x="379" y="136" font-weight="700">1.</text><text x="334" y="267" font-weight="700">1.</text><text x="365" y="262" font-weight="700">1.</text><text x="209" y="136" font-weight="700">2.</text><text x="300" y="34" text-anchor="middle" font-style="italic">R (i₄)</text><text x="215" y="76" text-anchor="middle" font-style="italic">R₁ (i₁)</text><text x="385" y="76" text-anchor="middle" font-style="italic">g·u₂</text><text x="138" y="158" text-anchor="start" font-style="italic">O₁</text><text x="56" y="270" text-anchor="end" font-style="italic">R (i₃)</text><text x="172" y="286" text-anchor="end" font-style="italic">u_g</text><text x="192" y="228" text-anchor="middle" font-style="italic">R (i₅)</text><text x="256" y="262" text-anchor="start" font-style="italic">O₂</text><text x="325" y="226" text-anchor="middle" font-style="italic">r·i₁</text><text x="318" y="152" text-anchor="middle" font-style="italic">G₂ (u₂)</text><text x="322" y="300" text-anchor="start" font-style="italic">N₂</text><text x="460" y="262" text-anchor="start" font-style="italic">N₁</text><text x="412" y="150" text-anchor="end" font-style="italic">u</text><text x="116" y="88" text-anchor="middle" font-weight="700">A</text><text x="300" y="124" text-anchor="middle" font-weight="700">B</text><text x="484" y="88" text-anchor="middle" font-weight="700">C</text><text x="114" y="197" text-anchor="middle" font-weight="700">D</text><text x="243" y="191" text-anchor="middle" font-weight="700">E</text><text x="406" y="199" text-anchor="middle" font-weight="700">F</text><text x="225" y="364" text-anchor="middle" font-weight="700">0</text></svg><p class="cap"><b>Šta brišem?</b> 1. Strujni izvor $g\,u_2$ i oba noratora. 2. Sad iz B vodi samo grana $R_1$. Ona visi (štrči), pa i nju. Grana $u$ ostaje jer se traži.</p></div></div>
@@ -2531,7 +2532,7 @@ $$K=U$$
 <h2 id="z2p">5.8 Rešeni zadaci sa rokova (Zadatak 2)</h2>
 
 <div class="card">
-<h3>Primer E — spregnuti kalemovi $k=1$, dve degeneracije <span class="tag">ispit jan/1 2017, Z3</span></h3>
+<h3 id="prE">Primer E — spregnuti kalemovi $k=1$, dve degeneracije <span class="tag">ispit jan/1 2017, Z3</span></h3>
 <div class="zad">U afinom RLC kolu poznato je $0\lt R,L,C,U\lt\infty$, $k=1$, $i(0)=U/R$, $T=L/R$, $\omega=2\pi/T$, $u_g(t)=U\sin\omega t$. U vremenskom domenu odredite: a) red složenosti (navedite degeneracije i iz njih nedostajuće PU); b) JS i IJ za izlaz $i(t)$; c) RUI i PU za $i(t)$; d) ukupni odziv $i(t)$.</div>
 <div class="skc hand"><svg viewBox="0 0 470 230"><g filter="url(#hand)">
 <path class="w" d="M40,40H200M260,40H360M40,200H220M280,200H360"/>
@@ -2563,7 +2564,7 @@ $$\boxed{i(t)=\frac UR\left[\left(1+\frac{8\pi}{64\pi^2+1}\right)e^{-\frac{Rt}{4
 </div>
 
 <div class="card">
-<h3>Primer F — RLC, Kejli-Hamilton, kompleksni koreni <span class="tag">I kolokvijum 16.12.2007, Z2</span></h3>
+<h3 id="prF">Primer F — RLC, Kejli-Hamilton, kompleksni koreni <span class="tag">I kolokvijum 16.12.2007, Z2</span></h3>
 <div class="zad">U RLC kolu poznato je $0\lt R,L,I\lt\infty$, $G=\frac2R$, $C=\frac L{R^2}$, $T=\frac LR$, $u_C(0)=0$, $i_L(0)=I$, $u_g(t)=RIe^{-Rt/L}$. a) RUI za struju $i(t)$ i PU (bilo kako, ili preko JS i Kejli-Hamiltona); b) ukupni odziv $i(t)$.</div>
 <div class="skc hand"><svg viewBox="0 0 460 200"><g filter="url(#hand)">
 <path class="w" d="M40,40H100M160,40H200M260,40H380M40,170H380"/>
@@ -2592,7 +2593,7 @@ $$\boxed{i(t)=I\,e^{-t/T}+\frac{2I}{\sqrt3}\,e^{-\frac{3t}{2T}}\sin\frac{\sqrt3\
 </div>
 
 <div class="card">
-<h3>Primer G — dva kondenzatora i NKNI (bafer), dvostruka nula <span class="tag">vežbe, priprema za kolokvijum</span></h3>
+<h3 id="prG">Primer G — dva kondenzatora i NKNI (bafer), dvostruka nula <span class="tag">vežbe, priprema za kolokvijum</span></h3>
 <div class="zad">Poznato: $R_1C_1=R_2C_2=T$, $u_g=Ue^{-\frac t{2T}}$, $u_{C1}(0_-)=-U$, $u_{C2}(0_-)=U$. Kontura I: $u_g$–$R_1$–$C_1$. Kontura II: NKNI $1\cdot u_{C1}$–$C_2$–$R_2$ (izlaz $u_2$ na $R_2$). Nađi $u_2(t)$.</div>
 <p><b>1. JS:</b> kontura I: $\dot u_{C1}=-\frac1Tu_{C1}+\frac1Tu_g$; kontura II: $\dot u_{C2}=\frac1Tu_{C1}-\frac1Tu_{C2}$. <b>IJ:</b> $u_2=u_{C1}-u_{C2}$.</p>
 $$A=\begin{bmatrix}-\frac1T&0\\ \frac1T&-\frac1T\end{bmatrix},\ B=\begin{bmatrix}\frac1T\\0\end{bmatrix},\ C=\begin{bmatrix}1&-1\end{bmatrix},\ D=[0]$$
@@ -2607,7 +2608,7 @@ $$\boxed{u_2(t)=\frac{3U}{T}\,t\,e^{-t/T}-2U\,e^{-\frac t{2T}},\quad t\ge0}$$
 </div>
 
 <div class="card">
-<h3>Primer H — operacioni pojačavač kao nulor, CE degeneracija, verzija sa $h(t)$ <span class="tag">ispit okt. 2009, Z2</span></h3>
+<h3 id="prH">Primer H — operacioni pojačavač kao nulor, CE degeneracija, verzija sa $h(t)$ <span class="tag">ispit okt. 2009, Z2</span></h3>
 <div class="zad">U LVN RC mreži: $C_1=C_2=C$, $\omega=\frac1{RC}$, svi PU nula. Ulaz $v_i$ preko $C_1$ na invertujući ulaz OP; u povratnoj sprezi $R$ i $C_2$ paralelno; neinvertujući ulaz na masi. a) RUI i PU za $v_o$; b) (TEK) ukupni odziv za $v_i=Ue^{-t/RC}\sin\omega t$; b) (TEK1) isto za $v_i=U(e^{-t/RC}\sin\omega t)h(t)$. OP modelujte nulorom; ako postoji degeneracija, navedite je.</div>
 <div class="skc hand"><svg viewBox="0 0 520 220"><g filter="url(#hand)">
 <path class="w" d="M30,120H90M150,120H200"/>
@@ -2635,7 +2636,7 @@ $$\boxed{v_o(t)=U\,e^{-t/RC}\left(1-\cos\omega t-\sin\omega t\right)h(t)}$$
 </div>
 
 <div class="card">
-<h3>Primer I — singularna matrica $A$, $P_2(s)=s^2$ <span class="tag">ispit jan/2 2016, Z2</span></h3>
+<h3 id="prI">Primer I — singularna matrica $A$, $P_2(s)=s^2$ <span class="tag">ispit jan/2 2016, Z2</span></h3>
 <div class="zad">U RC kolu: $R_2=R$, $C_1=C_3=C$, $\alpha=2$, $i_g(t)=I\sin(t/T)$, $T=RC$, $u_{C1}(0_-)=U_0$, $u_{C3}(0_-)=0$. Strujni generator ulazi u čvor 1; $C_1$: 1–0; $R_2$: 1–2 (struja $i_2$); $C_3$: 2–0; SKSI $\alpha i_2$: 2→0. a) JS i IJ za izlaz $i_2$; b) RUI i PU za $i_2$; c) ukupni odziv.</div>
 <div class="skc hand"><svg viewBox="0 0 520 200"><g filter="url(#hand)">
 <path class="w" d="M40,40H200M260,40H400M40,170H400"/>
@@ -2659,7 +2660,7 @@ $$\boxed{i_2(t)=\frac{U_0}R+I\left(1-\cos\frac tT\right),\quad t\ge0}$$
 </div>
 
 <div class="card">
-<h3>Primer J — LJ degeneracija, matrica $A=[0]$ <span class="tag">I kolokvijum 2015 (vežbe)</span></h3>
+<h3 id="prJ">Primer J — LJ degeneracija, matrica $A=[0]$ <span class="tag">I kolokvijum 2015 (vežbe)</span></h3>
 <div class="zad">LC kolo: strujni izvor $i_g(t)=Ie^{-t/T}$, $T=\sqrt{LC}$, na red sa njim $L$ i $C$; $u_C(0_-)=U_0$. Izlaz je napon na izvoru $u(t)$. a) JS i IJ; b) RUI i PU preko Kejli-Hamiltona; c) ukupni odziv.</div>
 <p><b>1.</b> LJ degeneracija: $i_L=i_g$ → $\sigma=1$, promenljiva stanja samo $u_C$.</p>
 <p><b>2. JS:</b> $\dot u_C=0\cdot u_C+\frac1Ci_g$. <b>IJ:</b> $u=u_C+L\dot i_g$. Pošto se u IJ javlja $\dot i_g$, pobuda je vektor $w=\begin{bmatrix}i_g\\ \dot i_g\end{bmatrix}$: $A=[0]$, $B=\begin{bmatrix}\frac1C&0\end{bmatrix}$, $C=[1]$, $D=\begin{bmatrix}0&L\end{bmatrix}$.</p>
@@ -2668,6 +2669,110 @@ $$\boxed{\frac{du}{dt}=\frac1Ci_g+L\frac{d^2i_g}{dt^2}},\qquad u(0_-)=u_C(0_-)+L
 <p><b>4.</b> Desno: $\frac ICe^{-t/T}+\frac{LI}{T^2}e^{-t/T}=\frac{2I}Ce^{-t/T}$ (jer $\frac L{T^2}=\frac1C$). Integrali: $u=-\frac{2IT}Ce^{-t/T}+K$; iz PU ($\frac LT=\frac TC$): $K=U_0+\frac{IT}C$.</p>
 $$\boxed{u(t)=U_0+\frac{IT}C\left(1-2e^{-t/T}\right)=U_0+I\sqrt{\tfrac LC}\left(1-2e^{-t/T}\right)}$$
 <p class="rez">Kalem na red sa strujnim izvorom → degeneracija, ostaje samo $u_C$. Kad IJ sadrži izvod pobude, stavi pobudu i njen izvod u vektor $w$ — formule ostaju iste.</p>
+</div>
+
+<p class="part">Šabloni — šta pišeš na papir, redom</p>
+
+<h2 id="sz1">Šablon za Zadatak 1 (kolo bez C i L)</h2>
+<div class="card">
+<p>Levo je šablon koji važi uvek. Desno je isti taj korak na jednom kolu.</p>
+<div class="zad">Dato je $R_1=1\,\Omega$, $R_2=1\,\Omega$, $g=2\,$S. Odredi: a) $\dfrac{u_2}{u_1}$ kad je izlaz otvoren, b) KR mreže u g-formi i u a-formi, c) da li je mreža recipročna i simetrična, d) da li je pasivna.</div>
+<div class="skc hand"><svg viewBox="0 0 520 220"><g filter="url(#hand)">
+<path class="w" d="M50,50H180M240,50H470M50,190H470M310,50V90M310,150V190M390,50V90M390,150V190"/>
+<use href="#sR" transform="translate(180,50)"/>
+<use href="#sDJ" transform="translate(310,90) rotate(90)"/>
+<use href="#sR" transform="translate(390,90) rotate(90)"/>
+<circle class="dot" cx="50" cy="50" r="4"/><circle class="dot" cx="50" cy="190" r="4"/><circle class="dot" cx="470" cy="50" r="4"/><circle class="dot" cx="470" cy="190" r="4"/><circle class="dot" cx="310" cy="50" r="4"/><circle class="dot" cx="390" cy="50" r="4"/>
+<path class="ar" d="M70,36H112"/><path class="ar" d="M452,36H414"/>
+<path class="ar" d="M50,176V66"/><path class="ar" d="M470,176V66"/>
+
+</g><text x="200" y="32">R₁</text><text x="252" y="125">g·u₁</text><text x="404" y="125">R₂</text><text x="82" y="26">i₁</text><text x="428" y="26">i₂</text><text x="20" y="125">u₁</text><text x="480" y="125">u₂</text><text x="132" y="74">čvor 1</text><text x="322" y="74">čvor 2</text></svg></div>
+<table>
+<tr><th style="width:50%">Šablon</th><th>Primer</th></tr>
+<tr><td><b>1. Zameni OP nulorom</b><br>nulator (ulaz): $u=0,\ i=0$<br>norator (izlaz): ne znaš ni $u$ ni $i$</td><td>Nema OP-a, preskačeš.</td></tr>
+<tr><td><b>2. Obeleži na slici</b><br>čvorove, i svakom otporniku $u$ i $i$<br>(struja ulazi na $+$)</td><td>Čvorovi 1 i 2, dole 0.<br>Kroz $R_1$ teče $i_{R1}$ od 1 ka 2.</td></tr>
+<tr><td><b>3. Strujni graf</b><br><b>sažmi</b>: naponske izvore i noratore<br><b>Naponski graf</b><br><b>obriši</b>: strujne izvore i noratore<br>(ne diraj ono što se traži ili što kontroliše izvor)</td><td>Strujni: nema naponskih izvora, ostaje isti.<br>Naponski: brišeš izvor $g\,u_1$.</td></tr>
+<tr><td><b>4. SKZ za svaki čvor</b><br>$\sum i=0$, izlazi $=+$, ulazi $=-$</td><td>čvor 1: $-i_1+i_{R1}=0$<br>čvor 2: $-i_{R1}+g\,u_1+i_{R2}-i_2=0$</td></tr>
+<tr><td><b>5. NKZ za svaku konturu</b><br>$\sum u=0$</td><td>$u_1-u_{R1}-u_2=0$<br>$u_{R2}=u_2$</td></tr>
+<tr><td><b>6. KR svakog elementa</b><br>otpornik: $u=R\,i$<br>kontrolisani izvor: piše na slici</td><td>$u_{R1}=R_1\,i_{R1}$<br>$u_{R2}=R_2\,i_{R2}$</td></tr>
+</table>
+<p>Koraci 4, 5 i 6 zajedno su <b>redukovani tablo</b>. Ako se traži samo tablo, tu staješ.</p>
+<table>
+<tr><th style="width:50%">Šablon</th><th>Primer</th></tr>
+<tr><td><b>7. Izbaci sve što se ne traži</b><br>KR ubaciš u NKZ, pa to u SKZ</td><td>$i_{R1}=\dfrac{u_1-u_2}{R_1}=\dfrac{u_1-u_2}{1}$<br>$i_{R2}=\dfrac{u_2}{R_2}=\dfrac{u_2}{1}$</td></tr>
+<tr><td><b>8. Složi u traženu formu</b><br>levo ono što forma računa, desno ostalo<br>(<a href="#forme">sve forme</a>)</td><td>$i_1=1\cdot u_1-1\cdot u_2$<br>$i_2=-(u_1-u_2)+2u_1+u_2$<br>$i_2=1\cdot u_1+2\cdot u_2$<br>$g=\begin{bmatrix}1&-1\\1&2\end{bmatrix}$</td></tr>
+<tr><td><b>9. Ako treba druga forma</b><br>iz jedne jednačine izraziš ono što fali, pa ubaciš u drugu</td><td>a-forma: levo $u_1,i_1$, desno $u_2,-i_2$<br>iz druge: $u_1=-2\,u_2-1\cdot(-i_2)$<br>u prvu: $i_1=u_1-u_2=-3\,u_2-1\cdot(-i_2)$<br>$a=\begin{bmatrix}-2&-1\\-3&-1\end{bmatrix}$</td></tr>
+<tr><td><b>10. Transmitansa</b> $\dfrac{u_2}{u_1}$<br>otvoren izlaz znači $i_2=0$</td><td>$0=1\cdot u_1+2\cdot u_2$<br>$\dfrac{u_2}{u_1}=-\dfrac12$</td></tr>
+<tr><td><b>11. Recipročna?</b><br>r, g: $g_{12}=g_{21}$<br>h, k: $h_{12}=-h_{21}$<br>a, b: $\det a=1$<br><b>Simetrična?</b> mora prvo biti recipročna, i još<br>r, g, a, b: $g_{11}=g_{22}$<br>h, k: $\det h=1$</td><td>$g_{12}=-1$, $\;g_{21}=1$<br>$-1\neq1$, nije recipročna<br>zato nije ni simetrična</td></tr>
+<tr><td><b>12. Pasivna?</b> (r, g, h, k)<br>$g_{11}\ge0,\quad g_{22}\ge0$<br>$4\,g_{11}g_{22}\ge(g_{12}+g_{21})^2$</td><td>$1\ge0$, $\;2\ge0$<br>$4\cdot1\cdot2=8\ge(-1+1)^2=0$<br>pasivna je</td></tr>
+</table>
+
+<h4>Koji koraci ti trebaju</h4>
+<table>
+<tr><th>Ako se traži</th><th>Radiš</th><th>Rešen primer</th></tr>
+<tr><td>napon, struja ili $\dfrac{u_2}{u_1}$</td><td>korake 1–7, pa 10</td><td><a href="#prA">Primer A</a></td></tr>
+<tr><td>KR sa <b>jednim</b> pristupom</td><td>korake 1–7, na kraju izraziš $u=r\,i+e$</td><td><a href="#prB">Primer B</a></td></tr>
+<tr><td>KR sa <b>dva</b> pristupa</td><td>sve korake</td><td><a href="#prC">Primer C</a></td></tr>
+<tr><td>ulazna otpornost</td><td>korake 1–7, pa $R_{ul}=\dfrac{u_1}{i_1}$</td><td><a href="#z1v">Zadatak 5</a></td></tr>
+<tr><td>kutije date u formi (npr. $g_a$, $g_b$)</td><td>umesto $u=R\,i$ prepišeš dve jednačine te forme za svaku kutiju, pa SKZ u čvoru između njih</td><td><a href="#forme">3.2</a></td></tr>
+<tr><td>dioda</td><td>ostatak kola svedeš na $i=g\,u+I$, pa probaš svaki deo karakteristike</td><td><a href="#pwl">4.5</a></td></tr>
+</table>
+</div>
+
+<h2 id="sz2">Šablon za Zadatak 2 (kolo sa C i L)</h2>
+<div class="card">
+<div class="zad">Dato je $R=3\,\Omega$, $L=1\,$H, $C=0{,}5\,$F, $u_g=10\,$V, $u_C(0_-)=4\,$V, $i_L(0_-)=0$. Odredi: a) red složenosti, b) JS i izlaznu jednačinu za $u_C$, c) RUI i početne uslove, d) ukupni odziv $u_C(t)$.</div>
+<div class="skc hand"><svg viewBox="0 0 460 210"><g filter="url(#hand)">
+<path class="w" d="M60,50H110M170,50H220M280,50H370M60,50V85M60,145V180M60,180H370M370,50V85M370,145V180"/>
+<use href="#sV" transform="translate(60,145) rotate(-90)"/>
+<use href="#sR" transform="translate(110,50)"/>
+<use href="#sL" transform="translate(220,50)"/>
+<use href="#sC" transform="translate(370,85) rotate(90)"/>
+<path class="ar" d="M300,36H342"/>
+<path class="ar" d="M405,155V75"/>
+</g><text x="8" y="120">u_g</text><text x="132" y="32">R</text><text x="244" y="32">L</text><text x="336" y="120">C</text><text x="312" y="26">i_L</text><text x="414" y="120">u_C</text></svg></div>
+<table>
+<tr><th style="width:50%">Šablon</th><th>Primer</th></tr>
+<tr><td><b>1. Red složenosti</b><br>$\sigma=n_C+n_L-n_{deg}$<br>degeneracija je: krug samo od C i naponskih izvora, ili L na red sa strujnim izvorom ili drugim L</td><td>$\sigma=1+1-0=2$<br>pamte $u_C$ i $i_L$</td></tr>
+<tr><td><b>2. Brzine</b> (za svaki C i L)<br>$u_C'=\dfrac{i_C}{C}\qquad i_L'=\dfrac{u_L}{L}$</td><td>$u_C'=\dfrac{i_C}{0{,}5}=2\,i_C$<br>$i_L'=\dfrac{u_L}{1}=u_L$</td></tr>
+<tr><td><b>3. JS</b><br>$i_C$ iz SKZ, $u_L$ iz NKZ<br>desno smeju samo $u_C$, $i_L$ i izvor</td><td>$i_C=i_L$<br>$u_L=u_g-R\,i_L-u_C$<br>$u_C'=2\,i_L$<br>$i_L'=-1\cdot u_C-3\,i_L+1\cdot u_g$</td></tr>
+<tr><td><b>4. Matrice</b><br>$x'=A\,x+B\,w$ (iz JS)<br>$y=C\,x+D\,w$ (iz izlazne jednačine)<br>ovde je $C$ matrica, ne kondenzator</td><td>$A=\begin{bmatrix}0&2\\-1&-3\end{bmatrix}\quad B=\begin{bmatrix}0\\1\end{bmatrix}$<br>$u_C=1\cdot u_C+0\cdot i_L+0\cdot u_g$<br>$C=\begin{bmatrix}1&0\end{bmatrix}\quad D=0$</td></tr>
+<tr><td><b>5. Karakteristični polinom</b><br>$\det(sI-A)=s^2+a_1s+a_0$</td><td>$\begin{vmatrix}s-0&-2\\1&s+3\end{vmatrix}=s(s+3)+2$<br>$s^2+3s+2$<br>$a_1=3,\quad a_0=2$</td></tr>
+<tr><td><b>6. Proizvodi</b><br>$CB$, $\;CA$, $\;CAB=(CA)\cdot B$</td><td>$CB=1\cdot0+0\cdot1=0$<br>$CA=\begin{bmatrix}0&2\end{bmatrix}$<br>$CAB=0\cdot0+2\cdot1=2$</td></tr>
+</table>
+
+<h4>7. RUI po Kejli-Hamiltonu</h4>
+<p>Levo su $1,\ a_1,\ a_0$. Desno je stepenište od $D,\ CB,\ CAB$:</p>
+<table>
+<tr><th>uz</th><th>Šablon</th><th>Primer</th></tr>
+<tr><td>$w''$</td><td>$D$</td><td>$0$</td></tr>
+<tr><td>$w'$</td><td>$CB+a_1D$</td><td>$0+3\cdot0=0$</td></tr>
+<tr><td>$w$</td><td>$CAB+a_1CB+a_0D$</td><td>$2+3\cdot0+2\cdot0=2$</td></tr>
+</table>
+$$y''+a_1y'+a_0y=D\,w''+(CB+a_1D)\,w'+(CAB+a_1CB+a_0D)\,w$$
+<p>Primer:</p>
+$$u_C''+3\,u_C'+2\,u_C=0\cdot u_g''+0\cdot u_g'+2\,u_g=2\cdot10=20$$
+<div class="idea"><b>Red 1 je kraći.</b> Kad je $\sigma=1$ i traži se baš $u_C$ ili $i_L$, RUI je sama JS, samo prebaciš nepoznatu levo. Koraci 4, 5 i 6 ti tada ne trebaju. Za drugi izlaz: $y'+a_0y=D\,w'+(CB+a_0D)\,w$.</div>
+
+<table>
+<tr><th style="width:50%">Šablon</th><th>Primer</th></tr>
+<tr><td><b>8. Početni uslovi</b><br>$y(0_-)=C\,x(0_-)+D\,w(0_-)$<br>$y'(0_-)=CA\,x(0_-)+CB\,w(0_-)+D\,w'(0_-)$</td><td>$u_C(0_-)=4$<br>$u_C'(0_-)=0\cdot4+2\cdot0+0\cdot10=0$</td></tr>
+<tr><td><b>9. Homogeno</b> (polinom $=0$)<br>dva korena: $K_1e^{s_1t}+K_2e^{s_2t}$<br>isti koren: $(K_1+K_2t)\,e^{s_1t}$<br>$\alpha\pm j\beta$: $e^{\alpha t}(K_1\cos\beta t+K_2\sin\beta t)$</td><td>$s^2+3s+2=0$<br>$s_1=-1,\quad s_2=-2$<br>$u_h=K_1e^{-t}+K_2e^{-2t}$</td></tr>
+<tr><td><b>10. Partikularno</b> (isti oblik kao desna strana)<br>broj: $A$<br>$e^{-2t}$: $A\,e^{-2t}$<br>$\sin t$ ili $\cos t$: $A\cos t+B\sin t$<br>isto kao homogeno: puta $t$ (puta $t^2$ ako je dvostruki koren)</td><td>desno je broj, pa $u_p=A$<br>$u_p'=0,\quad u_p''=0$<br>$0+3\cdot0+2A=20$<br>$A=10$</td></tr>
+<tr><td><b>11. Saberi</b><br>$y=y_h+y_p$, i odmah nađi $y'$</td><td>$u_C=K_1e^{-t}+K_2e^{-2t}+10$<br>$u_C'=-K_1e^{-t}-2K_2e^{-2t}$</td></tr>
+<tr><td><b>12. Konstante</b><br>stavi $t=0$ i izjednači sa korakom 8</td><td>$K_1+K_2+10=4$<br>$-K_1-2K_2=0$<br>$K_2=6,\quad K_1=-12$</td></tr>
+</table>
+$$\boxed{u_C(t)=10-12\,e^{-t}+6\,e^{-2t}\ \text{V}}$$
+<p><b>13. Provera:</b> za $t=0$ je $10-12+6=4\,$V, kao što je dato. Posle dugo vremena ostaje $10\,$V, isto kao izvor, jer kroz pun kondenzator više ne teče struja.</p>
+
+<h4>Kad nešto odstupa od šablona</h4>
+<table>
+<tr><th>Vidiš</th><th>Radiš drugačije</th><th>Gde piše</th></tr>
+<tr><td>C u krugu sa naponskim izvorom, ili L na red sa strujnim</td><td>tu veličinu određuje izvor, pa je ne stavljaš u JS. Red je manji za 1</td><td><a href="#deg">5.2</a>, <a href="#prH">Primer H</a></td></tr>
+<tr><td>pobuda puta $h(t)$</td><td>početni uslovi su 0 pre uključenja. Kad izvod pobude ima $\delta(t)$, dobiješ nov početni uslov</td><td><a href="#ht">5.6</a></td></tr>
+<tr><td>spregnuti kalemovi</td><td>$u_1=L_1i_1'+M\,i_2'$, $\;u_2=M\,i_1'+L_2\,i_2'$, pa rešiš po $i_1'$ i $i_2'$</td><td><a href="#sprega">sprega</a>, <a href="#prE">Primer E</a></td></tr>
+<tr><td>OP</td><td>nulor: $u=0$, $i=0$ na ulazu, pa onda korak 2</td><td><a href="#prH">Primer H</a></td></tr>
+</table>
 </div>
 
 <p class="part">Deo 6 — Teorijska pitanja sa rokova, sa gotovim odgovorima</p>
